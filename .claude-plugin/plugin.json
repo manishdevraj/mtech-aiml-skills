@@ -1,7 +1,7 @@
 {
   "name": "mtech-aiml-skills",
   "description": "6 grounded M.Tech AI/ML Semester 3 exam-prep skills (concept-tutor, pyq-analyzer, exam-drill, viva-coach, cheatsheet-builder, study-plan-creator) covering Conversational AI, LLMs for Generative AI, NLP Applications, and Social Media Analytics with local SQLite FTS5 citation search and persistent weak-topics tracking.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": {
     "name": "Manish Devraj",
     "url": "https://github.com/manishdevraj"
