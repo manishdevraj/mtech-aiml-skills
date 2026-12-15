@@ -193,3 +193,21 @@ def test_git_hygiene() -> None:
             cwd=str(REPO_ROOT),
         )
         assert res.returncode == 0, f"git check-ignore did not ignore '{sample_path}'"
+
+
+def test_cross_platform_manifests() -> None:
+    """Verify Claude Web/Desktop/Code and Codex plugin/marketplace JSON manifests are valid."""
+    manifest_paths = [
+        REPO_ROOT / ".claude-plugin" / "plugin.json",
+        REPO_ROOT / ".claude-plugin" / "marketplace.json",
+        REPO_ROOT / ".codex-plugin" / "plugin.json",
+        REPO_ROOT / ".agents" / "plugins" / "marketplace.json",
+    ]
+    for path in manifest_paths:
+        assert path.is_file(), f"Missing manifest: {path}"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        assert isinstance(data, dict) and data.get("name") == "mtech-aiml-skills", (
+            f"Invalid plugin name in {path}"
+        )
+
+    assert (REPO_ROOT / "assets" / "icon.svg").is_file(), "Missing assets/icon.svg"

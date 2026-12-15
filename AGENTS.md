@@ -15,6 +15,7 @@ This repository (`mtech-sem3-skills`) is a grounded exam-prep and revision works
   - `[<subject>/<source_type>/<file>, Page N]` (e.g., `[nlp-applications/companion_notes/nlp-apps-session2-companion.md, Page 2]`)
   - `[<subject>/<source_type>/<file>, Page N / Q<k>]` (e.g., `[nlp-applications/past_papers/nlp-apps-jun-2026-midsem-makeup-with-solution.md, Page 1 / Q1]`)
 - Never fabricate slide numbers, page numbers, question numbers, marks, or quotes.
+- *(Fallback if shell execution is unavailable, e.g. web chat without code execution: navigate via `references/<subject>/syllabus-index.md` and `pyq-index.md`, then read the matched Markdown files directly and cite them in the same `[file, Slide/Page N]` format.)*
 
 ---
 

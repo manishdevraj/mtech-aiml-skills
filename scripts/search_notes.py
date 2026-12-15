@@ -46,10 +46,19 @@ def search_index(
     db_path: Path = DEFAULT_DB_PATH,
 ) -> list[dict[str, object]]:
     if not db_path.exists():
-        raise SystemExit(
-            f"Error: Search index not found at '{db_path}'.\n"
-            "Run `python3 scripts/build_index.py` first."
-        )
+        import subprocess
+        build_script = Path(__file__).resolve().parent / "build_index.py"
+        if build_script.is_file():
+            subprocess.run(
+                [sys.executable, str(build_script), "--db", str(db_path)],
+                capture_output=True,
+                check=True,
+            )
+        if not db_path.exists():
+            raise SystemExit(
+                f"Error: Search index not found at '{db_path}'.\n"
+                "Run `python3 scripts/build_index.py` first."
+            )
 
     fts_query = sanitize_fts_query(query)
     if not fts_query:

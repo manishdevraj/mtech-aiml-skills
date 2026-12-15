@@ -1,0 +1,20 @@
+{
+  "name": "mtech-aiml-skills",
+  "interface": {
+    "displayName": "M.Tech AI/ML Skills"
+  },
+  "plugins": [
+    {
+      "name": "mtech-aiml-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education"
+    }
+  ]
+}

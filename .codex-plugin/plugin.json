@@ -1,0 +1,42 @@
+{
+  "name": "mtech-aiml-skills",
+  "description": "5 grounded M.Tech AI/ML Semester 3 exam-prep skills (concept-tutor, pyq-analyzer, exam-drill, viva-coach, cheatsheet-builder) with local SQLite FTS5 retrieval, strict slide/page citations, and weak-topics tracking.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Manish Devraj",
+    "url": "https://github.com/manishdevraj"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/manishdevraj/mtech-aiml-skills",
+  "repository": "https://github.com/manishdevraj/mtech-aiml-skills",
+  "keywords": [
+    "mtech",
+    "ai-ml",
+    "exam-prep",
+    "claude-skills",
+    "codex-skills",
+    "llm",
+    "nlp"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "M.Tech AI/ML Skills",
+    "composerIcon": "./assets/icon.svg",
+    "shortDescription": "Grounded M.Tech AI/ML Semester 3 study & exam-prep skills.",
+    "longDescription": "Bundle of 5 grounded M.Tech AI/ML Semester 3 skills (concept-tutor, pyq-analyzer, exam-drill, viva-coach, cheatsheet-builder) backed by local SQLite FTS5 search over lecture slides, companion notes, and past exam papers.",
+    "developerName": "Manish Devraj",
+    "category": "Education",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/manishdevraj/mtech-aiml-skills",
+    "defaultPrompt": [
+      "Explain KV Cache and GQA from llm-for-genai with slide citations.",
+      "Analyze past papers for nlp-applications and rank high-frequency topics.",
+      "Run a 5-question exam drill on social-media-analytics centrality."
+    ],
+    "brandColor": "#2563EB"
+  }
+}
