@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local search index (rebuilt via scripts/search_notes.py --reindex)
+.index/
+*.db
+*.db-journal
+*.db-wal
+
+# Raw binary decks & downloads (keep ingested .md in references/, ignore bulky raw uploads)
+raw-slides/
+raw_sources/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
