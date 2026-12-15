@@ -1,7 +1,7 @@
 {
   "name": "mtech-aiml-skills",
-  "description": "5 grounded M.Tech AI/ML Semester 3 exam-prep skills (concept-tutor, pyq-analyzer, exam-drill, viva-coach, cheatsheet-builder) with local SQLite FTS5 retrieval, strict slide/page citations, and weak-topics tracking.",
-  "version": "1.0.0",
+  "description": "6 grounded M.Tech AI/ML Semester 3 exam-prep skills (concept-tutor, pyq-analyzer, exam-drill, viva-coach, cheatsheet-builder, study-plan-creator) with local SQLite FTS5 retrieval, strict slide/page citations, and weak-topics tracking.",
+  "version": "1.1.0",
   "author": {
     "name": "Manish Devraj",
     "url": "https://github.com/manishdevraj"

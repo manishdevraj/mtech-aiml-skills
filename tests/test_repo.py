@@ -1,4 +1,4 @@
-"""Repository verification suite for mtech-sem3-skills."""
+"""Repository verification suite for mtech-sem3-skills (Midterm closed-book focus)."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ CLAUDE_SKILLS_DIR = REPO_ROOT / ".claude" / "skills"
 MANIFEST_PATH = REPO_ROOT / "config" / "sources_manifest.json"
 OCR_REPORT_PATH = REPO_ROOT / "config" / "ocr_needed_report.md"
 SEARCH_SCRIPT = REPO_ROOT / "scripts" / "search_notes.py"
+DRY_RUNS_DIR = REPO_ROOT / "tests" / "dry_runs"
 
 ALLOWED_SUBJECTS = {
     "conversational-ai",
@@ -31,9 +32,19 @@ EXPECTED_SKILLS = {
     "exam-drill",
     "viva-coach",
     "cheatsheet-builder",
+    "study-plan-creator",
 }
 
 FRONTMATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
+OCR_TABLE_ROW_RE = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|")
+CITATION_FILE_RE = re.compile(r"\[([a-z0-9\-]+/(?:slides|companion_notes|past_papers)/[^\],\s]+\.md),\s*[^\]]+\]")
+SECRET_PATTERNS = [
+    re.compile(r"AIza[0-9A-Za-z\-_]{35}"),
+    re.compile(r"sk-[A-Za-z0-9]{20,}"),
+    re.compile(r"gh[pousr]_[A-Za-z0-9]{30,}"),
+    re.compile(r"AKIA[0-9A-Z]{16}"),
+    re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+]
 
 
 def test_subject_allowlist() -> None:
@@ -45,7 +56,6 @@ def test_subject_allowlist() -> None:
         f"missing: {ALLOWED_SUBJECTS - subdirs}"
     )
 
-    # Also ensure each subject contains only the expected canonical buckets
     expected_buckets = {"slides", "companion_notes", "past_papers"}
     for subj in ALLOWED_SUBJECTS:
         buckets = {
@@ -55,13 +65,11 @@ def test_subject_allowlist() -> None:
         assert buckets == expected_buckets, f"{subj} buckets mismatch: {buckets}"
 
 
-def test_manifest_coverage() -> None:
-    """Verify every non-duplicate manifest entry produced a non-empty .md file (or is in OCR report)."""
+def test_manifest_and_ocr_coverage() -> None:
+    """Verify every non-duplicate manifest entry has a non-empty .md file and OCR report has zero unresolved rows."""
     assert MANIFEST_PATH.is_file(), "config/sources_manifest.json is missing"
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    ocr_text = OCR_REPORT_PATH.read_text(encoding="utf-8") if OCR_REPORT_PATH.is_file() else ""
 
-    # Map original_file -> generated markdown path by reading frontmatter across references/
     ingested_by_origin: dict[str, Path] = {}
     for subj in ALLOWED_SUBJECTS:
         for bucket in ("slides", "companion_notes", "past_papers"):
@@ -73,22 +81,27 @@ def test_manifest_coverage() -> None:
 
     missing_or_empty: list[str] = []
     for entry in manifest.get("files", []):
-        if entry["subject"] not in ALLOWED_SUBJECTS:
-            continue
-        if entry.get("duplicate_of") is not None:
+        if entry["subject"] not in ALLOWED_SUBJECTS or entry.get("duplicate_of") is not None:
             continue
         orig = entry["relative_path"]
         md_path = ingested_by_origin.get(orig)
         if md_path is None:
-            if orig not in ocr_text:
-                missing_or_empty.append(f"missing: {orig}")
+            missing_or_empty.append(f"missing: {orig}")
             continue
         content = md_path.read_text(encoding="utf-8", errors="replace")
         body = FRONTMATTER_RE.sub("", content).strip()
-        if len(body) < 20 and orig not in ocr_text:
+        if len(body) < 20:
             missing_or_empty.append(f"empty: {orig} -> {md_path}")
 
     assert not missing_or_empty, f"Manifest coverage gaps: {missing_or_empty}"
+
+    # Verify OCR report (if present) has zero unresolved rows
+    if OCR_REPORT_PATH.is_file():
+        unresolved: list[str] = []
+        for line in OCR_REPORT_PATH.read_text(encoding="utf-8").splitlines():
+            if OCR_TABLE_ROW_RE.match(line.strip()) and "[RESOLVED]" not in line:
+                unresolved.append(line.strip())
+        assert not unresolved, f"Unresolved OCR rows in {OCR_REPORT_PATH}: {unresolved}"
 
 
 def _run_search(subject: str, source_type: str, query: str, top_k: int = 5) -> list[dict]:
@@ -111,12 +124,17 @@ def _run_search(subject: str, source_type: str, query: str, top_k: int = 5) -> l
         text=True,
         check=True,
     )
-    payload = json.loads(res.stdout)
-    return payload["results"]
+    return json.loads(res.stdout)["results"]
 
 
-def test_index_queries() -> None:
-    """Verify search_notes.py returns cited hits for all 4 subjects and respects --source-type."""
+def test_index_and_subject_indexes() -> None:
+    """Verify syllabus-index.md & pyq-index.md for all 4 subjects and FTS5 search filters."""
+    for subj in sorted(ALLOWED_SUBJECTS):
+        for fname in ("syllabus-index.md", "pyq-index.md"):
+            idx_file = REFERENCES_DIR / subj / fname
+            assert idx_file.is_file(), f"Missing {idx_file}"
+            assert len(idx_file.read_text(encoding="utf-8").strip()) > 100, f"{idx_file} looks empty"
+
     subject_queries = {
         "conversational-ai": "function calling",
         "llm-for-genai": "KV cache",
@@ -132,11 +150,10 @@ def test_index_queries() -> None:
             assert hit["subject"] == subj
             assert citation_re.match(hit["citation"]), f"Invalid citation format: {hit['citation']}"
 
-    # Verify strict --source-type filtering for all 3 buckets
     for stype, subj, q in [
-        ("past_papers", "nlp-applications", "noisy channel"),
         ("slides", "llm-for-genai", "attention"),
         ("companion_notes", "nlp-applications", "session"),
+        ("past_papers", "nlp-applications", "noisy channel"),
     ]:
         hits = _run_search(subj, stype, q, top_k=5)
         assert len(hits) >= 1, f"No hits for source_type={stype} ({subj}: {q})"
@@ -145,8 +162,8 @@ def test_index_queries() -> None:
         )
 
 
-def test_skills_schema() -> None:
-    """Verify all 5 SKILL.md files have valid YAML frontmatter, <150 lines, and working symlinks."""
+def test_six_skills_schema() -> None:
+    """Verify all 6 SKILL.md files have valid YAML frontmatter, <150 lines, symlinks, and study-plan templates."""
     actual_skills = {
         p.name for p in SKILLS_DIR.iterdir()
         if p.is_dir() and not p.name.startswith(".")
@@ -177,22 +194,95 @@ def test_skills_schema() -> None:
             f"{symlink} does not resolve to {skill_md}"
         )
 
+    # Verify study-plan-creator/templates.md has both active closed-book Midterm & dormant open-book Endsem templates
+    templates_md = SKILLS_DIR / "study-plan-creator" / "templates.md"
+    assert templates_md.is_file(), "skills/study-plan-creator/templates.md is missing"
+    tpl_text = templates_md.read_text(encoding="utf-8").lower()
+    assert "closed-book" in tpl_text and "midterm" in tpl_text, "Midterm closed-book template missing"
+    assert "open-book" in tpl_text and "endsem" in tpl_text, "Dormant Endsem open-book template missing"
 
-def test_git_hygiene() -> None:
-    """Verify .gitignore blocks raw_sources/ and index/*.db."""
+
+def test_git_hygiene_and_secrets() -> None:
+    """Verify .gitignore blocks sensitive/large paths and zero secrets exist in tracked files."""
     gitignore = REPO_ROOT / ".gitignore"
     assert gitignore.is_file(), ".gitignore is missing"
     content = gitignore.read_text(encoding="utf-8")
-    assert "raw_sources/" in content, "raw_sources/ not listed in .gitignore"
-    assert "index/*.db" in content, "index/*.db not listed in .gitignore"
+    for required_pattern in (
+        "raw_sources/",
+        "index/*.db",
+        "index/vision_cache.json",
+        ".env",
+        "tests/dry_runs/",
+    ):
+        assert required_pattern in content, f"'{required_pattern}' not listed in .gitignore"
 
-    # Confirm via `git check-ignore`
-    for sample_path in ("raw_sources/dummy.pdf", "index/study_index.db"):
-        res = subprocess.run(
-            ["git", "check-ignore", "-q", sample_path],
-            cwd=str(REPO_ROOT),
-        )
+    for sample_path in (
+        "raw_sources/dummy.pdf",
+        "index/study_index.db",
+        "index/vision_cache.json",
+        ".env",
+        "tests/dry_runs/midterm_llm_for_genai.md",
+    ):
+        res = subprocess.run(["git", "check-ignore", "-q", sample_path], cwd=str(REPO_ROOT))
         assert res.returncode == 0, f"git check-ignore did not ignore '{sample_path}'"
+
+    # Scan all git-tracked files for leaked API keys or private keys
+    tracked = subprocess.check_output(["git", "ls-files"], cwd=str(REPO_ROOT), text=True).splitlines()
+    leaks: list[str] = []
+    for rel in tracked:
+        if rel == ".env":
+            leaks.append(".env is tracked in git!")
+            continue
+        fpath = REPO_ROOT / rel
+        if not fpath.is_file():
+            continue
+        text = fpath.read_text(encoding="utf-8", errors="ignore")
+        for pat in SECRET_PATTERNS:
+            if pat.search(text):
+                leaks.append(f"{rel} matched secret pattern {pat.pattern}")
+    assert not leaks, f"Potential secrets found in tracked files: {leaks}"
+
+
+def test_midterm_dry_run_plans() -> None:
+    """Validate both generated Midterm (closed-book) dry-run study plans."""
+    plan_files = [
+        DRY_RUNS_DIR / "midterm_llm_for_genai.md",
+        DRY_RUNS_DIR / "midterm_conversational_ai.md",
+    ]
+    for plan_path in plan_files:
+        assert plan_path.is_file(), f"Missing dry-run plan: {plan_path}"
+        text = plan_path.read_text(encoding="utf-8")
+
+        # 1. Verify every [file, Slide/Page N] citation maps to a real file in references/
+        citations = CITATION_FILE_RE.findall(text)
+        assert len(citations) >= 10, f"Too few grounded citations in {plan_path.name}: {len(citations)}"
+        missing_refs = [c for c in set(citations) if not (REFERENCES_DIR / c).is_file()]
+        assert not missing_refs, f"Broken citations in {plan_path.name}: {missing_refs}"
+
+        # 2. Verify required Midterm closed-book sections
+        lower = text.lower()
+        for required_phrase in (
+            "tier 1",
+            "tier 2",
+            "tier 3",
+            "must-memorize key concepts",
+            "priority slides",
+            "closed-book formula & derivation drill list",
+            "pyq practice targets",
+            "active-recall checkpoint",
+        ):
+            assert required_phrase in lower, (
+                f"{plan_path.name} missing required Midterm section: '{required_phrase}'"
+            )
+
+        # 3. Verify zero hallucinated youtube.com/watch?v= URLs and proper deep-dive tagging
+        assert "youtube.com/watch?v=" not in lower, f"Hallucinated YouTube URL found in {plan_path.name}"
+        if "youtube" in lower or "deep dive" in lower:
+            assert "[outside notes — optional deep dive" in lower, (
+                f"{plan_path.name} missing '[Outside Notes — Optional Deep Dive]' tag"
+            )
+            assert "youtube search query" in lower, f"{plan_path.name} missing YouTube search query"
+            assert "timebox" in lower or "min" in lower, f"{plan_path.name} missing timebox"
 
 
 def test_cross_platform_manifests() -> None:

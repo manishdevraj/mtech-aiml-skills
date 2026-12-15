@@ -32,6 +32,7 @@ Confirm (or infer defaults):
    ```
 2. Check `memory/weak-topics.md` for `Open` or `Reviewing` entries in this subject.
 3. Calibrate question phrasing, notation, and mark weight (`[2M]`, `[5M]`, `[10M]`) to the matched `past_papers`.
+4. **Midterm Scope Gate:** In `midterm` mode, prioritize Midsem PYQs first. Cross-check any Endsem/Comprehensive PYQs against currently indexed `slides` and `companion_notes`—use only questions mapping to indexed midterm modules, and exclude or tag unindexed topics as `[Deferred — Post-Midsem]` so no out-of-syllabus questions enter a midterm drill.
 
 ## Step 3: Ask ONE Question & Wait
 

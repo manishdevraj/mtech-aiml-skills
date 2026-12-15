@@ -39,6 +39,7 @@ Produce a structured exam-intelligence report with citations `[<file>, Slide/Pag
 
 ## Guardrails
 
+- **Midterm Scope Gate:** When operating in `midterm` mode, prioritize Midsem PYQs first. If `past_papers` also contains Endsem/Comprehensive papers, cross-check each question against currently indexed `slides` and `companion_notes`—include questions mapping to indexed midterm modules, and explicitly exclude or tag unindexed topics as `[Deferred — Post-Midsem]`.
 - Never invent past-paper appearances, years, or marks not verified in `references/<slug>/past_papers/`.
 - If a paper's marks were not auto-tagged in `pyq-index.md`, inspect the matched section before quoting marks, or mark `Marks: unspecified in text`.
 - Tag any general exam-strategy commentary not grounded in the files as `[Outside Notes]`.

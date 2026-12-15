@@ -1,6 +1,6 @@
 # CLAUDE.md — Claude Code Entry Instructions
 
-This repository (`mtech-sem3-skills`) provides 5 grounded M.Tech AI/ML Semester 3 exam-prep skills covering `conversational-ai`, `llm-for-genai`, `nlp-applications`, and `social-media-analytics`.
+This repository (`mtech-sem3-skills`) provides 6 grounded M.Tech AI/ML Semester 3 exam-prep skills (`concept-tutor`, `pyq-analyzer`, `exam-drill`, `viva-coach`, `cheatsheet-builder`, `study-plan-creator`) covering `conversational-ai`, `llm-for-genai`, `nlp-applications`, and `social-media-analytics`.
 
 ## Mandatory Startup Order
 

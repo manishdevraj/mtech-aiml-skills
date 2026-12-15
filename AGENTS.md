@@ -61,10 +61,11 @@ Do not reference, ingest, or index any other subject folder.
 | Interactive past-paper exam practice (1 question at a time + grading) | `skills/exam-drill/SKILL.md` |
 | Adversarial oral-exam / viva questioning and defense scoring | `skills/viva-coach/SKILL.md` |
 | Exam-ready module revision sheet with PYQ Hotspots | `skills/cheatsheet-builder/SKILL.md` |
+| Day-by-day Midterm (closed-book) or Endsem (open-book slides-only) study plan | `skills/study-plan-creator/SKILL.md` |
 
 ---
 
 ## 6. Persistent Weak-Topics Memory (`memory/weak-topics.md`)
 
-- Read `memory/weak-topics.md` at the start of `concept-tutor`, `exam-drill`, and `viva-coach` sessions to reinforce prior gaps.
+- Read `memory/weak-topics.md` at the start of `concept-tutor`, `exam-drill`, `viva-coach`, and `study-plan-creator` sessions to reinforce prior gaps.
 - When a student misses a question or struggles on a defense, offer to append or update a row in `memory/weak-topics.md` (`Date | Subject | Topic | Mistake / Gap | Source Citation | Status`). Keep historical `Mastered` rows for progress tracking.

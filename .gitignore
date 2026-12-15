@@ -28,5 +28,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Pytest
+# Pytest & dry-run artifacts
 .pytest_cache/
+tests/dry_runs/

@@ -1,77 +1,44 @@
-# M.Tech AI/ML Semester 3 Skills (`mtech-aiml-skills`)
+# M.Tech AI/ML Semester 3 Skills (`mtech-sem3-skills`)
 
-Grounded M.Tech AI/ML Semester 3 exam-prep and revision skills covering `conversational-ai`, `llm-for-genai`, `nlp-applications`, and `social-media-analytics` — backed by a zero-dependency local SQLite FTS5 index (`index/study_index.db`, auto-built on first search), strict `[file, Slide/Page N]` citations, `[Outside Notes]` boundary tagging, and a persistent weak-topics log (`memory/weak-topics.md`). Works across **Claude Web (`claude.ai`)**, **Claude Desktop (macOS / Windows)**, **Claude Code**, **Codex CLI**, **Cursor**, **Hermes**, and any agent supporting the [`SKILL.md`](https://agentskills.io) standard.
+Grounded exam-prep and revision skills for **M.Tech AI/ML Semester 3**, built on the [`SKILL.md`](https://agentskills.io) standard with local SQLite FTS5 citation search (`index/study_index.db`, auto-built on first run), strict `[file, Slide/Page N]` citations, `[Outside Notes]` boundary tagging, Midterm Scope Gating, and persistent weak-topics tracking (`memory/weak-topics.md`).
 
----
-
-## Install (Cross-Platform)
-
-### Claude Web (`claude.ai`)
-1. Open [claude.ai](https://claude.ai) → click **Customize** in the sidebar → open **Plugins**.
-2. Click **Add** → **Add marketplace** → **Add from a repository**.
-3. Paste `manishdevraj/mtech-aiml-skills` and click **Sync**.
-4. Switch to **Discover**, find **mtech-aiml-skills**, and click **Add**.
-
-> **Note:** Plugins on `claude.ai` require a paid Claude plan with code execution enabled. `scripts/search_notes.py` uses only Python's standard library (`sqlite3` FTS5) and automatically builds `index/study_index.db` on its first query with zero `pip install` needed.
-
-### Claude Desktop (macOS & Windows)
-1. Open **Claude Desktop** → **Customize** (left sidebar) → **Plugins**.
-2. Click **Add** (top right) → **Add marketplace** → **Add from a repository**.
-3. Paste `manishdevraj/mtech-aiml-skills` and **Sync**.
-4. Open **Discover**, click **+** on the **mtech-aiml-skills** card, then verify it is enabled under **Yours**.
-
-### Claude Code (CLI / VS Code / JetBrains — macOS, Linux, Windows)
-Install via plugin marketplace:
-```bash
-/plugin marketplace add manishdevraj/mtech-aiml-skills
-/plugin install mtech-aiml-skills@mtech-aiml-skills
-```
-Or clone locally and open as your working directory (`.claude/skills/` symlinks auto-register all 5 skills):
-```bash
-git clone https://github.com/manishdevraj/mtech-aiml-skills.git
-cd mtech-aiml-skills
-```
-> **Windows note:** If Git checked out `.claude/skills/*` as plain text files (when Developer Mode / `core.symlinks` is off), recreate them as directory junctions in Command Prompt (no admin needed):
-> ```cmd
-> for /d %s in (skills\*) do mklink /J .claude\skills\%~nxs ..\..\%s
-> ```
-
-### Codex CLI
-```bash
-codex plugin marketplace add manishdevraj/mtech-aiml-skills
-codex plugin add mtech-aiml-skills@mtech-aiml-skills
-```
-
-### Any Agent (`skills` CLI / Hermes / Cursor)
-```bash
-npx skills add manishdevraj/mtech-aiml-skills
-```
+### Covered Subjects (Strict 4-Subject Allowlist)
+- `conversational-ai` — Conversational AI ([syllabus](references/conversational-ai/syllabus-index.md) · [PYQs](references/conversational-ai/pyq-index.md))
+- `llm-for-genai` — LLMs for Generative AI ([syllabus](references/llm-for-genai/syllabus-index.md) · [PYQs](references/llm-for-genai/pyq-index.md))
+- `nlp-applications` — NLP Applications ([syllabus](references/nlp-applications/syllabus-index.md) · [PYQs](references/nlp-applications/pyq-index.md))
+- `social-media-analytics` — Social Media Analytics ([syllabus](references/social-media-analytics/syllabus-index.md) · [PYQs](references/social-media-analytics/pyq-index.md))
 
 ---
 
-## The 5 Skills & Example Prompts
+## The 6 Skills — Copy-Pasteable Midterm (Closed-Book) Prompts
 
-| Skill | What it does | Example Natural-Language Prompt |
+| Skill | Role | Midterm (Closed-Book) Prompt |
 |---|---|---|
-| [`concept-tutor`](skills/concept-tutor/SKILL.md) | Explains concepts from `slides` + `companion_notes`, reconciles differences, and cites every claim. | *"Explain KV Cache and Grouped-Query Attention from `llm-for-genai` and reconcile any differences between the slides and companion notes."* |
-| [`pyq-analyzer`](skills/pyq-analyzer/SKILL.md) | Cross-references `past_papers` vs `slides`/`companion_notes` to rank high-frequency topics, recurring numericals, and untested modules. | *"Analyze all past papers for `nlp-applications` to rank high-frequency topics, recurring numericals, and untested slide modules."* |
-| [`exam-drill`](skills/exam-drill/SKILL.md) | Interactive one-question-at-a-time practice modeled on `past_papers` style & marks; grades against notes and logs misses to `memory/weak-topics.md`. | *"Run a 5-question midsem-style numerical and short-answer drill on `social-media-analytics` centrality measures, one question at a time."* |
-| [`viva-coach`](skills/viva-coach/SKILL.md) | Adversarial oral-exam questioning on architectures, trade-offs, failure modes, and metrics with a defense scorecard. | *"Put me through a 5-round adversarial viva on RAG and function-calling failure modes in `conversational-ai` and score my precision."* |
-| [`cheatsheet-builder`](skills/cheatsheet-builder/SKILL.md) | Builds exam-ready module revision sheets with definitions, formulas, comparison tables, and a **PYQ Hotspots** section. | *"Build a compact exam revision sheet for `llm-for-genai` optimization and quantization with formulas, comparison tables, and PYQ Hotspots."* |
+| [`concept-tutor`](skills/concept-tutor/SKILL.md) | Grounded explanations & slide vs. companion-note reconciliation | *"Explain FlashAttention and KV Cache from `llm-for-genai`, highlight exact formulas, and reconcile any differences between slides and companion notes."* |
+| [`pyq-analyzer`](skills/pyq-analyzer/SKILL.md) | PYQ frequency ranking, recurring numericals & Midterm Scope Gate | *"Analyze `nlp-applications` past papers in midterm mode: rank high-frequency topics, recurring numericals, and defer post-midsem Endsem topics."* |
+| [`exam-drill`](skills/exam-drill/SKILL.md) | One-question-at-a-time closed-book PYQ practice + weak-topic logging | *"Run a 5-question closed-book midterm drill on `conversational-ai` (BM25, RRF, QLoRA VRAM, 7-stage pipeline), one question at a time, and log misses."* |
+| [`viva-coach`](skills/viva-coach/SKILL.md) | Adversarial oral-exam questioning & defense scorecard | *"Run a 5-round adversarial viva on `social-media-analytics` centrality measures and community detection trade-offs and score my precision."* |
+| [`cheatsheet-builder`](skills/cheatsheet-builder/SKILL.md) | Exam-ready module formula/comparison sheet + PYQ Hotspots | *"Build a closed-book midterm revision sheet for `llm-for-genai` decoding strategies (Greedy, Top-K, Top-P, Temperature) with formulas and PYQ Hotspots."* |
+| [`study-plan-creator`](skills/study-plan-creator/SKILL.md) | Day-by-day Midterm (closed-book) & Endsem (open-book slides-only) plans | *"Build a 5-day closed-book Midterm study plan for `llm-for-genai` at 2.5 hrs/day with Tier 1–3 ROI, Priority Slides, Formula Drills, and recall checkpoints."* |
 
 ---
 
-## Local Pipeline & Verification
+## Cross-Platform Install
+- **Claude Web (`claude.ai`) & Claude Desktop (macOS / Windows):** Customize → Plugins → Add → Add marketplace → Add from a repository → `manishdevraj/mtech-aiml-skills` → Sync → Discover → **Add**.
+- **Claude Code (CLI / VS Code / JetBrains):** `/plugin marketplace add manishdevraj/mtech-aiml-skills` then `/plugin install mtech-aiml-skills@mtech-aiml-skills` (or clone directly; `.claude/skills/*` symlinks auto-register all 6 skills. On Windows without symlinks: `for /d %s in (skills\*) do mklink /J .claude\skills\%~nxs ..\..\%s`).
+- **Codex CLI:** `codex plugin marketplace add manishdevraj/mtech-aiml-skills && codex plugin add mtech-aiml-skills@mtech-aiml-skills`.
+
+---
+
+## Adding Endsem Slides Later (4-Command Refresh)
+
+Drop new Endsem slide decks into `raw_sources/<subject>/` and run:
 
 ```bash
-# Search notes directly (auto-builds index/study_index.db on first run — zero pip deps)
-python3 scripts/search_notes.py --subject llm-for-genai --source-type all --query "KV cache" --top-k 5
-
-# Rebuild after adding new files to raw_sources/ (requires: pip install -r requirements.txt)
 python3 scripts/audit_sources.py
 python3 scripts/ingest_corpus.py
+python3 scripts/enrich_vision.py --mode ocr
 python3 scripts/build_index.py
-
-# Run repository verification suite
-pytest -v
 ```
+
+Then run `pytest -v` to verify allowlist hygiene, manifest/OCR coverage, FTS5 search, and all 6 skill schemas.
