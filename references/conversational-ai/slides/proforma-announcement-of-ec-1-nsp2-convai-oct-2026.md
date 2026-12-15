@@ -104,4 +104,8 @@ A2
 
 ## [Slide 2]
 
-*[No extractable text on this page/slide — image or scanned content]*
+
+<!-- vision-ocr -->
+[The provided image is completely blank.]
+<!-- /vision-ocr -->
+

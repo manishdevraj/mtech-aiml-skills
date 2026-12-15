@@ -218,4 +218,8 @@ Final DPO loss = -log (0.535) =0.63 (1 mark)
 
 ## [Page 4]
 
-*[No extractable text on this page/slide — image or scanned content]*
+
+<!-- vision-ocr -->
+*(The provided image is entirely blank. No text or questions are present to transcribe.)*
+<!-- /vision-ocr -->
+

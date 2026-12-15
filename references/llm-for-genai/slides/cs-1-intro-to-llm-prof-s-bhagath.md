@@ -29,7 +29,11 @@ Disclaimer and Acknowledgement
 
 ## [Slide 3]
 
-Handout
+
+
+<!-- vision-ocr -->
+# Handout
+<!-- /vision-ocr -->
 
 ## [Slide 4]
 
@@ -63,11 +67,26 @@ Agenda
 
 ## [Slide 6]
 
-Introduction to LLMs and Generative AI
+
+
+<!-- vision-ocr -->
+# Introduction to LLMs and Generative AI
+<!-- /vision-ocr -->
 
 ## [Slide 7]
 
-Language AI
+
+
+<!-- vision-ocr -->
+# Language AI
+
+[Technical Diagram Summary: A flowchart illustrating the capabilities of Language AI processing textual input. At the top, "Text input" (Unstructured data / NL) feeds into a central box labeled "Language AI" ("Processes the input text"). This branches downward into three task types:
+1. "Text output" (Generative modeling)
+2. "Embeddings" (Numeric values)
+3. "Classification" (Identify targets)]
+
+Figure 1-2. Language AI is capable of many tasks by processing textual input.
+<!-- /vision-ocr -->
 
 ## [Slide 8]
 
@@ -164,11 +183,24 @@ replaces it.
 
 ## [Slide 14]
 
-Tokenization
+
+<!-- vision-ocr -->
+# Tokenization
+<!-- /vision-ocr -->
 
 ## [Slide 15]
 
-Vocabulary Building
+
+<!-- vision-ocr -->
+# Vocabulary Building
+
+[Diagram Summary: A three-step flowchart illustrating vocabulary building from a complete training dataset. 
+1. **Input text** ("The quick brown fox jumps over the lazy dog", noting the training set consists of only one sentence for illustration purposes) is processed via **Tokenization**, breaking down the input text into individual tokens (`The`, `quick`, `brown`, ...). 
+2. **Tokenized training dataset** feeds into building a **Vocabulary** containing all unique tokens sorted alphabetically. 
+3. Each unique token is mapped to a unique integer called a **Token ID** (e.g., `brown` $\rightarrow$ `0`, `dog` $\rightarrow$ `1`, `fox` $\rightarrow$ `2`, `jumps` $\rightarrow$ `3`, `lazy` $\rightarrow$ `4`, `over` $\rightarrow$ `5`, `quick` $\rightarrow$ `6`, `the` $\rightarrow$ `7`).]
+
+Figure 2.6 We build a vocabulary by tokenizing the entire text in a training dataset into individual tokens. These individual tokens are then sorted alphabetically, and duplicate tokens are removed. The unique tokens are then aggregated into a vocabulary that defines a mapping from each unique token to a unique integer value. The depicted vocabulary is purposefully small and contains no punctuation or special characters for simplicity.
+<!-- /vision-ocr -->
 
 ## [Slide 16]
 
@@ -444,19 +476,49 @@ Token Embeddings and positional encoding
 
 ## [Slide 26]
 
+
+<!-- vision-ocr -->
 Tokens to token IDs
+
+Figure 2.7 Starting with a new text sample, we tokenize the text and use the vocabulary to convert the text tokens into token IDs. The vocabulary is built from the entire training set and can be applied to the training set itself and any new text samples. The depicted vocabulary contains no punctuation or special characters for simplicity.
+
+Figure 3-5. The tokenizer has a vocabulary of 50,000 tokens. The model has token embeddings associated with those embeddings.
+<!-- /vision-ocr -->
 
 ## [Slide 27]
 
-Adding special context tokens
+
+<!-- vision-ocr -->
+# Adding special context tokens
+
+- **Figure 2.9** We add special tokens to a vocabulary to deal with certain contexts. For instance, we add an `<unk>` token to represent new and unknown words that were not part of the training data and thus not part of the existing vocabulary. Furthermore, we add an `<endoftext>` token that we can use to separate two unrelated text sources.
+
+- **Figure 2.10** When working with multiple independent text source, we add `<endoftext>` tokens between these texts. These `<endoftext>` tokens act as markers, signaling the start or end of a particular segment, allowing for more effective processing and understanding by the LLM.
+<!-- /vision-ocr -->
 
 ## [Slide 28]
 
-Token IDs to Token Embeddings
+
+<!-- vision-ocr -->
+# Token IDs to Token Embeddings
+
+[Diagram Summary: The slide illustrates the process of converting input text into token IDs and subsequently into token embeddings. 
+1. Top red-boxed diagram: Shows the pipeline from "Input text" ("This is an example."), which is split into "Tokenized text" (`This`, `is`, `an`, `example`, `.`), mapped to "Token IDs" (`40134`, `2052`, `133`, `389`, `12`), and finally converted into "Token embeddings" represented by vector boxes.
+2. Bottom diagram (Figure 2-7): Illustrates a "Trained tokenizer" mapping Token IDs (e.g., $0 \rightarrow !$, $1 \rightarrow "$, ..., $50,257$) to a "Language model" containing corresponding "Token embeddings" matrices (rows $0, 1, \dots, 50,257$ mapped to embedding vectors).]
+
+Figure 2-7. A language model holds an embedding vector associated with each token in its tokenizer.
+<!-- /vision-ocr -->
 
 ## [Slide 29]
 
-Embeddings
+
+<!-- vision-ocr -->
+# Embeddings
+
+Figure 1-8. The values of embeddings represent properties that are used to represent words. We may oversimplify by imagining that dimensions represent concepts (which they don't), but it helps express the idea.
+
+Figure 1-9. Embeddings of words that are similar will be close to each other in dimensional space.
+<!-- /vision-ocr -->
 
 ## [Slide 30]
 
@@ -530,11 +592,26 @@ Real scale: Llama 3 8B: E is 128,256 × 4096 ≈ 525M parameters.
 
 ## [Slide 31]
 
-Types of text embeddings
+
+<!-- vision-ocr -->
+# Types of text embeddings
+
+[Diagram: A flowchart titled "Figure 1-10. Embeddings can be created for different types of input." showing how inputs of varying granularities are processed by a Representation model:
+- Document level: Input "The dominant sequence transduction models are based on complex..." feeds into the Representation model to produce Document embeddings.
+- Sentence level: Input "My cat is cute." feeds into the Representation model to produce Sentence embeddings.
+- Token/Word level: Input "Her vocalization was melodic" is split into tokens ("Her", "vocal", "##ization", "was", "melodic"), which are fed into the Representation model to produce Token embeddings, Word embeddings (aggregated from tokens), and sentence-level compositions.]
+<!-- /vision-ocr -->
 
 ## [Slide 32]
 
-Positional embeddings
+
+<!-- vision-ocr -->
+# Positional embeddings
+
+[Diagram: A schematic illustrating the addition of positional embeddings to token embeddings to form input embeddings for an LLM. Four columns of 3-dimensional vectors are shown. The bottom row represents "Token embeddings" (with values set to 1, 1, 1 for simplicity). The middle row represents "Positional embeddings" containing values like $[1.1, 1.2, 1.3]$, $[2.1, 2.2, 2.3]$, etc. An addition operator ($+$) is placed between token and positional embeddings in each column. Arrows point upward to the top row representing "Input embeddings" resulting from the vector addition (e.g., $1+1.1=2.1$, $1+1.2=2.2$, etc.). Annotations point out "Embedding of the first token" and "Embedding of the third token".]
+
+Figure 2.18 Positional embeddings are added to the token embedding vector to create the input embeddings for an LLM. The positional vectors have the same dimension as the original token embeddings. The token embeddings are shown with value $1$ for simplicity.
+<!-- /vision-ocr -->
 
 ## [Slide 33]
 
@@ -676,7 +753,10 @@ Research Papers
 
 ## [Slide 42]
 
-Addidtional Review slides
+
+<!-- vision-ocr -->
+# Addidtional Review slides
+<!-- /vision-ocr -->
 
 ## [Slide 43]
 
@@ -737,4 +817,16 @@ multimodal systems (speech-text, vision-language) extend the same blueprint
 
 ## [Slide 46]
 
-Transformer Encoder-Decoder
+
+<!-- vision-ocr -->
+# Transformer Encoder-Decoder
+
+[Diagram: A detailed architectural schematic of the Transformer Encoder-Decoder model. On the left, the Encoder stack ($N\times$) takes "Inputs", adds "Positional Encoding", passes through "Input Embedding", followed by alternating blocks of Multi-Head Attention, Add & Norm, Feed Forward, and Add & Norm. The Decoder stack ($N\times$) takes "Outputs (shifted right)", adds "Positional Encoding", passes through "Output Embedding", followed by "Masked Multi-Head Attention", "Multi-Head Attention" (interacting with the encoder output), and "Feed Forward" layers with "Add & Norm" steps, ending in a Linear layer and Softmax to output "Output Probabilities". In the center ("Zoom-In!"), the "Multi-head attention" module shows inputs $V, K, Q$ mapped via parallel Linear layers into "Scaled Dot-Product Attention" heads ($h$), concatenated ("Concat"), and passed through a final "Linear" layer. On the right ("Zoom-In!"), the "Scaled dot-product attention" block shows $Q, K, V$ inputs passing through MatMul, Scale, Mask (opt.), SoftMax, and another MatMul to produce the attention output.]
+
+$$\begin{aligned}
+\text{MultiHeadAttn}(\mathbf{X}) &= (\text{head}_1 \oplus \text{head}_2 \dots \oplus \text{head}_h)\mathbf{W}^O \\
+\mathbf{Q} &= \mathbf{X}\mathbf{W}_i^Q \;;\; \mathbf{K} = \mathbf{X}\mathbf{W}_i^K \;;\; \mathbf{V} = \mathbf{X}\mathbf{W}_i^V \\
+\text{head}_i &= \textit{SelfAttention}(\mathbf{Q}, \mathbf{K}, \mathbf{V})
+\end{aligned}$$
+<!-- /vision-ocr -->
+

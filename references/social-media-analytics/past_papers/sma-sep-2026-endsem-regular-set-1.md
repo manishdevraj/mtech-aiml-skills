@@ -221,8 +221,15 @@ Predicted edges :
 
 ## [Page 5]
 
-*[No extractable text on this page/slide — image or scanned content]*
+
+<!-- vision-ocr -->
+*(The provided image is entirely blank. No text or questions are present to transcribe.)*
+<!-- /vision-ocr -->
 
 ## [Page 6]
 
-*[No extractable text on this page/slide — image or scanned content]*
+
+<!-- vision-ocr -->
+*(The provided image is entirely blank. No text or questions are present to transcribe.)*
+<!-- /vision-ocr -->
+

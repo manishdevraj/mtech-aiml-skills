@@ -45,6 +45,7 @@
 
 ### [`slides/proforma-announcement-of-ec-1-nsp2-convai-oct-2026.md`](slides/proforma-announcement-of-ec-1-nsp2-convai-oct-2026.md)
 - Slide 1: Quizzes
+- Slide 2: <!-- vision-ocr -->
 
 ### [`slides/session-02-llm-foundations-a71a64.md`](slides/session-02-llm-foundations-a71a64.md)
 - Slide 1: BITS Pilani

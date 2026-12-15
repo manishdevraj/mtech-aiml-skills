@@ -360,4 +360,8 @@ quantization halves the weight-hosting footprint, compounding with the throughpu
 
 ## [Page 6]
 
+
+<!-- vision-ocr -->
 ***********
+<!-- /vision-ocr -->
+

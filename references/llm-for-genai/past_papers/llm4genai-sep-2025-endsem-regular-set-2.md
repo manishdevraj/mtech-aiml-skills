@@ -450,4 +450,8 @@ reconstruct the full procedure at generation time).
 
 ## [Page 9]
 
-*[No extractable text on this page/slide — image or scanned content]*
+
+<!-- vision-ocr -->
+[The provided image is completely blank.]
+<!-- /vision-ocr -->
+

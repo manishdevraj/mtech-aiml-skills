@@ -50,16 +50,16 @@
 ### [`slides/cs-1-intro-to-llm-prof-s-bhagath.md`](slides/cs-1-intro-to-llm-prof-s-bhagath.md)
 - Slide 1: BITS Pilani
 - Slide 2: Large Language Models for Generative AI
-- Slide 3: Handout
+- Slide 3: <!-- vision-ocr -->
 - Slide 4: BITS Pilani, Pilani Campus
 - Slide 5: Agenda
-- Slide 6: Introduction to LLMs and Generative AI
-- Slide 7: Language AI
 - Slide 8: Probabilistic Language Models
 - Slide 9: What is a Large Language Model?
 - Slide 10: Conditional generation of text
 - Slide 11: Generative AI
 - Slide 12: Building blocks of LLM
+- Slide 13: Transformer LLM
+- Slide 16: • Common words get their own token; rare words are split into (sometimes intuitive, sometimes not)
 
 ### [`slides/cs-1-intro-to-llm.md`](slides/cs-1-intro-to-llm.md)
 - Slide 1: Dr. Monali Mavani

@@ -128,4 +128,8 @@ Edges (E): (A–B), (A–D), (B–C), (B–E), (C–F), (D–E), (D–F), (E–F
 
 ## [Page 3]
 
-*[No extractable text on this page/slide — image or scanned content]*
+
+<!-- vision-ocr -->
+*(The provided image is entirely blank. No text or questions are present to transcribe.)*
+<!-- /vision-ocr -->
+
