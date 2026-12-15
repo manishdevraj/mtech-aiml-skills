@@ -1,23 +1,20 @@
 ---
-source: CS-1 Intro to LLM - Prof. Monali.pptx
-course: llm-for-genai
-kind: slides
-module: unspecified
-total_slides: 46
-ingested_at: 2026-12-15
+subject: llm-for-genai
+source_type: slides
+original_file: "raw_sources/llm-for-genai/electives/Lecture slides, codes/Annotated slides by professors/CS-1 Intro to LLM - Prof. Monali.pptx"
+sha256: 28a7edc56651ec11957c17c8787ff50c29ca7ebb5bfea4848a361648f4fbd676
+page_count: 46
 ---
 
 # CS-1 Intro to LLM - Prof. Monali
 
-<!-- slide:1 -->
-## Slide 1
+## [Slide 1]
 
 Dr. Monali Mavani
 Large Language Models for Generative AI
 AIML* ZG536
 
-<!-- slide:2 -->
-## Slide 2
+## [Slide 2]
 
 Large Language Models for Generative AI
 The content for these slides has been obtained from books and various other source on the Internet
@@ -26,14 +23,13 @@ I have provided source information wherever necessary
 I have added and modified the content to suit the requirements of the course
 Disclaimer and Acknowledgement
 
-<!-- slide:3 -->
-## Slide 3
+## [Slide 3]
 
 Handout
 
-<!-- slide:4 -->
-## Slide 4: Evaluation
+## [Slide 4]
 
+**Evaluation**
 BITS Pilani, Pilani Campus
 
 | Component | Details | Weightage |
@@ -42,8 +38,7 @@ BITS Pilani, Pilani Campus
 | Mid-term Exam | Closed Book | 30% |
 | End Semester Exam | Open Book | 35% |
 
-<!-- slide:5 -->
-## Slide 5
+## [Slide 5]
 
 Agenda
 Introduction to LLMs and Generative AI
@@ -56,19 +51,17 @@ Building blocks of LLM
   - Language Modelling Head
 LLM landscape
 
-<!-- slide:6 -->
-## Slide 6
+## [Slide 6]
 
 Introduction to LLMs and Generative AI
 
-<!-- slide:7 -->
-## Slide 7
+## [Slide 7]
 
 Language AI
 
-<!-- slide:8 -->
-## Slide 8: Probabilistic Language Models
+## [Slide 8]
 
+**Probabilistic Language Models**
 8
 A language model assigns probabilities to sequences of tokens. It can compute either:
 1 Probability of a sentence
@@ -90,8 +83,7 @@ attention: GPT, Llama, Qwen
 Hybrid
 attention + Mamba (Jamba)
 
-<!-- slide:9 -->
-## Slide 9
+## [Slide 9]
 
 What is a Large Language Model?
 LLMs are deep neural networks (Transformers) trained with self-supervised next-token prediction on massive, filtered text corpora: web data, code, books and papers (e.g. ~15T tokens for Llama 3, ~36T for Qwen3).
@@ -100,8 +92,7 @@ LLMs are deep neural networks (Transformers) trained with self-supervised next-t
   - Training data: trillions of tokens
   - Context window (often also implied): from 2K tokens (GPT-3) to 128K+ (Llama 3.1, Qwen3)
 
-<!-- slide:10 -->
-## Slide 10
+## [Slide 10]
 
 Conditional generation of text
 Almost any NLP task can be modeled as word prediction in a large language model
@@ -112,8 +103,7 @@ E.g. Question Answering
 P(w|Q: Who wrote the book ‘‘The Origin of Species"? A:)
 Then vs now: one fine-tuned model per task (e.g. BERT + classifier) → one LLM, many tasks, via the prompt
 
-<!-- slide:11 -->
-## Slide 11
+## [Slide 11]
 
 Generative AI
 Fundamental intuition of language models
@@ -122,8 +112,7 @@ Fundamental intuition of language models
 The process of generating natural language text with LLMs is called decoding.
 The idea of using computational models to generate text, code, speech, images, video, audio, constitutes the important new area called Generative AI
 
-<!-- slide:12 -->
-## Slide 12
+## [Slide 12]
 
 Building blocks of LLM
   - Tokenization: BPE, Byte-level BPE
@@ -131,8 +120,7 @@ Building blocks of LLM
   - Attention Mechanism & Transformer
   - Language Modelling Head
 
-<!-- slide:13 -->
-## Slide 13
+## [Slide 13]
 
 Transformer LLM
 We use transformers to create generative models
@@ -141,18 +129,15 @@ Attention = talk between tokens.
 FFN = think per token.
 Residual stream = each sub-layer adds to X, never replaces it.
 
-<!-- slide:14 -->
-## Slide 14
+## [Slide 14]
 
 Tokenization
 
-<!-- slide:15 -->
-## Slide 15
+## [Slide 15]
 
 Vocabulary Building
 
-<!-- slide:16 -->
-## Slide 16
+## [Slide 16]
 
 Common words get their own token; rare words are split into (sometimes intuitive, sometimes not) pieces.
 Worst case: a word splits into as many tokens as it has characters (or bytes).
@@ -178,8 +163,7 @@ Notation note
 ## marks a continuation in WordPiece (BERT).
 Byte-level BPE (GPT, Llama, Qwen) marks a leading space instead: Ġtasty
 
-<!-- slide:17 -->
-## Slide 17
+## [Slide 17]
 
 17
 Types of tokens
@@ -217,8 +201,7 @@ Vocab = 256 UTF-8 bytes, so nothing is ever OOV, but sequences get much longer. 
 Subword split shown is illustrative; real splits depend on the learned vocabulary.
 Byte-level BPE = subword merges built on top of bytes (used by Llama, Qwen, DeepSeek, gpt-oss)
 
-<!-- slide:18 -->
-## Slide 18
+## [Slide 18]
 
 Subword tokenization
 Training corpus
@@ -247,8 +230,7 @@ Vocabulary is built dynamically
   - Rare words are split into sub-words
 Every tokenizer has two parts
 
-<!-- slide:19 -->
-## Slide 19
+## [Slide 19]
 
 Byte Pair Encoding
 Pre-tokenize: split the corpus into words (rule-based)
@@ -260,8 +242,7 @@ Find the most frequent adjacent pair across all words, weighted by word frequenc
 Merge the winner: (“u”,”g”) → new token “ug”, added to the vocabulary: [b, g, h, n, p, s, u, ug]
 Repeat on the updated corpus until the vocabulary reaches the target size
 
-<!-- slide:20 -->
-## Slide 20
+## [Slide 20]
 
 Byte Pair Encoding
 
@@ -279,9 +260,9 @@ But what about mug?
 "m" is not in the vocabulary → [UNK].
 Fix: start from 256 bytes, not characters → byte-level BPE
 
-<!-- slide:21 -->
-## Slide 21: Byte-level BPE
+## [Slide 21]
 
+**Byte-level BPE**
 Byte-level BPE is a subtype of BPE that uses bytes instead of characters as basic token component.
 Vocabulary is not created based on characters, but based on bytes.
 Characters are decomposed as the associated sequence of bytes in the unicode representation
@@ -292,8 +273,7 @@ E.g.
   - vocabulary simply records “ID 256 = bytes [117 103] = "ug"”
 This removes completely the possibility of unseen characters and saves space when representing individual elements (i.e. bytes) in the vocabulary.
 
-<!-- slide:22 -->
-## Slide 22
+## [Slide 22]
 
 Byte Pair Encoding
 Advantages:
@@ -304,16 +284,16 @@ Limitations:
 Can produce fragmented tokens for some languages, especially those with complex morphology.
 May not capture semantic meaning as effectively as other tokenization methods.
 
-<!-- slide:23 -->
-## Slide 23: SentencePiece
+## [Slide 23]
 
+**SentencePiece**
 Open-Source Framework: Developed by Google, SentencePiece is a subword tokenization library implementing both BPE and Unigram Language Model algorithms.
 Language-Agnostic (No Pre-Tokenizer Needed): Operates directly on raw text streams without relying on language-specific word splitters, making it effective for unsegmented languages such as Chinese, Japanese, and Thai.
 Architectural Legacy: Served as the core tokenization backend for foundational models including Google's T5 and Gemma, as well as Meta's Llama 1 and 2.
 
-<!-- slide:24 -->
-## Slide 24: Which tokenizer framework should I use?
+## [Slide 24]
 
+**Which tokenizer framework should I use?**
 What are you trying to do?
 Train a new tokenizer
 (or extend one)
@@ -336,34 +316,29 @@ Encode/decode only, cannot train
 Claude & Gemini: no full local library, so count tokens via their API.
 HF: you tokenize, then the model runs. API: the server tokenizes, and you use tiktoken only to count and trim.
 
-<!-- slide:25 -->
-## Slide 25: Token Embeddings and positional encoding
+## [Slide 25]
 
-*[No extractable text on this page/slide — image or diagram only]*
+**Token Embeddings and positional encoding**
 
-<!-- slide:26 -->
-## Slide 26
+## [Slide 26]
 
 Tokens to token IDs
 
-<!-- slide:27 -->
-## Slide 27
+## [Slide 27]
 
 Adding special context tokens
 
-<!-- slide:28 -->
-## Slide 28
+## [Slide 28]
 
 Token IDs to Token Embeddings
 
-<!-- slide:29 -->
-## Slide 29
+## [Slide 29]
 
 Embeddings
 
-<!-- slide:30 -->
-## Slide 30: Embedding layer: look up a row
+## [Slide 30]
 
+**Embedding layer: look up a row**
 30
 E (|V| × d) has one row per vocabulary token. Values start random and are learned during training.
 1 Text → token IDs
@@ -394,18 +369,15 @@ n = 4 tokens, d = 3
 Same token → same vector, wherever it appears. Position is added separately (positional encoding).
 Real scale: Llama 3 8B: E is 128,256 × 4096 ≈ 525M parameters.
 
-<!-- slide:31 -->
-## Slide 31
+## [Slide 31]
 
 Types of text embeddings
 
-<!-- slide:32 -->
-## Slide 32
+## [Slide 32]
 
 Positional embeddings
 
-<!-- slide:33 -->
-## Slide 33
+## [Slide 33]
 
 Positional Encoding
 Attention has no inherent sense of order, so position information must be injected for the model to infer sequence structure
@@ -413,19 +385,16 @@ Learned positional embeddings (GPT-2, BERT): a trainable lookup table with one v
 Sinusoidal encodings (original Transformer): fixed sine/cosine functions at multiple frequencies, added to the token embeddings
 Rotary Positional Embeddings, RoPE (Llama, Qwen, DeepSeek): not added to the input; rotates Q and K inside every attention layer so scores depend on relative position (covered in the Advanced Architectures session)
 
-<!-- slide:34 -->
-## Slide 34: Language Modelling Head : Unembedding layer + Softmax layer
+## [Slide 34]
 
-*[No extractable text on this page/slide — image or diagram only]*
+**Language Modelling Head : Unembedding layer + Softmax layer**
 
-<!-- slide:35 -->
-## Slide 35
+## [Slide 35]
 
 Language Modelling Head
 LM maps the final hidden state at each position to vocabulary logits; during training, each position predicts the next token, while during inference the last position is used to generate the next token.
 
-<!-- slide:36 -->
-## Slide 36
+## [Slide 36]
 
 Language Modeling Head
 hLN = output token embedding at position N from the final block L (shape of [1×d)
@@ -440,15 +409,13 @@ Softmax probabilities (y) can be used
   - To help assign a probability to a given text
   - To generate text, (By sampling a word from these probabilities y)
 
-<!-- slide:37 -->
-## Slide 37
+## [Slide 37]
 
 Context length
 Context length represents the maximum number of tokens the model can process
 Due to the autoregressive nature of these models, the current context length will increase as new tokens are generated
 
-<!-- slide:38 -->
-## Slide 38
+## [Slide 38]
 
 Language models landscape
 Early foundation models (late 2010s)
@@ -470,8 +437,7 @@ Alibaba's Qwen models
 DeepSeek's models
 AI2's OLMo 2
 
-<!-- slide:39 -->
-## Slide 39
+## [Slide 39]
 
 Language models landscape
 Levels of openness
@@ -479,8 +445,7 @@ Levels of openness
   - Open-weight models (e.g., Llama, DeepSeek, Qwen): weights available, paper with architecture details, some training details, no data details
   - Open-source models (e.g., OLMo): weights and data available, paper with most details (but not necessarily the rationale, failed experiments)
 
-<!-- slide:40 -->
-## Slide 40
+## [Slide 40]
 
 Recent models
 
@@ -495,8 +460,7 @@ Recent models
 | Mistral | Mistral Large 4 | Efficient sparse MoE design (public preview) |
 | xAI | Grok 4.7 | Parallel multi-agent research and collaborative task execution |
 
-<!-- slide:41 -->
-## Slide 41
+## [Slide 41]
 
 References
 Speech and Language Processing (3rd ed. draft) Dan Jurafsky Jan 2026 - Ch- 2, 7, 8
@@ -506,13 +470,11 @@ https://huggingface.co/learn/llm-course/en/chapter6/5
 Research Papers
 Neural Machine Translation with Byte-Level Subwords
 
-<!-- slide:42 -->
-## Slide 42
+## [Slide 42]
 
 Addidtional Review slides
 
-<!-- slide:43 -->
-## Slide 43
+## [Slide 43]
 
 Encoder-Only Models (e.g., BERT, RoBERTa)
 Encoder-based LLMs learn contextual understanding rather than free-form generation.
@@ -523,8 +485,7 @@ Strengths: Excels at comprehension tasks such as classification, NER, and sentim
 Weaknesses: Not naturally generative; requires adapter heads or fine-tuning for sequence output
 Example: BERT remains a reference model for tasks that require deep bidirectional context.
 
-<!-- slide:44 -->
-## Slide 44
+## [Slide 44]
 
 Decoder-Only Models (e.g., GPT, LLaMA)
 Decoder-based LLMs are trained to predict the next token given all previous ones, capturing temporal dependency through autoregression (progressively generating sequence of outputs).
@@ -536,8 +497,7 @@ Weaknesses: Less efficient for classification or bidirectional reasoning
 Example: GPT models, Meta’s LLaMA series etc.
 GPT 1
 
-<!-- slide:45 -->
-## Slide 45
+## [Slide 45]
 
 Encoder-Decoder Models (e.g., T5, BART)
 These models bridge the understanding and generation paradigms by pairing an encoder (MLM-like) with a decoder (CLM-like)
@@ -547,7 +507,6 @@ Strengths: Effective for translation, summarization, and multimodal pipelines wh
 Weaknesses: Dual stacks increase training complexity and inference latency.
 Example: T5 and BART use span-corruption pre-training and autoregressive decoding; multimodal systems (speech-text, vision-language) extend the same blueprint
 
-<!-- slide:46 -->
-## Slide 46
+## [Slide 46]
 
 Transformer Encoder-Decoder

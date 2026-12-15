@@ -1,28 +1,25 @@
 ---
-source: NLP Applications Session 3- RAG Applications .pptx
-course: nlp-applications
-kind: slides
-module: unspecified
-total_slides: 61
-ingested_at: 2026-12-15
+subject: nlp-applications
+source_type: slides
+original_file: "raw_sources/nlp-applications/sem3/Slides/NLP Applications Session 3- RAG Applications .pptx"
+sha256: 6002ff86ec898b7ebafdf0649c175b2cf8d101488696efc37e5a8c1480636987
+page_count: 61
 ---
 
 # NLP Applications Session 3- RAG Applications 
 
-<!-- slide:1 -->
-## Slide 1: Natural Language Processing Applications
+## [Slide 1]
 
+**Natural Language Processing Applications**
 Lead Instructor Section Instructor
 Dr. Chetana Gavankar Prof. Sonika Bengani
 
-<!-- slide:2 -->
-## Slide 2
+## [Slide 2]
 
 Session 3:
 These slides are prepared by the instructor, with grateful acknowledgement of all those who made their course materials freely available online.
 
-<!-- slide:3 -->
-## Slide 3
+## [Slide 3]
 
 Agenda — What We'll Cover
 01
@@ -44,8 +41,7 @@ Healthcare, Legal, Finance, Customer Service deployments
 Latest Research (2024–25)
 Frontier papers, benchmarks, open problems & future directions
 
-<!-- slide:4 -->
-## Slide 4
+## [Slide 4]
 
 RAG Foundations — What & Why
 What is RAG?
@@ -78,13 +74,11 @@ Grounded Answer
 ✔ Real-time knowledge
 ✔ Domain adaptable
 
-<!-- slide:5 -->
-## Slide 5
+## [Slide 5]
 
-*[No extractable text on this page/slide — image or diagram only]*
+*[No extractable text on this page/slide — image or scanned content]*
 
-<!-- slide:6 -->
-## Slide 6
+## [Slide 6]
 
 User Query: A user asks a question,
 e.g., "What is our policy on international travel?"
@@ -95,8 +89,7 @@ Prompt Enhancement: It creates a new, detailed prompt for the LLM:
 LLM Generation: The LLM generates a clear, concise answer based only on the provided context, preventing hallucination and ensuring accuracy.
 RAG Flow
 
-<!-- slide:7 -->
-## Slide 7
+## [Slide 7]
 
 Naïve RAG — The Classic Pipeline
 1
@@ -153,14 +146,12 @@ Precision pass over top-K candidates
 ⚠ Context window limits
 ⚠ No entity linking
 
-<!-- slide:8 -->
-## Slide 8
+## [Slide 8]
 
 https://hatchworks.com/blog/gen-ai/rag-for-financial-services/
 How RAG Works
 
-<!-- slide:9 -->
-## Slide 9
+## [Slide 9]
 
 Vector RAG
 Ingestion: External data (documents, web pages, etc.) is processed, broken into chunks, and converted into numerical representations called embeddings.
@@ -169,27 +160,23 @@ Retrieval: When a user asks a query, it is also converted into an embedding. The
 Augmentation: The original user query and the retrieved data chunks are combined into a comprehensive prompt for the LLM.
 Generation: The LLM uses this augmented prompt to generate a response that is informed by the retrieved context.
 
-<!-- slide:10 -->
-## Slide 10
+## [Slide 10]
 
 Vector embedding Search
 
-<!-- slide:11 -->
-## Slide 11
+## [Slide 11]
 
 Vector RAG
 https://arxiv.org/abs/2501.09136
 
-<!-- slide:12 -->
-## Slide 12
+## [Slide 12]
 
 While Vector RAG is powerful, it can fall short with multi-faceted or complex questions. This has led to the development of more sophisticated RAG architectures:
 Graph RAG: Leverages the relationships within structured data (knowledge graphs) for more precise and context-aware retrieval.
 Agentic RAG: Introduces autonomous "agents" that can reason, plan, and use tools to improve the retrieval process.
 Advanced RAG
 
-<!-- slide:13 -->
-## Slide 13
+## [Slide 13]
 
 Graph RAG utilizes knowledge graphs—databases that store information as nodes (entities) and edges (relationships)—to enhance retrieval. This is ideal for domains with highly interconnected data, such as finance.
 How it Works:
@@ -199,39 +186,32 @@ Contextualized Retrieval: Retrieves not just individual facts, but also the surr
 GraphRAG
 (https://microsoft.github.io/graphrag/#graphrag-vs-baseline-rag)
 
-<!-- slide:14 -->
-## Slide 14
+## [Slide 14]
 
 Knowledge Graph Embedding
 
-<!-- slide:15 -->
-## Slide 15
+## [Slide 15]
 
 Knowledge Graph use to ground LLM
 
-<!-- slide:16 -->
-## Slide 16
+## [Slide 16]
 
 Knowledge Graph use to ground LLM
 
-<!-- slide:17 -->
-## Slide 17
+## [Slide 17]
 
 Knowledge Graph
 
-<!-- slide:18 -->
-## Slide 18
+## [Slide 18]
 
 Improve results with knowledge graph using Neo4j(DB)
 
-<!-- slide:19 -->
-## Slide 19
+## [Slide 19]
 
 https://www.ontotext.com/blog/matching-skills-and-candidates-with-graph-rag/
 Graph RAG
 
-<!-- slide:20 -->
-## Slide 20
+## [Slide 20]
 
 Graph RAG — Knowledge Graphs Meet LLMs
 Why Knowledge Graphs?
@@ -269,8 +249,7 @@ Global → summary aggregation
 Merge → LLM generation
 🔬 Microsoft GraphRAG (2024) — 3× better global sensemaking vs standard RAG on multi-document corpora benchmarks
 
-<!-- slide:21 -->
-## Slide 21
+## [Slide 21]
 
 | Feature | Naïve RAG | Graph RAG |
 | --- | --- | --- |
@@ -283,8 +262,7 @@ Merge → LLM generation
 
 Vector RAG vs. Graph RAG
 
-<!-- slide:22 -->
-## Slide 22
+## [Slide 22]
 
 Agentic RAG utilizes AI agents to make intelligent decisions about how to best retrieve information. Instead of a linear pipeline, agents can:
 Decompose Complex Queries: Break down a broad question into smaller, manageable sub-queries.
@@ -294,8 +272,7 @@ Self-Correction: Analyze the retrieved information for relevance and quality, an
 This approach is particularly effective for complex research, planning, and problem-solving tasks.
 Agentic RAG
 
-<!-- slide:23 -->
-## Slide 23
+## [Slide 23]
 
 A framework where the LLM acts as an agent, not just a passive generator.
 The agent:
@@ -306,8 +283,7 @@ The agent:
 Core Idea: Make RAG interactive, iterative, and autonomous.
 Agentic RAG
 
-<!-- slide:24 -->
-## Slide 24
+## [Slide 24]
 
 Agentic RAG
 Key Components:
@@ -318,8 +294,7 @@ Planner / Executor – decomposes queries, sequences actions.
 Workflow Example:
 User query → Plan → Retrieve → Reason → Iterate → Final answer
 
-<!-- slide:25 -->
-## Slide 25
+## [Slide 25]
 
 Agentic RAG — Autonomous Retrieval & Reasoning
 The Shift: Static one-shot retrieval → Dynamic, multi-step agents that decide WHAT to retrieve, WHEN, and HOW to synthesize across tools
@@ -361,8 +336,7 @@ Collaboration
 Specialist agents
 with defined roles
 
-<!-- slide:26 -->
-## Slide 26
+## [Slide 26]
 
 Query: “Compare the annual energy output of nuclear vs solar in 2024 globally.”
 Agentic RAG Flow:
@@ -373,19 +347,16 @@ Performs calculations.
 Returns synthesized answer with citations.
 Agentic RAG Example
 
-<!-- slide:27 -->
-## Slide 27
+## [Slide 27]
 
 Agentic RAG
 https://blog.dailydoseofds.com/p/rag-vs-agentic-rag
 
-<!-- slide:28 -->
-## Slide 28
+## [Slide 28]
 
 AI Agentic RAG - Example
 
-<!-- slide:29 -->
-## Slide 29
+## [Slide 29]
 
 RAG Variants — Side-by-Side Comparison
 Dimension
@@ -421,8 +392,7 @@ Linear with vector DB size
 Graph size is bottleneck
 Scales with orchestration
 
-<!-- slide:30 -->
-## Slide 30
+## [Slide 30]
 
 Multimodal RAG
 Our knowledge isn't just in .txt files. It's in:
@@ -436,8 +406,7 @@ A text-only RAG system is blind to this rich, multimodal information. It can't a
   - "What were the Q3 revenue trends based on this chart in the annual report?"
   - "Find the part in the video where the presenter explains the system architecture."
 
-<!-- slide:31 -->
-## Slide 31
+## [Slide 31]
 
 Multimodal RAG is an advanced AI framework that retrieves information from a knowledge base containing multiple data types (modalities) to generate a comprehensive answer.
 It understands: Text, images, tables, and potentially audio/video.
@@ -445,23 +414,20 @@ It connects: The description of a product with its picture. The text of a report
 It enables: Users to ask questions using any modality (text or image) and get answers synthesized from all relevant data.
 Multimodal RAG
 
-<!-- slide:32 -->
-## Slide 32
+## [Slide 32]
 
 Data Ingestion & Chunking: Documents (like PDFs) are broken down. Text is extracted, images are isolated, and tables are identified.
 Multimodal Embeddings: A specialized model creates numerical representations (vectors) for all data types. Critically, it places the vector for an image of a dog near the vector for the word "dog" in a shared "meaning space."
 Vector Database: These multimodal embeddings are stored and indexed for fast similarity search.
 Multimodal RAG
 
-<!-- slide:33 -->
-## Slide 33
+## [Slide 33]
 
 Hybrid Retrieval: When a user asks a query (text or image), the system converts the query into an embedding and retrieves the most similar text chunks, images, or tables from the vector database.
 Generation: The retrieved multimodal context (e.g., a paragraph of text and a relevant chart image) is passed to a powerful Multimodal LLM (like GPT-4o or Gemini) which generates the final, synthesized answer.
 Multimodal RAG
 
-<!-- slide:34 -->
-## Slide 34
+## [Slide 34]
 
 Multimodal RAG
 Processes More Than Text: It integrates diverse data types like images, audio, and video, not just text, for a richer understanding.
@@ -470,8 +436,7 @@ Improves Accuracy: By drawing from multiple data types, it gains better context,
 Enables "Any-to-Any" Search: You can use one data type to find another, such as using a text query to retrieve relevant images or vice-versa.
 Drives Advanced Applications: This technology powers innovative tools like visual search, interactive education, and complex document analysis.
 
-<!-- slide:35 -->
-## Slide 35
+## [Slide 35]
 
 Multimodal RAG Tools and Technology
 Core Technology: Multimodal embedding models (like CLIP) create a unified search space for text, images, and audio.
@@ -484,8 +449,7 @@ Enterprise Solutions: Cloud platforms from Google (Vertex AI), AWS, and Azure of
 > **Speaker Notes:** Morphik: A visual-first RAG platform that interprets documents primarily as images. This approach preserves the crucial context of visual elements like layouts, diagrams, and tables, which is often lost in simple text extraction.
 RAG-Anything: A unified, all-in-one framework designed to handle a wide array of data types. It provides a single, integrated system to process and retrieve information from text, images, tables, and even complex equations
 
-<!-- slide:36 -->
-## Slide 36
+## [Slide 36]
 
 Classical vs Multimodal RAG
 Multimodal RAG extends classical RAG by indexing and retrieving documents containing text, images, tables, and video frames — then fusing those retrieved contexts before generation.
@@ -517,8 +481,7 @@ Multi-vector stores
 ✓
 Instruction-tuned LLMs
 
-<!-- slide:37 -->
-## Slide 37
+## [Slide 37]
 
 Architecture Pipeline
 1
@@ -550,8 +513,7 @@ Gemini 1.5
 ◀ INDEXING PHASE
 QUERY PHASE ▶
 
-<!-- slide:38 -->
-## Slide 38
+## [Slide 38]
 
 Case Study — Healthcare: Clinical Decision Support
 Challenge
@@ -575,8 +537,7 @@ improvement in evidence citation rate
 clinician satisfaction (NPS survey)
 Tech Stack: LangChain · Neo4j Graph RAG · GPT-4 · FHIR API Connector
 
-<!-- slide:39 -->
-## Slide 39
+## [Slide 39]
 
 Case Studies — Legal & Financial Services
 ⚖️ LEGAL — Contract Intelligence Platform
@@ -612,8 +573,7 @@ compliance citation automation
 alpha improvement in backtests
 Stack: LangGraph · Pinecone · GPT-4o · Bloomberg API
 
-<!-- slide:40 -->
-## Slide 40
+## [Slide 40]
 
 Problem: Financial analysts need to process vast amounts of unstructured data (e.g., earnings call transcripts, SEC filings, news articles) to make informed investment decisions. This process is time-consuming and prone to human error.
 Solution: An investment firm implemented an Agentic RAG system to create an "AI Research Assistant."
@@ -623,8 +583,7 @@ Uncover hidden insights and relationships within the data.
 Provide analysts with concise, data-driven summaries and answers to complex financial questions.
 Case Study: RAG in the Financial Sector
 
-<!-- slide:41 -->
-## Slide 41
+## [Slide 41]
 
 Case Studies — Customer Service & E-Commerce
 🎧 CUSTOMER SERVICE — Intelligent Support Agent
@@ -658,8 +617,7 @@ fewer zero-result searches
 <200ms
 p95 retrieval latency
 
-<!-- slide:42 -->
-## Slide 42
+## [Slide 42]
 
 RAG Across NLP Tasks — Where RAG Excels
 Relative RAG Benefit Score (Expert Assessment)
@@ -683,13 +641,11 @@ Code Generation
 Agentic RAG
 Tool-augmented repo retrieval + execution
 
-<!-- slide:43 -->
-## Slide 43
+## [Slide 43]
 
 Case Study - Cybersecurity
 
-<!-- slide:44 -->
-## Slide 44
+## [Slide 44]
 
 Companies like CrowdStrike & Palantir build threat intelligence graphs:
   - IPs
@@ -702,8 +658,7 @@ Agents:
   - Suggest mitigation steps
 Cybersecurity Agent Systems
 
-<!-- slide:45 -->
-## Slide 45
+## [Slide 45]
 
 Challenges:
   - Scalability of integrating large KGs with LLMs
@@ -721,8 +676,7 @@ Future Directions:
   - Development of hybrid models combining vector and graph retrieval.
 Challenges and Future Directions
 
-<!-- slide:46 -->
-## Slide 46
+## [Slide 46]
 
 Latest RAG Research
 2024
@@ -755,8 +709,7 @@ Comprehensive taxonomy of single-agent, multi-agent, and graph-integrated RAG ar
 🔭 Open: Multimodal RAG
 🔭 Open: Real-time graph updates
 
-<!-- slide:47 -->
-## Slide 47
+## [Slide 47]
 
 Orchestration Frameworks:
   - LangChain & LlamaIndex: Provide the core components and abstractions for building RAG pipelines.
@@ -768,8 +721,7 @@ Monitoring and Evaluation:
   - Arize AI, TruEra: Platforms for monitoring the performance and accuracy of RAG systems in production.
 Technology and Tooling Ecosystem
 
-<!-- slide:48 -->
-## Slide 48
+## [Slide 48]
 
 Vector RAG:
 Open-Source: LangChain, LlamaIndex, with vector stores like Milvus, Qdrant, Chroma, FAISS and Weaviate.
@@ -782,8 +734,7 @@ Open-Source: LangGraph, CrewAI, and AutoGen, which orchestrate complex RAG workf
 Commercial: Cognosys, Glean, and various "AI agent" platforms
 Technology and Tooling Ecosystem
 
-<!-- slide:49 -->
-## Slide 49
+## [Slide 49]
 
 Embedding Model Speed: The time it takes to convert the user query into an embedding.
 Vector Search Latency: The speed of the retrieval from the vector database. This is influenced by the number of vectors, the dimensionality of the embeddings, and the indexing strategy.
@@ -792,8 +743,7 @@ Network Latency: The time for data to travel between the different components of
 Complexity of Advanced RAG: Agentic and Graph RAG can introduce additional computational steps (e.g., query decomposition, graph traversal), increasing overall latency.
 Understanding the Bottlenecks for Performance Optimization
 
-<!-- slide:50 -->
-## Slide 50
+## [Slide 50]
 
 | Domain | Application | KG Role |
 | --- | --- | --- |
@@ -809,8 +759,7 @@ Understanding the Bottlenecks for Performance Optimization
 
 KG role in real world applications
 
-<!-- slide:51 -->
-## Slide 51
+## [Slide 51]
 
 Biomedical Research: Integrating UMLS KGs with LLMs for accurate medical Q&A.
 Legal Analysis: Combining legal KGs with LLMs to assist in case law research through structured data retrieval.
@@ -819,8 +768,7 @@ Education: Personalizing learning experiences using educational KGs and LLMs.​
 Financial Reporting: Analyzing annual financial statements using KG-RAG frameworks.
 Real World Applications
 
-<!-- slide:52 -->
-## Slide 52
+## [Slide 52]
 
 RAG Strategies Applications
 Basic RAG
@@ -834,8 +782,7 @@ Structured RAG
 Graph RAG
 → if relationships are important
 
-<!-- slide:53 -->
-## Slide 53
+## [Slide 53]
 
 Increased Efficiency: Reduced the time spent on preliminary research
 Deeper Insights: The ability to query across both unstructured text and a structured knowledge graph enable analysts to identify trends and risks that were previously missed.
@@ -843,16 +790,14 @@ Improved Accuracy: Grounding the LLM's responses in specific financial documents
 Competitive Advantage: Able to react more quickly to market-moving information, leading to more timely and profitable investment decisions.
 RAG Impact
 
-<!-- slide:54 -->
-## Slide 54
+## [Slide 54]
 
 Data Quality and Cleaning: The performance of any RAG system is highly dependent on the quality of the source data.
 Chunking and Embedding Strategy: Finding the optimal way to break down and represent data is crucial for effective retrieval.
 Evaluation and Monitoring: Continuously evaluating the relevance of retrieved documents and the accuracy of generated responses is a complex but essential task.
 Key Challenges
 
-<!-- slide:55 -->
-## Slide 55
+## [Slide 55]
 
 Measuring RAG Quality — RAGAS Evaluation Framework
 RAGAS Core Metrics
@@ -889,8 +834,7 @@ Drift detection, latency SLAs, hallucination alerts
 Human Review Loop
 Sample 5% weekly for quality audit & edge-cases
 
-<!-- slide:56 -->
-## Slide 56
+## [Slide 56]
 
 Building Production-Grade RAG Systems
 📊
@@ -924,8 +868,7 @@ User feedback → fine-tune retriever
 Re-rank model trained on click-through
 Scheduled golden dataset refresh
 
-<!-- slide:57 -->
-## Slide 57
+## [Slide 57]
 
 Key Takeaways
 01
@@ -945,9 +888,9 @@ Production ≠ Demo
 Caching, security, freshness, latency, and observability separate PoC demos from enterprise grade.
 🚀 Build → Measure → Iterate. RAG is an engineering discipline, not just a prompting trick.
 
-<!-- slide:58 -->
-## Slide 58: References
+## [Slide 58]
 
+**References**
 Berners-Lee, Hendler, Lassila (May 17, 2001). The Semantic Web. Scientific American Magazine. @ http://bit.ly/2z2LZIE
 Berners-Lee. A roadmap to the Semantic Web. Tim Berners-Lee’s Design Issues @ http://bit.ly/2z29fGP
 Berners-Lee. Linked Data. Tim Berners-Lee’s Design Issues @ http://bit.ly/21MR3Zt
@@ -959,9 +902,9 @@ https://enterprise-knowledge.com/whats-the-difference-between-an-ontology-and-a-
 https://www.w3.org/Consortium/facts
 https://pages.semanticscholar.org/coronavirus-research
 
-<!-- slide:59 -->
-## Slide 59: References
+## [Slide 59]
 
+**References**
 https://www.ontotext.com/knowledgehub/fundamentals/what-is-a-knowledge-graph/
 Google Knowledge Graph
 Building Knowledge graph
@@ -974,8 +917,7 @@ https://www.slideshare.net/slideshow/embed_code/key/dJaP9LmSd1uPXq
 https://www.youtube.com/watch?v=hILYM9oBI0M
 https://www.youtube.com/watch?v=sYejXeuZaeY
 
-<!-- slide:60 -->
-## Slide 60
+## [Slide 60]
 
 References
 Singh, Aditi, et al. "Agentic retrieval-augmented generation: A survey on agentic rag." arXiv preprint arXiv:2501.09136 (2025).
@@ -991,9 +933,9 @@ RAG Use Cases and Applications
 The Future of RAG is Agentic - Learn this Strategy NOW
 Multimodal RAG
 
-<!-- slide:61 -->
-## Slide 61: Code References
+## [Slide 61]
 
+**Code References**
 https://colab.research.google.com/github/mistralai/cookbook/blob/main/mistral/rag/basic_RAG.ipynb
 https://colab.research.google.com/github/mrdbourke/simple-local-rag/blob/main/00-simple-local-rag.ipynb#scrollTo=ELlOZ6KTWQga
 https://colab.research.google.com/github/tomasonjo/blogs/blob/master/llm/enhancing_rag_with_graph.ipynb?ref=blog.premai.io#scrollTo=jPIRSGz4tHNV

@@ -1,21 +1,20 @@
 ---
-source: Session 4.pptx
-course: social-media-analytics
-kind: slides
-module: unspecified
-total_slides: 77
-ingested_at: 2026-12-15
+subject: social-media-analytics
+source_type: slides
+original_file: "raw_sources/social-media-analytics/sem3/Slides/Session 4.pptx"
+sha256: 082783e51059eda4f538e1883213f37d6ab6eb1dc9ce9368380f2c59980805ac
+page_count: 77
 ---
 
 # Session 4
 
-<!-- slide:1 -->
-## Slide 1: Session 4 · Graph Essentials Social Media Analytics Zafarani, Abbasi & Liu — Social Media Mining, Ch. 2
+## [Slide 1]
+
+**Session 4 · Graph Essentials Social Media Analytics Zafarani, Abbasi & Liu — Social Media Mining, Ch. 2**
 
 > **Speaker Notes:** Welcome. Today builds the vocabulary and tools of graphs that every later session (network measures, models, communities) depends on.
 
-<!-- slide:2 -->
-## Slide 2
+## [Slide 2]
 
 OPENING
 Session roadmap — and why it matters later
@@ -57,8 +56,7 @@ bridges & shortest paths → edge betweenness and community splitting
 
 > **Speaker Notes:** Walk through the eight parts. Point to the right column: each concept today returns in a later session.
 
-<!-- slide:3 -->
-## Slide 3
+## [Slide 3]
 
 OPENING
 Why graphs? Social media is relationships
@@ -83,8 +81,7 @@ How far does information travel?
 
 > **Speaker Notes:** Social media data is mostly about who interacts with whom. Turning interactions into nodes and edges lets us ask structural questions.
 
-<!-- slide:4 -->
-## Slide 4
+## [Slide 4]
 
 OPENING
 A social network as a graph: seven friends
@@ -108,8 +105,7 @@ Book: Figure 2.1 (redrawn)
 
 > **Speaker Notes:** Book Figure 2.1. Each person is a node; each friendship an edge. Under the hypothetical theory, Juan, with four friends, is most influential.
 
-<!-- slide:5 -->
-## Slide 5
+## [Slide 5]
 
 OPENING
 The mathematical definition: G(V, E)
@@ -134,8 +130,7 @@ Book: §2.1.1–2.1.2, eqs 2.1–2.2
 
 > **Speaker Notes:** A graph is a pair of sets. The size of the graph is the number of nodes. For Fig 2.1, n = 7 and m = 8.
 
-<!-- slide:6 -->
-## Slide 6
+## [Slide 6]
 
 OPENING
 Neighbourhood: who is directly connected?
@@ -163,8 +158,7 @@ Book: Figures 2.1 and 2.2(a), §2.1.2
 
 > **Speaker Notes:** Undirected: N(v). Directed: incoming and outgoing neighbours. In Fig 2.2(a), v3 points to v2, and v2 points to v1 and v3.
 
-<!-- slide:7 -->
-## Slide 7
+## [Slide 7]
 
 DEGREE
 Degree: counting a node’s connections
@@ -192,8 +186,7 @@ dBin = 2 dBout = 1
 
 > **Speaker Notes:** Degree in undirected graphs; in- and out-degree in directed graphs. Facebook degree = number of friends; Twitter in-degree = followers, out-degree = followees.
 
-<!-- slide:8 -->
-## Slide 8
+## [Slide 8]
 
 DEGREE
 Worked example: degrees in the seven-friend graph
@@ -234,8 +227,7 @@ Book: Figure 2.1; Theorem 2.1, eq 2.3
 
 > **Speaker Notes:** Count edges per node. The total, 16, is exactly twice the 8 edges: each edge has two endpoints and adds 1 to each.
 
-<!-- slide:9 -->
-## Slide 9
+## [Slide 9]
 
 DEGREE
 Two consequences: Lemma 2.1 and Lemma 2.2
@@ -270,8 +262,7 @@ Book: Lemmas 2.1–2.2; Figures 2.1, 2.2(a)
 
 > **Speaker Notes:** Lemma 2.1: since the degree sum is even, the odd-degree nodes must come in an even number. Lemma 2.2: every directed edge contributes one out-degree and one in-degree.
 
-<!-- slide:10 -->
-## Slide 10
+## [Slide 10]
 
 DEGREE
 Degree distribution: how degrees are spread
@@ -298,8 +289,7 @@ Book: §2.1.3, eq 2.5, Example 2.1
 
 > **Speaker Notes:** p_d is the probability that a randomly chosen node has degree d. In Fig 2.1, four of seven nodes have degree 2.
 
-<!-- slide:11 -->
-## Slide 11
+## [Slide 11]
 
 DEGREE
 Plotting the degree distribution
@@ -312,8 +302,7 @@ Book: Example 2.1 data, plotted
 
 > **Speaker Notes:** Same bars, two y-axis choices: counts n_d or fractions p_d. Fractions let us compare networks of different sizes.
 
-<!-- slide:12 -->
-## Slide 12
+## [Slide 12]
 
 DEGREE
 Power law: many small, a few huge
@@ -331,8 +320,7 @@ Book: Example 2.2, Figure 2.3 (not reproduced)
 
 > **Speaker Notes:** Book Fig 2.3: Facebook, May 2012, log-log axes. Most users have few friends; a handful have very many. High degree does not automatically mean influence.
 
-<!-- slide:13 -->
-## Slide 13
+## [Slide 13]
 
 DEGREE · ACTIVITY
 Quick check: is this degree sequence possible?
@@ -351,8 +339,7 @@ Book: Exercise 2, §2.9
 
 > **Speaker Notes:** Give 2 minutes. Reason 1: sum is 29, odd, but must be 2|E|. Reason 2: in a simple graph a node can have at most n-1 = 6 neighbours, so degree 7 is impossible.
 
-<!-- slide:14 -->
-## Slide 14
+## [Slide 14]
 
 TYPES OF GRAPHS
 Subgraphs: zooming into part of a network
@@ -381,8 +368,7 @@ Book: eqs 2.7–2.9 · “induced subgraph” is an added term
 
 > **Speaker Notes:** A subgraph keeps a subset of nodes and only edges among them that existed in the original. Useful for focusing on a community or campaign.
 
-<!-- slide:15 -->
-## Slide 15
+## [Slide 15]
 
 TYPES OF GRAPHS
 Null graph vs empty graph
@@ -409,8 +395,7 @@ Book: §2.3, eqs 2.11–2.12
 
 > **Speaker Notes:** Null graph: no nodes at all. Empty (edgeless) graph: nodes but no edges. Every null graph is empty, not vice versa.
 
-<!-- slide:16 -->
-## Slide 16
+## [Slide 16]
 
 TYPES OF GRAPHS
 Directed vs undirected graphs
@@ -440,8 +425,7 @@ Book: Figure 2.2, §2.1.2, §2.3
 
 > **Speaker Notes:** Fig 2.2. Twitter follow is one-way (directed); Facebook friendship is mutual (undirected). The adjacency matrix of an undirected graph is symmetric.
 
-<!-- slide:17 -->
-## Slide 17
+## [Slide 17]
 
 TYPES OF GRAPHS
 Mixed graphs: both kinds of edges
@@ -463,8 +447,7 @@ Book: §2.3 · classroom example
 
 > **Speaker Notes:** A mixed graph has both directed and undirected edges, e.g. mutual friendships plus one-way follows on the same platform.
 
-<!-- slide:18 -->
-## Slide 18
+## [Slide 18]
 
 TYPES OF GRAPHS
 Simple graphs, self-loops and multigraphs
@@ -487,8 +470,7 @@ Book: §2.1.2 (loops), §2.3 (simple graphs & multigraphs)
 
 > **Speaker Notes:** Simple: at most one edge per pair. Loop: an edge from a node to itself, on the matrix diagonal. Multigraph: several edges between the same pair, e.g. friend + colleague + group member.
 
-<!-- slide:19 -->
-## Slide 19
+## [Slide 19]
 
 TYPES OF GRAPHS
 Weighted graphs: G(V, E, W)
@@ -526,8 +508,7 @@ Book: §2.3 Weighted graphs · examples redrawn
 
 > **Speaker Notes:** Weights attach a number to each edge: distance, interaction count, cost. The web graph: directed, weights = number of links, loops allowed.
 
-<!-- slide:20 -->
-## Slide 20
+## [Slide 20]
 
 TYPES OF GRAPHS
 Signed graphs: friends, foes and status
@@ -552,8 +533,7 @@ Book: Figure 2.5, §2.3 Signed edges
 
 > **Speaker Notes:** Signed graph: weights are + or -. Two readings in the book: friend/foe, and social status (a principal has higher status than a student).
 
-<!-- slide:21 -->
-## Slide 21
+## [Slide 21]
 
 TYPES OF GRAPHS
 Reference card: types of graphs
@@ -597,8 +577,7 @@ Book: §2.3 summarised
 
 > **Speaker Notes:** Quick reference. One defining property and one social media example per type.
 
-<!-- slide:22 -->
-## Slide 22
+## [Slide 22]
 
 TYPES OF GRAPHS · ACTIVITY
 Think: two ways to make a directed graph undirected
@@ -626,8 +605,7 @@ Book: Exercise 1, §2.9
 
 > **Speaker Notes:** Exercise 1. Method 1 keeps an edge if either direction exists (like OR). Method 2 keeps only reciprocated edges (like AND). Discuss which suits which question.
 
-<!-- slide:23 -->
-## Slide 23
+## [Slide 23]
 
 REPRESENTING GRAPHS
 Why computers need structured representations
@@ -655,8 +633,7 @@ Book: §2.2 (three requirements)
 
 > **Speaker Notes:** Pictures are for humans. Algorithms need data structures that lose no information, are easy to manipulate, and support mathematics.
 
-<!-- slide:24 -->
-## Slide 24
+## [Slide 24]
 
 REPRESENTING GRAPHS
 Adjacency matrix (sociomatrix)
@@ -683,8 +660,7 @@ Book: Figure 2.4, eq 2.10
 
 > **Speaker Notes:** Book Fig 2.4. Row i, column j = 1 when v_i and v_j are connected. Undirected, so symmetric. Diagonal would hold loops. Only 12 of 36 cells are 1: sparse.
 
-<!-- slide:25 -->
-## Slide 25
+## [Slide 25]
 
 REPRESENTING GRAPHS
 Matrices for directed and weighted graphs
@@ -721,8 +697,7 @@ Book: §2.2, §2.3 · classroom example
 
 > **Speaker Notes:** Directed: row = from, column = to, so the matrix is not symmetric. Weighted: store the weight in the cell.
 
-<!-- slide:26 -->
-## Slide 26
+## [Slide 26]
 
 REPRESENTING GRAPHS
 Adjacency list and edge list
@@ -764,13 +739,11 @@ Book: Table 2.1, §2.2 Edge List
 
 > **Speaker Notes:** Same Fig 2.4 graph. Adjacency list: each node with its neighbours (undirected edges appear in both lists). Edge list: one pair per edge, natural for interaction logs.
 
-<!-- slide:27 -->
-## Slide 27
+## [Slide 27]
 
-*[No extractable text on this page/slide — image or diagram only]*
+*[No extractable text on this page/slide — image or scanned content]*
 
-<!-- slide:28 -->
-## Slide 28
+## [Slide 28]
 
 CONNECTIVITY
 Adjacent nodes and incident edges
@@ -797,8 +770,7 @@ Book: Figure 2.6, eqs 2.13–2.14
 
 > **Speaker Notes:** Nodes are adjacent if an edge joins them. Edges are incident if they share an endpoint. In directed graphs, the end of one must be the start of the other.
 
-<!-- slide:29 -->
-## Slide 29
+## [Slide 29]
 
 CONNECTIVITY
 Traversing edges: walks
@@ -828,13 +800,11 @@ Book: Figure 2.7, §2.4 Walk
 
 > **Speaker Notes:** A walk is a sequence of incident edges traversed one after another. Open if it ends elsewhere; closed if it returns. Length = number of edges.
 
-<!-- slide:30 -->
-## Slide 30
+## [Slide 30]
 
-*[No extractable text on this page/slide — image or diagram only]*
+*[No extractable text on this page/slide — image or scanned content]*
 
-<!-- slide:31 -->
-## Slide 31
+## [Slide 31]
 
 CONNECTIVITY
 Walk, trail, path, tour, cycle — what may repeat?
@@ -858,8 +828,7 @@ Book: §2.4 Walk, Path, Trail, Tour, and Cycle
 
 > **Speaker Notes:** Walk: anything may repeat. Trail: no repeated edges. Path: no repeated nodes (hence no repeated edges). Tour = closed trail. Cycle = closed path.
 
-<!-- slide:32 -->
-## Slide 32
+## [Slide 32]
 
 CONNECTIVITY
 Worked example: classify five sequences
@@ -888,13 +857,11 @@ Book: Figure 2.7 and its caption
 
 > **Speaker Notes:** Rows 1-3 are the book examples; rows 4-5 are added. Row 4 repeats edge v4 to v3, so it is only a walk.
 
-<!-- slide:33 -->
-## Slide 33
+## [Slide 33]
 
-*[No extractable text on this page/slide — image or diagram only]*
+*[No extractable text on this page/slide — image or scanned content]*
 
-<!-- slide:34 -->
-## Slide 34
+## [Slide 34]
 
 CONNECTIVITY
 Connected, strongly and weakly connected
@@ -928,28 +895,23 @@ Book: Figure 2.9 & §2.4 Connectivity · (c)–(d) redrawn as simpler examples
 
 > **Speaker Notes:** Connected: a path between every pair. Directed: strongly connected follows arrows; weakly connected ignores them.
 
-<!-- slide:35 -->
-## Slide 35
+## [Slide 35]
 
-*[No extractable text on this page/slide — image or diagram only]*
+*[No extractable text on this page/slide — image or scanned content]*
 
-<!-- slide:36 -->
-## Slide 36
+## [Slide 36]
 
 Concept Check
 
-<!-- slide:37 -->
-## Slide 37
+## [Slide 37]
 
 Concept Check
 
-<!-- slide:38 -->
-## Slide 38
+## [Slide 38]
 
-*[No extractable text on this page/slide — image or diagram only]*
+*[No extractable text on this page/slide — image or scanned content]*
 
-<!-- slide:39 -->
-## Slide 39
+## [Slide 39]
 
 CONNECTIVITY
 Shortest paths and n-hop neighbourhoods
@@ -981,13 +943,11 @@ Book: §2.4 Shortest Path · example on Figure 2.1
 
 > **Speaker Notes:** l_ij is the length of the shortest path. The n-hop neighbourhood contains nodes within distance n. From Jack: Julia is 1 hop; Juan and Jeff 2; the rest 3.
 
-<!-- slide:40 -->
-## Slide 40
+## [Slide 40]
 
-*[No extractable text on this page/slide — image or diagram only]*
+*[No extractable text on this page/slide — image or scanned content]*
 
-<!-- slide:41 -->
-## Slide 41
+## [Slide 41]
 
 SPECIAL GRAPHS
 Trees and forests
@@ -1020,8 +980,7 @@ Book: Figure 2.11, §2.5.1 (proof is Exercise 4)
 
 > **Speaker Notes:** A tree has no cycle, and there is exactly one path between any pair. |E| = |V| - 1. A forest is a set of disconnected trees.
 
-<!-- slide:42 -->
-## Slide 42
+## [Slide 42]
 
 SPECIAL GRAPHS
 Spanning trees and the minimum spanning tree
@@ -1061,13 +1020,11 @@ Build roads so every city is reachable, using the least total mileage.
 
 > **Speaker Notes:** Cities and road lengths. A spanning tree connects all 9 cities with 8 roads. The MST does so with minimum total length: 78. Note: the book text calls this Figure 2.2; it is Figure 2.12.
 
-<!-- slide:43 -->
-## Slide 43
+## [Slide 43]
 
-*[No extractable text on this page/slide — image or diagram only]*
+*[No extractable text on this page/slide — image or scanned content]*
 
-<!-- slide:44 -->
-## Slide 44
+## [Slide 44]
 
 SPECIAL GRAPHS
 Complete graphs Kn: everyone connected
@@ -1084,13 +1041,11 @@ Book: Figure 2.14, eq 2.17 · cliques: §2.8
 
 > **Speaker Notes:** All pairs connected: |E| = C(n,2) = n(n-1)/2. Cliques — complete subgraphs — are the basis of member-based community detection in Session 7.
 
-<!-- slide:45 -->
-## Slide 45
+## [Slide 45]
 
-*[No extractable text on this page/slide — image or diagram only]*
+*[No extractable text on this page/slide — image or scanned content]*
 
-<!-- slide:46 -->
-## Slide 46
+## [Slide 46]
 
 SPECIAL GRAPHS
 Planar and non-planar graphs
@@ -1120,18 +1075,15 @@ Book: Figure 2.15, §2.5.4 · redrawing added
 
 > **Speaker Notes:** Planar: can be drawn with no edge crossings except at endpoints. A drawing with crossings may still be planar if it can be redrawn. K5 cannot.
 
-<!-- slide:47 -->
-## Slide 47
+## [Slide 47]
 
-*[No extractable text on this page/slide — image or diagram only]*
+*[No extractable text on this page/slide — image or scanned content]*
 
-<!-- slide:48 -->
-## Slide 48
+## [Slide 48]
 
-*[No extractable text on this page/slide — image or diagram only]*
+*[No extractable text on this page/slide — image or scanned content]*
 
-<!-- slide:49 -->
-## Slide 49
+## [Slide 49]
 
 SPECIAL GRAPHS
 Regular graphs: every node has the same degree
@@ -1158,13 +1110,11 @@ Book: Figure 2.17, §2.5.6
 
 > **Speaker Notes:** k-regular: every node has degree k. Fig 2.17 is 3-regular. Cycles are 2-regular; complete graphs are (n-1)-regular.
 
-<!-- slide:50 -->
-## Slide 50
+## [Slide 50]
 
-*[No extractable text on this page/slide — image or diagram only]*
+*[No extractable text on this page/slide — image or scanned content]*
 
-<!-- slide:51 -->
-## Slide 51
+## [Slide 51]
 
 SPECIAL GRAPHS
 Reference card: special graphs
@@ -1201,8 +1151,7 @@ Book: §2.5 summarised · social readings added
 
 > **Speaker Notes:** Quick recap of the special graphs and one social media reading of each.
 
-<!-- slide:52 -->
-## Slide 52
+## [Slide 52]
 
 GRAPH ALGORITHMS
 Graph algorithms: which question does each answer?
@@ -1230,8 +1179,7 @@ Book: §2.6 · Algorithms 2.1–2.6
 
 > **Speaker Notes:** Overview. Each algorithm answers a different question; we will meet each in turn.
 
-<!-- slide:53 -->
-## Slide 53
+## [Slide 53]
 
 GRAPH ALGORITHMS
 Why traversal? Visit everyone, exactly once
@@ -1263,8 +1211,7 @@ Book: §2.6.1
 
 > **Speaker Notes:** Book example: surveying users to compute average age. Start from one user, browse friends, then friends of friends. Two guarantees: all visited, none twice.
 
-<!-- slide:54 -->
-## Slide 54
+## [Slide 54]
 
 GRAPH ALGORITHMS · DFS
 Depth-first search: go deep, then backtrack
@@ -1299,8 +1246,7 @@ Book: §2.6.1 DFS, Figure 2.19(a)
 
 > **Speaker Notes:** DFS follows one neighbour as deep as possible before backtracking. A stack (last in, first out) makes the most recently discovered node the next one explored.
 
-<!-- slide:55 -->
-## Slide 55
+## [Slide 55]
 
 GRAPH ALGORITHMS · DFS
 Algorithm 2.2 — Depth-First Search
@@ -1337,8 +1283,7 @@ Book: Algorithm 2.2 (wording lightly condensed)
 
 > **Speaker Notes:** Line numbers follow the book. Note that visited is checked when a node is popped, not when pushed, so a node can sit on the stack more than once.
 
-<!-- slide:56 -->
-## Slide 56
+## [Slide 56]
 
 GRAPH ALGORITHMS · DFS
 DFS trace on the Figure 2.19 tree ( a little more detail for SELF-STUDY)
@@ -1376,8 +1321,7 @@ Book: Figure 2.19(a) · trace computed from Algorithm 2.2
 
 > **Speaker Notes:** Convention: children are pushed in reverse order, so the leftmost child ends up on top. That reproduces the book order v1, v2, v4, v5, v3, v6, v7.
 
-<!-- slide:57 -->
-## Slide 57
+## [Slide 57]
 
 GRAPH ALGORITHMS · DFS
 DFS on a graph with a cycle: why “visited” matters
@@ -1415,8 +1359,7 @@ Classroom example · trace computed from Algorithm 2.2
 
 > **Speaker Notes:** Neighbours in alphabetical order, pushed in reverse. A, B and others are pushed repeatedly; the visited check at pop prevents re-visiting. Final order A, B, D, C, E.
 
-<!-- slide:58 -->
-## Slide 58
+## [Slide 58]
 
 GRAPH ALGORITHMS · BFS
 Breadth-first search: level by level
@@ -1456,8 +1399,7 @@ Book: §2.6.1 BFS, Figure 2.19(b)
 
 > **Speaker Notes:** BFS visits all immediate neighbours first, then the next level. A queue (first in, first out) keeps nodes in the order they were discovered.
 
-<!-- slide:59 -->
-## Slide 59
+## [Slide 59]
 
 GRAPH ALGORITHMS · BFS
 Algorithm 2.3 — Breadth-First Search
@@ -1491,8 +1433,7 @@ Book: Algorithm 2.3 (wording lightly condensed)
 
 > **Speaker Notes:** Identical in shape to DFS. The only change is the data structure: a queue instead of a stack.
 
-<!-- slide:60 -->
-## Slide 60
+## [Slide 60]
 
 GRAPH ALGORITHMS · BFS
 BFS trace on the Figure 2.19 tree ( a little more detail for SELF-STUDY)
@@ -1530,18 +1471,15 @@ Book: Figure 2.19(b) · trace computed from Algorithm 2.3
 
 > **Speaker Notes:** Children enqueued left to right. Queue shown front to back. Order v1 to v7, level by level.
 
-<!-- slide:61 -->
-## Slide 61
+## [Slide 61]
 
-*[No extractable text on this page/slide — image or diagram only]*
+*[No extractable text on this page/slide — image or scanned content]*
 
-<!-- slide:62 -->
-## Slide 62
+## [Slide 62]
 
-*[No extractable text on this page/slide — image or diagram only]*
+*[No extractable text on this page/slide — image or scanned content]*
 
-<!-- slide:63 -->
-## Slide 63
+## [Slide 63]
 
 GRAPH ALGORITHMS
 DFS vs BFS
@@ -1561,8 +1499,7 @@ Book: §2.6.1 · uses row added
 
 > **Speaker Notes:** Book: in social media, immediate neighbours (friends) are often more important to visit first, so BFS is more common.
 
-<!-- slide:64 -->
-## Slide 64
+## [Slide 64]
 
 GRAPH ALGORITHMS · RANDOM WALK
 Random walk: choose the next node by chance
@@ -1587,8 +1524,7 @@ Book: §2.4 Random Walk, eq 2.15 · 1/di rule added
 
 > **Speaker Notes:** Each step moves to a neighbour with probability given by the edge weight. The outgoing weights of each node must be non-negative and sum to 1 (eq 2.15).
 
-<!-- slide:65 -->
-## Slide 65
+## [Slide 65]
 
 GRAPH ALGORITHMS · DIJKSTRA
 Weighted shortest paths: fewest hops ≠ cheapest
@@ -1623,8 +1559,7 @@ Book: §2.6.2, Figure 2.20 graph
 
 > **Speaker Notes:** In Fig 2.20, the 2-hop route costs 20 but the 4-hop route costs 16. Dijkstra finds cheapest paths from one source to all nodes, for non-negative weights.
 
-<!-- slide:66 -->
-## Slide 66
+## [Slide 66]
 
 GRAPH ALGORITHMS · DIJKSTRA
 Dijkstra: initialise, select, relax
@@ -1659,8 +1594,7 @@ Book: Algorithm 2.4 (key lines, book numbering)
 
 > **Speaker Notes:** Line 17 is the relaxation test: is going through smallest cheaper than the current best? If so, update distance and predecessor.
 
-<!-- slide:67 -->
-## Slide 67
+## [Slide 67]
 
 GRAPH ALGORITHMS · DIJKSTRA
 Dijkstra on Fig 2.20: iterations 1–2
@@ -1736,8 +1670,7 @@ Book: Figure 2.20, Example 2.3
 
 > **Speaker Notes:** Initially only s has distance 0. Iteration 1 selects s and relaxes a (12) and b (4). Iteration 2 selects b (4): a improves to 10, c becomes 6.
 
-<!-- slide:68 -->
-## Slide 68
+## [Slide 68]
 
 GRAPH ALGORITHMS · DIJKSTRA
 Dijkstra on Fig 2.20: iterations 3–5
@@ -1811,8 +1744,7 @@ Book: Figure 2.20 · predecessor reconstruction
 
 > **Speaker Notes:** Iteration 3 selects c (6): a improves to 8, t becomes 18. Iteration 4 selects a (8): t improves to 16. Iteration 5 selects t. Follow predecessors back from t.
 
-<!-- slide:69 -->
-## Slide 69
+## [Slide 69]
 
 GRAPH ALGORITHMS · PRIM
 Prim’s algorithm: grow the cheapest tree
@@ -1840,8 +1772,7 @@ Book: Algorithm 2.5, §2.6.3
 
 > **Speaker Notes:** Start from any node. Repeatedly add the cheapest edge with one end inside the tree and one end outside. Stop when all nodes are in.
 
-<!-- slide:70 -->
-## Slide 70
+## [Slide 70]
 
 GRAPH ALGORITHMS · PRIM
 Prim on Figure 2.12, starting from v1
@@ -1897,8 +1828,7 @@ Book: Figure 2.12, Algorithm 2.5 · trace computed
 
 > **Speaker Notes:** Numbers on orange edges show the order in which Prim adds them. Total 78, the MST from slide 38.
 
-<!-- slide:71 -->
-## Slide 71
+## [Slide 71]
 
 GRAPH ALGORITHMS
 Dijkstra vs Prim on the same graph
@@ -1967,8 +1897,7 @@ Book: Figure 2.12 · comparison computed (v7: tie at 18, strict < keeps v6)
 
 > **Speaker Notes:** Same graph, same start. Dijkstra minimises each distance from v1 (tree weight 112). Prim minimises the total weight of the tree (78). Different objectives, different trees.
 
-<!-- slide:72 -->
-## Slide 72
+## [Slide 72]
 
 GRAPH ALGORITHMS · BRIDGES
 Algorithm 2.7 — Bridge detection
@@ -2007,8 +1936,7 @@ Book: Algorithm 2.7, §2.6.6 · classroom example
 
 > **Speaker Notes:** Simple but slow: for each edge, remove it and BFS from one endpoint. If the other endpoint is unreachable, it was a bridge. Costs one BFS per edge.
 
-<!-- slide:73 -->
-## Slide 73
+## [Slide 73]
 
 WRAP-UP
 Which algorithm should I use?
@@ -2040,8 +1968,7 @@ Book: §2.6, §2.8 · decision guide added
 
 > **Speaker Notes:** Decision guide. Start from the question you are asking, not from the algorithm you know.
 
-<!-- slide:74 -->
-## Slide 74
+## [Slide 74]
 
 WRAP-UP · CASE STUDY
 Mini case study: a brand campaign’s mention network
@@ -2077,8 +2004,7 @@ Illustrative data constructed for class
 
 > **Speaker Notes:** Illustrative data, not from the book. Directed edges are mentions. In-degree: who is mentioned. BFS on the undirected view: who is connected to the brand. One component never touches the brand. Cy to Eli is the only bridge between the two circles.
 
-<!-- slide:75 -->
-## Slide 75
+## [Slide 75]
 
 WRAP-UP · ACTIVITY
 Practice: from adjacency matrix to BFS
@@ -2111,8 +2037,7 @@ Book: Exercise 3, eq 2.29
 
 > **Speaker Notes:** Answers. Adjacency list: v1: v2,v3. v2: v1,v3. v3: v1,v2,v4,v5. v4: v3,v5,v6,v7. v5: v3,v4,v6,v7. v6: v4,v5,v7,v8. v7: v4,v5,v6,v8. v8: v6,v7,v9. v9: v8. Edge list has 14 edges; degree sum 28 = 2x14. BFS from v1: level 1 v2,v3; level 2 v4,v5; level 3 v6,v7; level 4 v8; level 5 v9. Distance v1 to v9 is 5.
 
-<!-- slide:76 -->
-## Slide 76
+## [Slide 76]
 
 WRAP-UP
 Summary: the graph toolkit
@@ -2138,8 +2063,7 @@ Book: §2.7 Summary
 
 > **Speaker Notes:** Recap the six families of ideas and how they lead into network measures next session.
 
-<!-- slide:77 -->
-## Slide 77
+## [Slide 77]
 
 WRAP-UP
 References and further reading

@@ -1,21 +1,19 @@
 ---
-source: CS 7 LLM Optimization II.pptx
-course: llm-for-genai
-kind: slides
-module: unspecified
-total_slides: 54
-ingested_at: 2026-12-15
+subject: llm-for-genai
+source_type: slides
+original_file: "raw_sources/llm-for-genai/sem3/Slides/CS 7 LLM Optimization II.pptx"
+sha256: 85603982a87aba82775f5ad5d1f8a6be6b937d20b707c8406b0923523105aa20
+page_count: 54
 ---
 
 # CS 7 LLM Optimization II
 
-<!-- slide:1 -->
-## Slide 1: Large Language Models for Generative AI
+## [Slide 1]
 
+**Large Language Models for Generative AI**
 Dr. Monali Mavani
 
-<!-- slide:2 -->
-## Slide 2
+## [Slide 2]
 
 Large Language Models for Generative AI
 The content for these slides has been obtained from books and various other source on the Internet
@@ -25,22 +23,21 @@ I have added and modified the content to suit the requirements of the course
 Disclaimer and Acknowledgement
 Many slides are adopted from course notes of Zhou, S. (2026). Transformers in Practice. DeepLearning.AI
 
-<!-- slide:3 -->
-## Slide 3: Agenda
+## [Slide 3]
 
+**Agenda**
 Efficiency in LLM Architectures: FlashAttention, GQA, MQA, MLA
 Model Compression Techniques
   - Quantization
   - Distillation
 
-<!-- slide:4 -->
-## Slide 4: Quadratic attention in transformers
+## [Slide 4]
 
+**Quadratic attention in transformers**
 https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mamba-and-state
 O(L) per token, O(L²) total across L tokens
 
-<!-- slide:5 -->
-## Slide 5
+## [Slide 5]
 
 Standard Softmax Attention
 Pros
@@ -53,8 +50,7 @@ Growing KV cache: Stored keys and values expand linearly with every token, strai
 Long-context wall: Runs out of GPU memory past 4K–8K tokens without tiling like FlashAttention.
 Memory-bound decode: Generating each new token stalls on reading the entire KV cache from HBM.
 
-<!-- slide:6 -->
-## Slide 6
+## [Slide 6]
 
 Which method attacks which cost
 Filled tags = phases where the method helps
@@ -89,9 +85,9 @@ Prefill
 Decode
 Efficiency gains are well established; “beats full attention” quality claims are still being independently verified.
 
-<!-- slide:7 -->
-## Slide 7: Memory traffic
+## [Slide 7]
 
+**Memory traffic**
 Memory VRAM
 LLM KV
 cache
@@ -101,9 +97,9 @@ Compute Units
 fast
 memory
 
-<!-- slide:8 -->
-## Slide 8: Attention data flow
+## [Slide 8]
 
+**Attention data flow**
 GPU
 Compute units
 Compute Units
@@ -124,9 +120,9 @@ Q K
 Q K V
 Load QK in compute unit
 
-<!-- slide:9 -->
-## Slide 9: Attention data flow
+## [Slide 9]
 
+**Attention data flow**
 GPU
 Compute units
 Compute Units
@@ -147,9 +143,9 @@ Q K S
 Q K S
 Calculate attention score S
 
-<!-- slide:10 -->
-## Slide 10: Attention data flow
+## [Slide 10]
 
+**Attention data flow**
 GPU
 Compute units
 Compute Units
@@ -172,9 +168,9 @@ Q K S
 Write back Score matrix (s) back to VRAM
 S is huge : sequence length square (N2 ) length
 
-<!-- slide:11 -->
-## Slide 11: Attention data flow
+## [Slide 11]
 
+**Attention data flow**
 GPU
 Compute units
 Compute Units
@@ -194,9 +190,9 @@ S A
 S A
 Load S back in compute unit to calculate attention weights A : Apply Softmax
 
-<!-- slide:12 -->
-## Slide 12: Attention data flow
+## [Slide 12]
 
+**Attention data flow**
 GPU
 Compute units
 Compute Units
@@ -218,9 +214,9 @@ A
 Write back A back to VRAM
 A is huge : sequence length square (N2 ) length
 
-<!-- slide:13 -->
-## Slide 13: Attention data flow
+## [Slide 13]
 
+**Attention data flow**
 GPU
 Compute units
 Compute Units
@@ -241,9 +237,9 @@ A
 A
 Load A back in compute unit to calculate Final output O
 
-<!-- slide:14 -->
-## Slide 14: Attention data flow
+## [Slide 14]
 
+**Attention data flow**
 GPU
 Compute units
 Compute Units
@@ -265,9 +261,9 @@ V A O
 V A O
 Load V in compute unit to calculate Final output O
 
-<!-- slide:15 -->
-## Slide 15: Attention data flow
+## [Slide 15]
 
+**Attention data flow**
 GPU
 Compute units
 Compute Units
@@ -290,9 +286,9 @@ V A O
 O
 Write back O back to VRAM
 
-<!-- slide:16 -->
-## Slide 16: Memory bottlenecks
+## [Slide 16]
 
+**Memory bottlenecks**
 GPU
 Compute units
 Compute Units
@@ -308,9 +304,9 @@ O
 N2
 Wasting memory B.W in reloading S and A, both are huge in size
 
-<!-- slide:17 -->
-## Slide 17: Naive attention flow
+## [Slide 17]
 
+**Naive attention flow**
 Compute units
 Q K
 S
@@ -324,9 +320,9 @@ A
 A V
 O
 
-<!-- slide:18 -->
-## Slide 18: Naive attention flow
+## [Slide 18]
 
+**Naive attention flow**
 Compute units
 Q⋅KT
 Q K softmax V O
@@ -338,9 +334,9 @@ A
 A
 A
 
-<!-- slide:19 -->
-## Slide 19: Naive attention flow
+## [Slide 19]
 
+**Naive attention flow**
 Compute units
 Q⋅KT
 Q K V O
@@ -353,8 +349,7 @@ A
 A
 softmax
 
-<!-- slide:20 -->
-## Slide 20
+## [Slide 20]
 
 Self-attention: what Flash Attention optimises
 compute unit holds every intermediate: Q, K, S, A, V, O
@@ -365,8 +360,9 @@ A = softmax(S) — weights (n × n): each row is a probability distribution (sum
 O = A · V — output (n × d): a weighted blend of the value vectors
 Why this matters: S and A are n × n — they grow quadratically with sequence length. Writing them to memory is the cost Flash Attention removes.
 
-<!-- slide:21 -->
-## Slide 21: Softmax
+## [Slide 21]
+
+**Softmax**
 
 | s11 |  |  |
 | --- | --- | --- |
@@ -395,9 +391,9 @@ per query
 The challenge: Traditional softmax needs all attention scores for a query to be available before it can normalize them. But FlashAttention processes attention in smaller blocks rather than materializing the entire attention matrix.
 The idea: Online Softmax allows FlashAttention to compute the softmax incrementally, as each Key-Value block is processed.
 
-<!-- slide:22 -->
-## Slide 22: Flash attention
+## [Slide 22]
 
+**Flash attention**
 VRAM
 Q K V
 Compute units
@@ -415,9 +411,9 @@ Running values saved across blocks
 | Running sum(escores) | Accumulates the softmax denominator |
 | Output so far | Partial weighted sum of V, corrected at each step |
 
-<!-- slide:23 -->
-## Slide 23: Online Softmax – Computing Attention Incrementally
+## [Slide 23]
 
+**Online Softmax – Computing Attention Incrementally**
 Online Softmax enables FlashAttention to compute exact attention block by block, without storing the complete attention score or probability matrix in GPU memory.
 How does it work?
   - Process the first Key-Value block: Calculate attention scores between the query and the current Key block.
@@ -432,9 +428,9 @@ How does it work?
   - Repeat until all Key-Value blocks have been processed.
   - Produce the final attention output: Normalize the accumulated weighted value sum using the running normalization sum.
 
-<!-- slide:24 -->
-## Slide 24: Flash attention
+## [Slide 24]
 
+**Flash attention**
 VRAM
 Q K V
 Compute units
@@ -450,9 +446,9 @@ The full n×n S and A are never written to HBM (crossed out below).
 Same FLOPs, far less HBM traffic → faster, and long sequences now fit.
 Exact — mathematically identical to standard attention, no approximation.
 
-<!-- slide:25 -->
-## Slide 25: Flash attention
+## [Slide 25]
 
+**Flash attention**
 VRAM
 Q K V
 Compute units
@@ -463,8 +459,7 @@ A
 O
 Mathematically identical to standard attention
 
-<!-- slide:26 -->
-## Slide 26
+## [Slide 26]
 
 What Flash Attention is — and isn’t
 What you get
@@ -478,8 +473,7 @@ Run without hardware-specific kernels
 Touch the model weights — it’s a backend/kernel choice
 Biggest practical win: it makes long context windows (100K+ tokens) feasible at all — a VRAM-capacity limit, not just a speed one.
 
-<!-- slide:27 -->
-## Slide 27
+## [Slide 27]
 
 Using Flash Attention in practice
 FlashAttention is a GPU kernel, not a change to the model — you almost never write it. Your job is to switch it on and confirm it is active, which comes down to two checks.
@@ -501,8 +495,7 @@ CPU-only
 No FlashAttention — it is a CUDA kernel.
 Instead: run llama.cpp / llama-cpp-python with GGUF quantisation for the same memory win.
 
-<!-- slide:28 -->
-## Slide 28
+## [Slide 28]
 
 Sample question — accuracy is non-negotiable
 A diagnostic AI for a rare disease reads a 2,000-token patient history. It must capture the exact relationship between every symptom mentioned — however far apart in the text. Accuracy is the only metric that matters; hardware cost is irrelevant. Standard softmax attention, or an “efficient” variant?
@@ -511,8 +504,7 @@ FlashAttention is exact — it only tiles the computation into SRAM. “efficien
 Avoid approximate variants: sparse and sliding-window drop entries from the N×N matrix, and linear attention never forms it — any of them can miss long-range symptom correlations.
 At N = 2,000 the full matrix is tiny (~4M scores) — there is no accuracy-for-speed trade worth making.
 
-<!-- slide:29 -->
-## Slide 29
+## [Slide 29]
 
 Sample question — OOM on a long prompt
 A single A100 runs a 12k-token prompt. Standard attention throws an Out-of-Memory error — and not from the KV cache. You cannot change the model’s weights. How do you run the exact model without changing its output?
@@ -521,15 +513,15 @@ The culprit is the intermediate N×N score matrix (~12k × 12k), materialised in
 FlashAttention is IO-aware: it streams Q, K, V in blocks through fast SRAM (~20 MB) with running softmax statistics, so the full matrix is never stored.
 Same FLOPs, exact same output — a kernel change, not a model change. (It fixes the score matrix; KV-cache growth is a separate problem.)
 
-<!-- slide:30 -->
-## Slide 30: MQA and GQA
+## [Slide 30]
 
+**MQA and GQA**
 Multi-query attention (MQA)
 Standard Attention
 
-<!-- slide:31 -->
-## Slide 31: MQA and GQA
+## [Slide 31]
 
+**MQA and GQA**
 Grouped-query attention (GQA)
 GQA: Model keeps multiple query heads but reduces no. of distinct key and value heads by grouping them
 Reduces KV-cache memory
@@ -538,8 +530,7 @@ MQA / GQA — Exact attention computation. They reduce the number of K,V project
 The "loss" relative to MHA is representational capacity baked in at training time, not an inference-time approximation
 A GQA model and an MHA model are simply different models; for a given GQA model, attention is exact
 
-<!-- slide:32 -->
-## Slide 32
+## [Slide 32]
 
 Multi-head Latent Attention (MLA)
 Same goal as GQA — shrink the KV cache — but a completely different route.
@@ -563,8 +554,7 @@ K, V rebuilt on the fly from learned projections
 → Much smaller (~10× vs MHA)
 GQA = share K/V heads across groups → fewer vectors to cache. MLA = compress the hidden state to a small latent c_KV, cache only that, and reconstruct K/V on demand from learned (fixed) up-projection weights.
 
-<!-- slide:33 -->
-## Slide 33
+## [Slide 33]
 
 MLA: how the compression works
 The general trick
@@ -582,27 +572,25 @@ Trade-offs vs GQA
 Ref: magazine.sebastianraschka.com/p/visual-attention-variants
 MLA is a KV-cache compression strategy inside attention
 
-<!-- slide:34 -->
-## Slide 34: MLA
+## [Slide 34]
 
+**MLA**
 Instead of caching full-resolution key and value tensors as in MHA and GQA, MLA stores a latent representation
 Essentially, it is a cache compression strategy embedded inside attention
 https://magazine.sebastianraschka.com/p/visual-attention-variants
 DeepSeek V2/V3, Kimi K2, GLM-5, Ling 2.5, Mistral Large 3, Sarvam 105B
 
-<!-- slide:35 -->
-## Slide 35
+## [Slide 35]
 
 Sarvam 30B stays with GQA — at smaller scale the extra complexity isn’t worth it.
 
-<!-- slide:36 -->
-## Slide 36: Model Compression Classical compression (quantization, distillation) is model-agnostic — it came from the CNN era and applies to any neural network.
+## [Slide 36]
 
-*[No extractable text on this page/slide — image or diagram only]*
+**Model Compression Classical compression (quantization, distillation) is model-agnostic — it came from the CNN era and applies to any neural network.**
 
-<!-- slide:37 -->
-## Slide 37: Symmetric Quantization
+## [Slide 37]
 
+**Symmetric Quantization**
 symmetric quantization: range of the original floating-point values is mapped to a symmetric range around zero in the quantized space
 0 in FP32 is 0 in INT 8
 E.g. absolute maximum (absmax) quantization
@@ -613,9 +601,9 @@ DeQuantization
 Quantization
 https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization
 
-<!-- slide:38 -->
-## Slide 38: Asymmetric Quantization
+## [Slide 38]
 
+**Asymmetric Quantization**
 Asymmetric quantization: not symmetric around zero
 It maps the minimum (β) and maximum (α) values from float range to minimum and maximum values of the quantized range
 E.g. zero-point quantization
@@ -623,14 +611,14 @@ DeQuantization
 Quantization
 https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization
 
-<!-- slide:39 -->
-## Slide 39: Quantization
+## [Slide 39]
 
+**Quantization**
 https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization
 
-<!-- slide:40 -->
-## Slide 40: Quantization
+## [Slide 40]
 
+**Quantization**
 Post-Training Quantization (PTQ)
   - Zero Retraining Overhead: Converts an already fully-trained model to lower bit-widths using only a small calibration dataset, making it fast, cheap, and easy to deploy.
   - Optimal for High Precision: Preserves model accuracy extremely well at 8-bit precision, but can suffer noticeable accuracy degradation when pushing down to ultra-low bit-widths (e.g., 2-bit or 3-bit).
@@ -641,8 +629,7 @@ Quantization Approaches
   - Weight-Only (W4A16): Keeps activations in FP16/BF16 while storing weights in 4-bit integers. Reduces VRAM usage by ~4x with negligible perplexity degradation (GPTQ, AWQ).
   - Weight + Activation (W8A8): Quantizes both weights and activations to 8-bit integers to speed up compute operations on specialized matrix engines (SmoothQuant).
 
-<!-- slide:41 -->
-## Slide 41
+## [Slide 41]
 
 Formats & Hardware Compatibility
   - GGUF: Unified file format built for llama.cpp. Optimized for CPU execution and Apple Silicon, supporting partial offloading to GPUs.
@@ -654,26 +641,26 @@ LLM Quantization Deployment Strategies
   - Local & Edge Execution (GGUF): Single-file binary format built for llama.cpp — enables flexible inference across CPU RAM, Apple Silicon, and partial GPU memory offloading.
 Quantization
 
-<!-- slide:42 -->
-## Slide 42: Knowledge Distillation (KD)
+## [Slide 42]
 
+**Knowledge Distillation (KD)**
 The generic firamework ofi teacher-student knowledge distillation training. (Image source: Gou et al. 2020)
 Goal: Transfer knowledge from expensive teacher model(s) into a smaller* student model, while retaining capabilities.
 *Self-distillation uses the same-sized student and teacher, and can still result in befler performance.
 Credits : Rishabh Agarwal, https://www.youtube.com/watch?v=O1AR4iL30mg
 
-<!-- slide:43 -->
-## Slide 43: Distillation: teach a small model from a big one
+## [Slide 43]
 
+**Distillation: teach a small model from a big one**
 Concept. A large teacher model produces outputs (or output distributions) that the student learns to mimic. The student ends up smaller, cheaper, and specialized to the teacher's behavior on a specific task.
 Two flavors in practice:
   - Response distillation (what most teams actually do): teacher generates a dataset; student is fine-tuned on it with normal cross-entropy loss. No logit access required. Works with any teacher, including closed APIs
   - Logit distillation (classical Hinton): student model aligns its output token probabilities (logits) with the larger teacher model by minimizing KL Divergence. Requires open access to teacher logits. Used in research and for creating new small base models.
 Real examples: Llama-3.2-1B and 3B were distilled from larger Llama models. DeepSeek-R1-Distill-Qwen/Llama variants. Gemma-2-2B from larger Gemma
 
-<!-- slide:44 -->
-## Slide 44: Distillation Using “Synthetic Data”
+## [Slide 44]
 
+**Distillation Using “Synthetic Data”**
 Prompts
 e.g., What is knowledge distillation?
 Outputs
@@ -686,19 +673,18 @@ Supervised Fine-Tuning (SFT)
 Synthetic Data Generation
 Credits : Rishabh Agarwal, https://www.youtube.com/watch?v=O1AR4iL30mg
 
-<!-- slide:45 -->
-## Slide 45: Distilling step-by-step
+## [Slide 45]
 
+**Distilling step-by-step**
 Distilling Step-by-Step! Outperforming Larger Language Modelswith Less Training Data and Smaller Model Sizes
 
-<!-- slide:46 -->
-## Slide 46: When to reach for distillation vs alternatives
+## [Slide 46]
 
-*[No extractable text on this page/slide — image or diagram only]*
+**When to reach for distillation vs alternatives**
 
-<!-- slide:47 -->
-## Slide 47: References
+## [Slide 47]
 
+**References**
 https://magazine.sebastianraschka.com/p/visual-attention-variants
 https://magazine.sebastianraschka.com/p/recent-developments-in-llm-architectures
 Hands-On Large Language Models by Jay Alammar and Maarten Grootendorst, Oreilly : Ch- 3
@@ -713,13 +699,11 @@ MIXED PRECISION TRAINING
 FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness
 Distilling Step-by-Step! Outperforming Larger Language Modelswith Less Training Data and Smaller Model Sizes
 
-<!-- slide:48 -->
-## Slide 48: Extra slides not for exam MLA math
+## [Slide 48]
 
-*[No extractable text on this page/slide — image or diagram only]*
+**Extra slides not for exam MLA math**
 
-<!-- slide:49 -->
-## Slide 49
+## [Slide 49]
 
 One number MLA shrinks
 KV-cache size per token per layer — the decode bottleneck.
@@ -737,8 +721,7 @@ cache = 576
 Same model quality — in fact, DeepSeek reports better.
 All numbers are DeepSeek-V2 configuration: 128 heads, 128-wide each.
 
-<!-- slide:50 -->
-## Slide 50
+## [Slide 50]
 
 MLA
 Solid path = the definition (training). Dashed path = the inference shortcut that skips the grey box.
@@ -748,8 +731,7 @@ Solid path = the definition (training). Dashed path = the inference shortcut tha
   - vtC = WUV ctKV (up-project the value)
   - The two W matrices are real, learned weights. This is how the model computes K, V during training.
 
-<!-- slide:51 -->
-## Slide 51
+## [Slide 51]
 
 Factorization — compress, then reconstruct
 Replace the dense h → K, V map with a bottleneck at width dₒ = 512.
@@ -771,8 +753,7 @@ h ∈ ℝ5120 hidden state
 c ∈ ℝ512 latent
 WDKV ∈ ℝ512 × 5120 squeeze
 
-<!-- slide:52 -->
-## Slide 52
+## [Slide 52]
 
 Trick — the up-projection vanishes
 At inference, you never actually rebuild K. Here's why.
@@ -785,8 +766,7 @@ score = (WUK⊤ · q)⊤ · c
 The matrix product (WUK⊤ · q) does not depend on which past token j we're scoring against. Compute it ONCE per query, then attend that modified query against the cached latent c directly.
 K is never rebuilt at inference.
 
-<!-- slide:53 -->
-## Slide 53
+## [Slide 53]
 
 Same trick for V
 The other up-projection (WUV) folds into the output projection (WO)
@@ -798,9 +778,9 @@ Step 3 — the output matrix glues onto W, giving ONE precomputed matrix:
 u = (WO · WUV) · (Σ aj · cj)
 Precompute the product (WO · WUV) once. The attention computes a weighted sum of the cached latents cⱼ — V is never rebuilt either. Attention runs entirely in the 512-wide latent space.
 
-<!-- slide:54 -->
-## Slide 54: Models Adopting MLA
+## [Slide 54]
 
+**Models Adopting MLA**
 DeepSeek V3/R1, V3.1 etc. normalized the design after its introduction in V2
 Kimi K2 kept the DeepSeek recipe and scaled it up
 GLM-5 adopted MLA together with DeepSeek Sparse Attention (from DeepSeek V3.2)

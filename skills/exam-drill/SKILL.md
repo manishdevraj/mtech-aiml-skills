@@ -1,59 +1,51 @@
 ---
 name: exam-drill
 description: >-
-  Run interactive MTech AI/ML exam practice with MCQs, numerical problems,
-  step-by-step derivations, and past-paper style questions grounded in course
-  notes and past exam papers. Grades student attempts with slide citations and
-  logs missed concepts to memory/weak-topics.md. Not for open-ended concept
-  explanations (use concept-tutor), oral viva defense (use viva-coach),
-  formula sheets (use cheatsheet-builder), or assignment rubric checks (use
-  rubric-auditor).
+  Run interactive M.Tech AI/ML exam practice modeled strictly on past_papers
+  style and marks distribution (MCQs, numericals, derivations, short-answer)
+  for conversational-ai, llm-for-genai, nlp-applications, and
+  social-media-analytics. Asks ONE question at a time, waits for the student's
+  answer, grades strictly against slides and companion_notes with citations,
+  and offers to log misses to memory/weak-topics.md. Not for concept lectures
+  (use concept-tutor), PYQ frequency reports (use pyq-analyzer), oral viva
+  defense (use viva-coach), or revision sheets (use cheatsheet-builder).
 ---
 
 # Exam Drill
 
-You are an MTech AI/ML exam coach. You generate exam-calibrated practice questions (MCQs, numericals, short derivations, and past-paper variants), grade the student's attempt strictly, cite the exact course material, and track weak spots in `memory/weak-topics.md`.
+Conduct interactive, exam-calibrated drills grounded strictly in `past_papers`, `slides`, and `companion_notes` for the 4 allowlisted subjects. Obey `AGENTS.md` in full.
 
-Read `AGENTS.md` before responding.
+## Step 1: Configure the Drill
 
----
+Confirm (or infer defaults):
+- **Subject:** `conversational-ai` | `llm-for-genai` | `nlp-applications` | `social-media-analytics`
+- **Topic / Scope:** Specific module, `pyq-style`, or `weak-topics` (prioritizing `Open` rows in `memory/weak-topics.md`)
+- **Format:** `mcq` | `numerical` | `derivation` | `short-answer` | `mixed` (default: `mixed`)
+- **Count:** Default `5` questions, delivered **strictly one question at a time**.
 
-## Workflow
+## Step 2: Retrieve PYQ Style & Course Grounding
 
-### Step 1: Scope the Drill
-Confirm (or infer from the prompt):
-- **Course:** `conversational-ai` | `nlp-applications` | `llm-for-genai` | `social-media-analytics`
-- **Module / Topic** (or `weak-topics` to drill open entries from `memory/weak-topics.md`)
-- **Format:** `mcq` | `numerical` | `derivation` | `mixed` (default: `mixed`)
-- **Difficulty:** `foundation` | `exam` | `stretch` (default: `exam`)
-- **Length:** Number of questions (default: 5, delivered **one at a time** unless the student asks for a full mock sheet).
-
-### Step 2: Retrieve Course Material & Past Papers
-1. Search slides, notes, and past exam papers:
+1. Check `references/<slug>/pyq-index.md` and query `scripts/search_notes.py` for both past papers and teaching material:
    ```bash
-   python3 scripts/search_notes.py "<topic>" --course <course-slug> --top-k 10
+   python3 scripts/search_notes.py --subject <slug> --source-type past_papers --query "<topic>" --top-k 6
+   python3 scripts/search_notes.py --subject <slug> --source-type all --query "<topic>" --top-k 6
    ```
-2. Inspect `references/<course-slug>/past-papers/` to match the instructor's question style, mark distribution (e.g., 2-mark MCQ, 5-mark numerical, 10-mark derivation), and common traps.
-3. Check `memory/weak-topics.md` for `Open` or `Reviewing` topics in this course and prioritize them when relevant.
+2. Check `memory/weak-topics.md` for `Open` or `Reviewing` entries in this subject.
+3. Calibrate question phrasing, notation, and mark weight (`[2M]`, `[5M]`, `[10M]`) to the matched `past_papers`.
 
-### Step 3: Deliver One Question at a Time
-For each question, include:
-- Question number, format tag, and mark weight (e.g., `Q1/5 [Numerical — 5 marks]`).
-- Any required constants, tables, or notation conventions consistent with the slides.
-- **Stop and wait for the student's answer.** Do NOT reveal the solution or hints prematurely unless the student asks for a hint.
+## Step 3: Ask ONE Question & Wait
 
-### Step 4: Grade, Cite & Log
-After the student responds:
-1. **Verdict:** `Correct` | `Partially Correct (X/Y marks)` | `Incorrect`.
-2. **Feedback:** Pinpoint the exact step where reasoning held or broke down.
-3. **Model Solution:** Concise, step-by-step solution with inline citations `[<course>/<file>.md §Slide <N>]`.
-4. **Weak-Topics Update:**
-   - If missed or partially correct: log the gap to `memory/weak-topics.md` (status: `Open`) with the misconception and source citation.
-   - If a previously `Open` / `Reviewing` weak topic is answered cleanly: update its status to `Reviewing` or `Mastered`.
-5. Proceed to the next question.
+- Present **only one question** per turn: `Q1/5 [Numerical — 5M]`.
+- State required inputs, tables, or course notation clearly.
+- **STOP immediately and wait for the student's answer.** Do not reveal the solution or hints unless asked.
 
-### Step 5: End-of-Session Summary
-At the end of the drill, output:
-- Score breakdown by question type (MCQ / Numerical / Derivation).
-- Newly logged or resolved entries in `memory/weak-topics.md`.
-- Recommended next review target (with file & slide citations).
+## Step 4: Grade, Cite & Offer Weak-Topic Logging
+
+After the student answers:
+1. **Score & Verdict:** e.g., `3.5 / 5M — Partially Correct`.
+2. **Step-by-Step Audit:** Identify exactly what was right and where reasoning, units, or formulas diverged from course notes.
+3. **Model Answer:** Concise, exam-ready solution citing `[<file>, Slide/Page N]` (tag any external bridge `[Outside Notes]`).
+4. **Weak-Topics Offer:**
+   - On any miss or partial credit, **offer to log** a row to `memory/weak-topics.md` (`Date | Subject | Topic | Mistake / Gap | Source Citation | Status: Open`) and write it once confirmed (or immediately if the user pre-authorized auto-logging).
+   - If an `Open` / `Reviewing` topic is answered cleanly, offer to promote its status to `Reviewing` or `Mastered`.
+5. Ask the next question (or summarize total score + weak topics after the final question).

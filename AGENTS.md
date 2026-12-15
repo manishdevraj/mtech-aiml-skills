@@ -1,86 +1,69 @@
-# AGENTS.md — Global Grounding & Citation Rules
+# AGENTS.md — Global Grounding & Operating Rules
 
-This repository is a grounded study, exam-prep, and assignment-audit workspace for an **MTech in AI/ML** program. Every agent and every skill in `skills/*/SKILL.md` MUST obey the rules in this file.
-
----
-
-## 1. Grounding First (No Hallucinated Course Content)
-
-1. **Always search before answering.** Before explaining a concept, generating a question, building a cheatsheet, or auditing a draft, run:
-   ```bash
-   python3 scripts/search_notes.py "<query>" --course <course-slug>
-   ```
-   and read the matched files under `references/<course-slug>/`.
-2. **Course material is the source of truth.** When the instructor's slides, companion notes, or syllabus define a notation, convention, formula, or algorithm variant (e.g., 1-indexed vs 0-indexed, log base 2 vs natural log, specific smoothing constant), follow the course material — even if textbooks or general web usage differ.
-3. **Explicitly flag gaps.** If `references/<course-slug>/` does not contain material covering a requested topic:
-   - State clearly: `> [UNGROUNDED] Not found in course references for <course-slug>.`
-   - Offer general MTech-level knowledge only if clearly labeled as `[GENERAL KNOWLEDGE — verify against lecture notes]`.
-   - Never fabricate slide numbers, page numbers, lecture titles, or past-paper questions.
+This repository (`mtech-sem3-skills`) is a grounded exam-prep and revision workspace for **M.Tech AI/ML Semester 3**. Every agent and every skill in `skills/*/SKILL.md` MUST obey the four non-negotiable rules below.
 
 ---
 
-## 2. Mandatory Citation Format
+## 1. Grounding Rule (Search & Cite First)
 
-Every factual claim, definition, formula, theorem, or worked step drawn from course material must carry an inline citation in this format:
-
-- **Slides:** `[<course>/<file>.md §Slide <N>]` (e.g., `[llm-for-genai/03-attention.md §Slide 14]`)
-- **Companion Notes:** `[<course>/<file>.md §<Heading>]` (e.g., `[nlp-applications/02-hmm-viterbi.md §Viterbi Decoding]`)
-- **Past Exam Papers:** `[<course>/past-papers/<file>.md §Q<N>]`
-- **Syllabus:** `[<course>/syllabus-index.md §Module <N>]`
-
-If a claim synthesizes multiple slides, cite all of them: `[conversational-ai/04-dst.md §Slide 8, §Slide 11]`.
+- Before explaining a concept, writing a formula, analyzing PYQs, grading an answer, or building a cheatsheet, you MUST query the local SQLite FTS5 index:
+  ```bash
+  python3 scripts/search_notes.py --subject <slug|all> --source-type <slides|companion_notes|past_papers|all> --query "<terms>" --top-k 8
+  ```
+- Every factual claim, definition, equation, algorithmic step, or exam question drawn from course material MUST carry an inline citation in the exact format returned by `scripts/search_notes.py`:
+  - `[<subject>/<source_type>/<file>, Slide N]` (e.g., `[llm-for-genai/slides/cs-6-numerical-example-of-kv-cache.md, Slide 5]`)
+  - `[<subject>/<source_type>/<file>, Page N]` (e.g., `[nlp-applications/companion_notes/nlp-apps-session2-companion.md, Page 2]`)
+  - `[<subject>/<source_type>/<file>, Page N / Q<k>]` (e.g., `[nlp-applications/past_papers/nlp-apps-jun-2026-midsem-makeup-with-solution.md, Page 1 / Q1]`)
+- Never fabricate slide numbers, page numbers, question numbers, marks, or quotes.
 
 ---
 
-## 3. Course Slugs & Directory Contract
+## 2. Boundary Rule (`[Outside Notes]`)
 
-| Course Slug | Subject | Reference Folder |
+- Course material (`slides` + `companion_notes`) is the source of truth for definitions, notation, smoothing constants, log bases, indexing conventions, and algorithm variants.
+- If a concept, derivation step, or fact is **not found** in `references/`, explicitly tag it **`[Outside Notes]`**.
+- Never silently substitute textbook or general-knowledge notation for the instructor's course notation. If both exist, show the course notation first (cited) and mark any external bridge clearly as `[Outside Notes]`.
+
+---
+
+## 3. Scope Rule (Strict 4-Subject Allowlist)
+
+Operate **only** on the 4 normalized subjects in `references/`:
+
+| Subject Slug | Course | Reference Directory |
 |---|---|---|
 | `conversational-ai` | Conversational AI | `references/conversational-ai/` |
-| `nlp-applications` | NLP Applications | `references/nlp-applications/` |
 | `llm-for-genai` | LLMs for Generative AI | `references/llm-for-genai/` |
+| `nlp-applications` | NLP Applications | `references/nlp-applications/` |
 | `social-media-analytics` | Social Media Analytics | `references/social-media-analytics/` |
 
-Each course folder contains:
-- `syllabus-index.md` — Module-by-module syllabus map, learning outcomes, and file index.
-- `slides/` — Indexed Markdown converted from lecture PDF/PPTX files via `scripts/ingest_slides.py`.
-- `notes/` — Companion notes in Markdown.
-- `past-papers/` — Past exam questions, quizzes, and sample solutions in Markdown.
-- `rubrics/` — Assignment prompts and grading rubrics for `rubric-auditor`.
+Do not reference, ingest, or index any other subject folder.
 
 ---
 
-## 4. Skill Routing
+## 4. Context Hygiene
 
-| User Intent | Skill to Use |
+- **Never** dump entire `references/` directories or bulk-read dozens of Markdown files into context.
+- Always navigate in three lightweight steps:
+  1. Check `references/<subject>/syllabus-index.md` and/or `references/<subject>/pyq-index.md` to orient.
+  2. Run `scripts/search_notes.py` with targeted `--subject` and `--source-type` filters.
+  3. Read only the specific matched files/sections needed for the current response.
+
+---
+
+## 5. Skill Routing
+
+| Intent | Skill |
 |---|---|
-| Explain a concept, derivation, or paper from class | `skills/concept-tutor/SKILL.md` |
-| Practice MCQs, numericals, derivations, or past-paper drills | `skills/exam-drill/SKILL.md` |
-| Oral exam / viva voce questioning and defense | `skills/viva-coach/SKILL.md` |
-| Build a module-level formula, comparison, or revision sheet | `skills/cheatsheet-builder/SKILL.md` |
-| Audit an assignment draft or report against a grading rubric | `skills/rubric-auditor/SKILL.md` |
-
-Read the matching `SKILL.md` in full before responding.
+| Explain concepts, equations, or reconcile slides vs companion notes | `skills/concept-tutor/SKILL.md` |
+| Rank PYQ frequencies, recurring derivations/numericals, and untested modules | `skills/pyq-analyzer/SKILL.md` |
+| Interactive past-paper exam practice (1 question at a time + grading) | `skills/exam-drill/SKILL.md` |
+| Adversarial oral-exam / viva questioning and defense scoring | `skills/viva-coach/SKILL.md` |
+| Exam-ready module revision sheet with PYQ Hotspots | `skills/cheatsheet-builder/SKILL.md` |
 
 ---
 
-## 5. Persistent Weak-Topics Memory (`memory/weak-topics.md`)
+## 6. Persistent Weak-Topics Memory (`memory/weak-topics.md`)
 
-- **Read on start:** `concept-tutor`, `exam-drill`, and `viva-coach` should check `memory/weak-topics.md` for existing weak spots in the active course so explanations and drills reinforce prior gaps.
-- **Write on miss:** Whenever the student misses a question in `exam-drill`, struggles to defend a point in `viva-coach`, or explicitly flags confusion in `concept-tutor`, offer to log (or append) an entry to `memory/weak-topics.md` with: date, course, topic, misconception/gap, source citation, and status (`Open` / `Reviewing` / `Mastered`).
-- **Never overwrite history:** Update statuses in place or append new rows; do not delete mastered entries so progress stays auditable.
-
----
-
-## 6. Mathematical & Technical Rigor
-
-- Show intermediate steps in derivations and numericals; verify units, dimensions, and tensor shapes (e.g., `[B, T, D]`, `[H, T, T]`).
-- State assumptions explicitly (e.g., Markov order, independence, convexity, stationarity, temperature/top-p settings).
-- When comparing methods (e.g., BM25 vs Dense Retrieval, LoRA vs Full Fine-Tuning, Louvain vs Girvan-Newman), include trade-offs: complexity, data/compute requirements, failure modes, and when to prefer each.
-
----
-
-## 7. Academic Integrity
-
-- `rubric-auditor` critiques, scores, and identifies missing evidence or rubric gaps — it does **not** ghostwrite an entire graded submission from scratch unless the user explicitly asks for illustrative micro-examples.
-- `exam-drill` and `viva-coach` wait for the student's attempt before revealing full solutions unless the student explicitly requests a worked walkthrough.
+- Read `memory/weak-topics.md` at the start of `concept-tutor`, `exam-drill`, and `viva-coach` sessions to reinforce prior gaps.
+- When a student misses a question or struggles on a defense, offer to append or update a row in `memory/weak-topics.md` (`Date | Subject | Topic | Mistake / Gap | Source Citation | Status`). Keep historical `Mastered` rows for progress tracking.

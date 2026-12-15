@@ -1,51 +1,50 @@
 ---
-source: Session3_System_Architecture_Conversational_AI.pdf
-course: conversational-ai
-kind: slides
-module: unspecified
-total_slides: 52
-ingested_at: 2026-12-15
+subject: conversational-ai
+source_type: slides
+original_file: "raw_sources/conversational-ai/electives/Lecture slides, codes/Session3_System_Architecture_Conversational_AI.pdf"
+sha256: 8a7b02908012898e2f741bf004fec1a0a7be8e72c47cada84e5d59a2e287fe86
+page_count: 52
 ---
 
 # Session3_System_Architecture_Conversational_AI
 
-<!-- slide:1 -->
-## Slide 1: BITSPilani
+## [Slide 1]
 
+BITSPilani
 Conversational AI
 Session 3: System Architecture for Real-
 World Conversational AI
 Dr Bharathi R
 Adjunct Professor, CSIS WILP BITS PILANI
 
-<!-- slide:2 -->
-## Slide 2: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 2]
 
-AIMLCZG521 – Conversational AI
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+AIMLCZG521 –Conversational AI
 Lecture No. 3 | Module 1
 
-<!-- slide:3 -->
-## Slide 3: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 3]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Disclaimer & Acknowledgement
 DISCLAIMER
-These materials were developed by the instructor for educational use in this course only. Every
-effort has been made to ensure accuracy; learners should consult the original publications for
+These materials were developed by the instructor for educational use in this course only. Every 
+effort has been made to ensure accuracy; learners should consult the original publications for 
 authoritative reference.
 ACKNOWLEDGEMENT
-Content has been adapted, with due acknowledgement, from the original publication authors
-and the wider academic community, whose openly accessible resources support the learning
+Content has been adapted, with due acknowledgement, from the original publication authors 
+and the wider academic community, whose openly accessible resources support the learning 
 objectives of this course.
 
-<!-- slide:4 -->
-## Slide 4: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 4]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Learning Objectives
 •
-Describe the layers of a production LLM-based conversational system and trace one request
+Describe the layers of a production LLM-based conversational system and trace one request 
 through them
 •
-Distinguish context, conversation state, and long-term memory; assemble context within a token
+Distinguish context, conversation state, and long-term memory; assemble context within a token 
 budget
 •
 Choose between a workflow, a router, and an agent loop for a given use case
@@ -55,89 +54,88 @@ Evaluate model options on quality, latency, reliability, and cost with back-of-e
 Design and defend a reference architecture for an enterprise scenario
 4
 
-<!-- slide:5 -->
-## Slide 5: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 5]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Where Session 3 Fits in the Course
 Module 1 (L1–L3)
 L1 Agents and action loops
-L2 LLMs, prompting,
+L2 LLMs, prompting, 
 structured outputs
-L3 System architecture  ◀
+L3 System architecture  
 today
 Module 2 (L4–L8)
-L4 Tools and function
+L4 Tools and function 
 calling
 L5 Memory
-L6 Embeddings and vector
+L6 Embeddings and vector 
 DBs
 L7–L8 RAG and agentic RAG
 Module 3 (L9–L11)
 L9 Planning
-L10 Multi-agent
+L10 Multi-agent 
 orchestration
-L11 Evaluation, reliability,
+L11 Evaluation, reliability, 
 cost
 Module 4 (L12–L16)
 L12 Security and guardrails
-L13 Deployment and
+L13 Deployment and 
 AgentOps
 L14 MCP
 L15–L16 Ethics, governance
 L3 is the map: each box in today's architecture is opened up in a later session.
 5
 
-<!-- slide:6 -->
-## Slide 6: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 6]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Session Outline
 Part A · Building the System
-▸  Why architecture matters: demo to production
+▸Why architecture matters: demo to production 
 (7)
-▸  Context, conversation state, and memory (9–11)
-▸  State types, turn loop, and token budget (12–
-21)
-▸  Architecture layers and request lifecycle (22–23)
-▸  Orchestration: workflow, router, or agent (24–
+▸Context, conversation state, and memory (9–11)
+▸State types, turn loop, and token budget (12–21)
+▸Architecture layers and request lifecycle (22–23)
+▸Orchestration: workflow, router, or agent (24–
 25)
 Part B · Choosing and Running Models
-▸  Model selection criteria and landscape (27–28)
-▸  Attention, MoE, SSM, SLMs, and routing (29–35)
-▸  Precision, KV cache, and GPU memory (36–42)
-▸  Latency, token cost, and self-hosting (43–47)
-▸  Reliability, case study, and takeaways (48–50)
+▸Model selection criteria and landscape (27–28)
+▸Attention, MoE, SSM, SLMs, and routing (29–35)
+▸Precision, KV cache, and GPU memory (36–42)
+▸Latency, token cost, and self-hosting (43–47)
+▸Reliability, case study, and takeaways (48–50)
 6
 
-<!-- slide:7 -->
-## Slide 7: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 7]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Part A
 Building the System
-▸  Context, conversation state, and memory
-▸  Reference architecture and request lifecycle
-▸  Orchestration: workflow, router, or agent
+▸Context, conversation state, and memory
+▸Reference architecture and request lifecycle
+▸Orchestration: workflow, router, or agent
 
-<!-- slide:8 -->
-## Slide 8: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 8]
 
-From Demo to Production: Why Architecture
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+From Demo to Production: Why Architecture 
 Matters
 “It forgets my account type”
-Cause: no managed state; history
+Cause: no managed state; history 
 overflows the context window
 “Replies take 12 seconds”
-Cause: large model on every turn, no
+Cause: large model on every turn, no 
 streaming, no timeouts
 “Bill is 3× the forecast”
-Cause: long histories resent every turn,
+Cause: long histories resent every turn, 
 no routing or caching
 A retail-bank assistant: a good notebook demo does not make a good system.
 8
 Sources: Vajjala et al. (2020), Ch. 1–2 (from NLP pipeline to deployment and monitoring)
 
-<!-- slide:9 -->
-## Slide 9: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 9]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Context vs Conversation State vs Memory
 Context
 Tokens sent to the model on this call
@@ -146,7 +144,7 @@ Limited by window, cost, and latency
 Type: short-term (this call)
 Conversation state
 Kept by the application for the session
-History, task progress, collected fields,
+History, task progress, collected fields, 
 identity
 Survives between turns
 Type: short-term (this session)
@@ -174,46 +172,46 @@ State: new booking; fields empty
 Memory: window-seat preference recalled from the earlier chat
 Example: Flight-Booking Chatbot
 
-<!-- slide:10 -->
-## Slide 10: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 10]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Stateless Model, Stateful System
 User message
 Conversation manager
-LLM (no memory between
+LLM (no memory between 
 calls)
 Reply
 State store (cache + DB)
 load
 save
 •
-Each call must carry everything the model needs:
+Each call must carry everything the model needs: 
 instructions, state, retrieved text, recent turns
 •
-Without memory, the model forgets a name given
+Without memory, the model forgets a name given 
 one turn earlier
 •
-The model is replaceable; the state store is the
+The model is replaceable; the state store is the 
 product's memory
 Sources: Alammar & Grootendorst (2024), Ch. 7; OpenAI (2025)
 10
 
-<!-- slide:11 -->
-## Slide 11: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 11]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Why State Lives Outside the Model
-• LLM APIs are stateless: each call sees
+• LLM APIs are stateless: each call sees 
 only the messages sent with it.
-• App servers are stateless too: any
-server can handle the next turn, so we
+• App servers are stateless too: any 
+server can handle the next turn, so we 
 can add servers freely.
-• State goes in shared stores: cache,
+• State goes in shared stores: cache, 
 database, logs.
-• Benefits: resume after a crash or device
-switch, audit every decision, scale
+• Benefits: resume after a crash or device 
+switch, audit every decision, scale 
 horizontally.
 User
-Load
+Load 
 balancer
 Server 1
 stateless
@@ -224,13 +222,13 @@ stateless
 LLM API
 Shared state stores
 Cache · Database · Logs
-Every request carries a session ID; state is loaded
+Every request carries a session ID; state is loaded 
 per turn
 11
 
-<!-- slide:12 -->
-## Slide 12: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 12]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Conversation State: What and Where
 What
 Purpose
@@ -238,82 +236,87 @@ Examples
 Stored in
 Lifetime
 Dialogue history
-Let's the model resolve
+Let's the model resolve 
 references and stay consistent
-User turns, assistant replies, tool
+User turns, assistant replies, tool 
 results
 Cache + database
 Session
 Task state
-Tracks progress toward the
+Tracks progress toward the 
 user's goal
-Current step, collected fields
+Current step, collected fields 
 (slots), pending confirmation
 Database or cache
 Task
 User profile
-Personalizes responses and
+Personalizes responses and 
 enforces permissions
-Tier, language, preferences,
+Tier, language, preferences, 
 consent flags
 Database
 Long-lived
 Runtime metadata
-Supports debugging, cost
+Supports debugging, cost 
 control and audit
-Trace ID, model and prompt
+Trace ID, model and prompt 
 version, token counts, latency
 Logs and traces
 Audit period
-Principle: keep state outside the model, so conversations can be resumed, audited and scaled
+Principle: keep state outside the model, so conversations can be resumed, audited and scaled 
 across servers.
 Sources: Jurafsky & Martin (2025); OpenAI (2025); Wiggins (2017)
 12
 
-<!-- slide:13 -->
-## Slide 13: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 13]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 The Per-Turn State Loop
 1 Receive
-Message +
-session ID;
+Message + 
+session ID; 
 create trace ID
 2 Load
-History, task
+History, task 
 state, profile
 3 Build prompt
-System + profile
-+ recent history
+System + profile 
++ recent history 
 + task
 4 Generate
-Call LLM and
+Call LLM and 
 tools
 5 Update
-Append turn;
-update slots and
+Append turn; 
+update slots and 
 step
 6 Log
-Model version,
+Model version, 
 tokens, latency
 Example — course assistant, turn 3
-• User: “Yes, the mid-sem one.” (session s-81f2, trace t-5c9a)
-• Load: history says the user wants a makeup exam; task step = collect_exam; profile language = English.
-• Build prompt: the system prompt plus the last 6 turns plus task state as JSON.
-• Generate: the LLM fills exam = mid-sem and asks for a reason.
-• Update: slots.exam = "mid-sem", step = collect_reason · Log: model, 1,240 input / 58 output tokens, 820
+•
+User: “Yes, the mid-sem one.” (session s-81f2, trace t-5c9a)
+•
+Load: history says the user wants a makeup exam; task step = collect_exam; profile language = English.
+•
+Build prompt: the system prompt plus the last 6 turns plus task state as JSON.
+•
+Generate: the LLM fills exam = mid-sem and asks for a reason.
+•
+Update: slots.exam = "mid-sem", step = collect_reason · Log: model, 1,240 input / 58 output tokens, 820 
 ms.
 Sources: OpenAI (2025); OpenTelemetry (2025)
 13
 
-<!-- slide:14 -->
-## Slide 14: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 14]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Dialogue History
-• What: the ordered transcript — user turns,
+• What: the ordered transcript — user turns, 
 assistant replies, tool calls and results.
-• Why: resolves references (“that exam”) and
+• Why: resolves references (“that exam”) and 
 keeps answers consistent.
-• Where: cache for the active session (fast);
+• Where: cache for the active session (fast); 
 database for the durable transcript.
 Stored as a message list
 [ {"role": "system", "content": "You are a course assistant…"},
@@ -321,26 +324,26 @@ Stored as a message list
 {"role": "assistant", "content": "Want a makeup exam?"},
 {"role": "tool", "name": "exam_calendar",
 "content": "{\"makeup_date\": \"2026-11-14\"}"} ]
-History grows every turn — keep what fits the context window  [More details in Session-5]
+History grows every turn — keep what fits the context window [More details in Session-5]
 Sliding window
 Keep the last k turns
 Summarize
-Replace older turns with a
+Replace older turns with a 
 running summary
 Retrieve
-Embed past turns; fetch only
+Embed past turns; fetch only 
 relevant ones
 Cache entries expire with a TTL (e.g., 30 min idle); the database copy supports resume and review.
 14
 
-<!-- slide:15 -->
-## Slide 15: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 15]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Task State: Tracking the User's Goal
-• Classic dialogue state tracking: intent + slots
+• Classic dialogue state tracking: intent + slots 
 + current step.
-• Explicit state, not inferred from history,
-makes the flow reliable, resumable and
+• Explicit state, not inferred from history, 
+makes the flow reliable, resumable and 
 testable.
 Example task state (JSON)
 {
@@ -367,15 +370,15 @@ user says “yes”
 ”
 15
 
-<!-- slide:16 -->
-## Slide 16: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 16]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 User Profile: Long-Lived Memory
-• What: stable facts and preferences that
+• What: stable facts and preferences that 
 persist across sessions.
-• Why: personalization (language, level) and
+• Why: personalization (language, level) and 
 access control (tier, permissions).
-• Load selectively: inject only fields relevant
+• Load selectively: inject only fields relevant 
 to this turn.
 Example profile record
 { "user_id": "u-2291",
@@ -386,29 +389,29 @@ Example profile record
 "personalize": true, "analytics": false} }
 Privacy by design
 Consent first
-Store or use data only for
+Store or use data only for 
 purposes the user agreed to
 Minimize
-Keep only fields the
+Keep only fields the 
 assistant needs
 Erase on request
-Support deletion of profile
+Support deletion of profile 
 and history
 Never in logs
 Mask personal data in traces
 Sources: Packer et al. (2023); Govt. of India (2023); European Union (2016)
 16
 
-<!-- slide:17 -->
-## Slide 17: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 17]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Runtime Metadata: Observability
-• What: operational data about each turn,
+• What: operational data about each turn, 
 not conversation content.
-• Why: debug failures, track cost and latency,
+• Why: debug failures, track cost and latency, 
 reproduce answers, satisfy audits.
-• Standard: OpenTelemetry GenAI
-conventions name the attributes (still in
+• Standard: OpenTelemetry GenAI 
+conventions name the attributes (still in 
 Development status).
 Attribute
 Example value
@@ -436,11 +439,11 @@ save_state + log
 Sources: OpenTelemetry (2025); Kleppmann (2017)
 17
 
-<!-- slide:18 -->
-## Slide 18: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 18]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Worked Example: State After Turn 3
-U1: “I missed my mid-sem.”  A1: “Would you like a makeup exam?”  U2: “Yes, for AIMLCZG521.”  A2: “Which exam — mid-sem or
+U1: “I missed my mid-sem.”  A1: “Would you like a makeup exam?”  U2: “Yes, for AIMLCZG521.”  A2: “Which exam — mid-sem or 
 comprehensive?”  U3: “The mid-sem one.”
 Dialogue history — cache + DB
 •
@@ -474,9 +477,9 @@ If the server restarts now, any server can reload these four records and ask for
 Sources: Jurafsky & Martin (2025); OpenTelemetry (2025)
 18
 
-<!-- slide:19 -->
-## Slide 19: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 19]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Context Assembly: The Token Budget
 System prompt and policies
 10%
@@ -497,9 +500,9 @@ Decide what is mandatory, what is trimmed first, and what is fetched on demand
 Illustrative split — tune it on your own evaluation set. Sources: Alammar & Grootendorst (2024), Ch. 3
 19
 
-<!-- slide:20 -->
-## Slide 20: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 20]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Memory types and Strategies
 1. Conversation buffer
 Whole history in every prompt: nothing is lost, but the prompt grows to the token limit.
@@ -508,9 +511,9 @@ Only the last k turns are sent: a fact given in turn 1 is gone by turn 4.
 3. Conversation summary
 A second LLM keeps a running summary: few tokens, but two calls per turn and details may be lost.
 
-<!-- slide:21 -->
-## Slide 21: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 21]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Memory Strategies: Tokens Sent per Turn
 0
 500
@@ -533,12 +536,12 @@ Full buffer
 Window (last 4 turns)
 Rolling summary
 Full buffer
-No loss inside the window; cost and latency grow
+No loss inside the window; cost and latency grow 
 every turn
 Window of k turns
 Bounded cost; forgets anything older than k turns
 Rolling summary
-Bounded history; one extra LLM call per turn, and
+Bounded history; one extra LLM call per turn, and 
 the summary may drop details
 Illustrative: 150 tokens per turn. Keep key facts as structured state so a summary cannot drop them. Sources: Alammar & Grootendorst (2024), Ch. 7
 21
@@ -553,12 +556,12 @@ Small prompts. No loss over the last k turns.
 Only the last k turns. No compression.
 Conversation summary
 Whole history in few tokens. Long chats work.
-Extra LLM call per turn. Depends on summary
+Extra LLM call per turn. Depends on summary 
 quality.
 
-<!-- slide:22 -->
-## Slide 22: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 22]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Reference Architecture: Layers
 Channels:  Web, mobile app, WhatsApp, voice
 API gateway:  Authentication, rate limits, session ID, streaming
@@ -569,15 +572,15 @@ Tools and retrieval:  APIs, databases, RAG (L4, L6–L8)
 State and memory stores:  Session cache, database, vector store (L5)
 Cross-cutting
 Guardrails (L12)
-Observability and
+Observability and 
 evaluation (L11, L13)
-Security and
+Security and 
 governance (L15–L16)
 22
 
-<!-- slide:23 -->
-## Slide 23: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 23]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Request Lifecycle: One Turn End to End
 1
 Receive and authenticate  identify the user and the session
@@ -597,9 +600,9 @@ Validate and respond  schema and policy checks, then reply
 Save and log  update state, store trace, token and latency metrics
 23
 
-<!-- slide:24 -->
-## Slide 24: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 24]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Orchestration: Workflow, Router, or Agent
 Pattern
 How it works
@@ -610,69 +613,69 @@ Fixed steps; LLM fills slots or drafts text
 Regulated, form-like tasks
 Rigid when requests vary
 Router
-LLM or small model picks the flow or
+LLM or small model picks the flow or 
 model
-Many request types, one entry
+Many request types, one entry 
 point
 Misrouting; needs fallback
 Agent loop
 (deeper in L9–L10)
 LLM chooses next action repeatedly
 Open-ended, multi-step problems
-Variable cost and latency; harder
+Variable cost and latency; harder 
 to test
 Rule: start with the simplest pattern that meets the requirement; add autonomy only where the task varies.
 24
 Sources: Li (2025); Anthropic (2024); Yao et al. (2023); Alammar & Grootendorst (2024), Ch. 7
 
-<!-- slide:25 -->
-## Slide 25: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 25]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Common LLM Workflow Patterns
 Prompt chaining
 Output of one call feeds the next
 Routing
-Classify the request, send to a
+Classify the request, send to a 
 specialised path
 Parallelization
-Run independent calls at once, then
+Run independent calls at once, then 
 merge
 Orchestrator–workers
 A lead LLM splits the task and delegates
 Evaluator–optimizer
 One call drafts, another critiques, loop
 Agent loop
-LLM plans, acts with tools, observes,
+LLM plans, acts with tools, observes, 
 repeats
-Pattern names follow Anthropic (2024). Deeper treatment in L9–L10. Sources: Anthropic (2024); Alammar & Grootendorst (2024), Ch. 6–7
+Pattern names follow Anthropic (2024). Deeper treatment in L9–L10. Sources: Anthropic (2024); Alammar & Grootendorst (2024), Ch.6–7
 25
 
-<!-- slide:26 -->
-## Slide 26: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 26]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Part B
 Choosing and Running Models
-▸  Model landscape, architectures, and routing
-▸  Precision, KV cache, and GPU memory
-▸  Latency, cost, self-hosting, and reliability
+▸Model landscape, architectures, and routing
+▸Precision, KV cache, and GPU memory
+▸Latency, cost, self-hosting, and reliability
 
-<!-- slide:27 -->
-## Slide 27: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 27]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Model Selection Criteria
 Task quality
-Measured on your own evaluation set,
+Measured on your own evaluation set, 
 not only public benchmarks
 Latency
-Time to first token and tokens per
+Time to first token and tokens per 
 second
 Cost
-Price per input and output token at
+Price per input and output token at 
 your volume
 Context length
 Enough for state, retrieval, and output
 Privacy and residency
-Where data goes; contractual and
+Where data goes; contractual and 
 regulatory limits
 Deployment
 Managed API or self-hosted open-
@@ -680,76 +683,76 @@ weight model
 Sources: Tunstall et al. (2022), Ch. 8 (benchmarking quality, latency, and memory)
 27
 
-<!-- slide:28 -->
-## Slide 28: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 28]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 The LLM Landscape — October 2026
 Five model families, Oct 2026 · Dense: all weights active per token · MoE: only routed experts run
 Architecture
 Key Models (Oct 2026)
-Context
+Context 
 Window
 MMLU-
 Pro
-Price / 1M (in /
+Price / 1M (in / 
 out)
 Best Use Case
-Frontier APIs
-(architecture
+Frontier APIs 
+(architecture 
 undisclosed)
-GPT-6 Astra, GPT-6.1 Sol, Claude
+GPT-6 Astra, GPT-6.1 Sol, Claude 
 Opus 5.5, Gemini 4 Argon
 ~1M
 89–92%†
 $2–10 / $10–50
-Hard reasoning,
+Hard reasoning, 
 agents, coding
-Mixture-of-Experts
+Mixture-of-Experts 
 (open)
-DeepSeek V4-Pro, Kimi K3,
+DeepSeek V4-Pro, Kimi K3, 
 Qwen3.8, GLM-5.3
 1M
 87–89%
-From $0.30 /
+From $0.30 / 
 $1.20
-Cost-effective at
+Cost-effective at 
 scale
-Dense Transformer
+Dense Transformer 
 (open)
-Gemma 4 31B, Qwen3.8-27B,
+Gemma 4 31B, Qwen3.8-27B, 
 Qwen3.5-27B
 256K – 1M
 84–86%
-~$0.80 / $4, or
+~$0.80 / $4, or 
 self-host
 Self-hosting, fine-
 tuning
 Small LMs (≤ 15B)
-Gemma 4 E2B–12B, Ministral 3,
+Gemma 4 E2B–12B, Ministral 3, 
 Phi-4
 128K – 256K
 60–77%
-~$0.10 / $0.50,
+~$0.10 / $0.50, 
 or on-device
-Routing, edge,
+Routing, edge, 
 on-device
-Hybrid SSM / Linear
+Hybrid SSM / Linear 
 Attention
-Nemotron 3, Granite 4, Qwen3.5
+Nemotron 3, Granite 4, Qwen3.5 
 (DeltaNet)
 Up to 1M
 78–87%
 Mostly self-
 hosted
-Long context,
+Long context, 
 lower memory
-MMLU-Pro is mostly vendor self-reported; plain MMLU is now saturated (most top models score above 85%). † Previous generation (Claude Opus 5, Gemini 3.1 Pro); newest
+MMLU-Pro is mostly vendor self-reported; plain MMLU is now saturated (most top models score above 85%). † Previous generation (Claude Opus 5, Gemini 3.1 Pro); newest 
 models not yet listed. List prices, Oct 2026 — verify before use. Sources: BenchLM (2026); vendor pricing pages (Nov 2026)
 28
 
-<!-- slide:29 -->
-## Slide 29: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 29]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Attention Mechanism Fundamentals
 Understanding the Core of Transformer Architecture
 Self-Attention in Transformers
@@ -760,33 +763,33 @@ Scaled Dot-Product Attention Formula
 Attention(Q, K, V)  =  softmax( QKᵀ / √d_k )  ·  V
 Step 1: Score
 Compute QKᵀ
-Dot product → raw
+Dot product → raw 
 attention scores [n×n]
 Step 2: Scale
 Divide by √d_k
-Stops softmax saturating
+Stops softmax saturating 
 when d_k is large
 Step 3: Normalise
 Softmax over row
-Converts to probability
+Converts to probability 
 distribution [0,1]
 Step 4: Aggregate
 Multiply by V
-Weighted sum of Values
+Weighted sum of Values 
 → context-aware output
 Sources: Vaswani et al. (2017); Tunstall et al. (2022), Ch. 3
 29
 
-<!-- slide:30 -->
-## Slide 30: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 30]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Mixture of Experts
 Figures: left — Vaswani et al. (2017), Fig. 1, annotated; right — A. Chawla, Daily Dose of Data Science. Concept: Shazeer et al. (2017)
 30
 
-<!-- slide:31 -->
-## Slide 31: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 31]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Mixture of Experts: Router Mechanism
 How Sparse Activation Achieves Efficiency
 The Routing Decision
@@ -807,18 +810,18 @@ Router Linear Layer  [d → num_experts]
 Select Top-K  (K = 2 in Mixtral)
 Load Balancing
 Challenge: Expert Collapse
-Router keeps favouring a few experts; the rest stay idle and
+Router keeps favouring a few experts; the rest stay idle and 
 under-trained.
 Solution: Auxiliary Load-Balance Loss
 L_aux = α × load_balance_loss
-DeepSeek-V3 instead adjusts a per-expert bias, plus a tiny
+DeepSeek-V3 instead adjusts a per-expert bias, plus a tiny 
 balance loss (α = 0.0001).
 Sources: Shazeer et al. (2017); Jiang et al. (2024); DeepSeek-AI (2024)
 31
 
-<!-- slide:32 -->
-## Slide 32: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 32]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Transformer's Quadratic Complexity Problem
 Why Attention is Expensive for Long Sequences
 The Complexity Challenge
@@ -832,26 +835,26 @@ Memory Requirements
 8K tokens
 → 8,192² = 67M scores
 128K tokens
-→ 128,000² = 16.4B scores  ⚠
+→ 128,000² = 16.4B scores  
 impractical
 Grows quadratically
 Why O(n²)?
 Every token attends to every other token:
 QKᵀ = [n×d] · [d×n] → [n×n] matrix
 For L layers: total scores = L × n²
-e.g., 96 layers at n = 128K: 96 × 16.4B ≈ 1.6 trillion
+e.g., 96 layers at n = 128K: 96 × 16.4B ≈ 1.6 trillion 
 scores per head
 Naive attention on 100K+ token inputs is impractical.
 FlashAttention cuts memory (compute stays O(n²)); sparse attention and SSMs cut compute.
 Sources: Vaswani et al. (2017); Dao et al. (2022); Dao (2023); Shah et al. (2024)
 32
 
-<!-- slide:33 -->
-## Slide 33: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 33]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 State Space Models: Linear Complexity Solution
 How SSMs Address the Quadratic Complexity Problem
-✗  Transformer Attention
+✗Transformer Attention
 Complexity:
 O(n²·d)
 Token visibility:
@@ -860,7 +863,7 @@ Memory (128K seq):
 ~33 GB per head per layer (FP16)
 Context scaling:
 Impractical > 128K tokens
-✓  State Space Models (Mamba-2)
+✓State Space Models (Mamba-2)
 Complexity:
 O(n·d)
 Token visibility:
@@ -872,16 +875,16 @@ Context scaling:
 State Space Representation — Mamba / S4 / Mamba-2
 hₜ = A · h_{t-1} + B · xₜ
 yₜ = C · hₜ + D · xₜ
-• hₜ  Hidden state — fixed-size summary of history (d_state = 16 in Mamba; 64–256 in Mamba-2)
-• xₜ  Current input token embedding (model dimension d)
+• hₜ Hidden state — fixed-size summary of history (d_state = 16 in Mamba; 64–256 in Mamba-2)
+• xₜ Current input token embedding (model dimension d)
 • A, B, C, D  Learned parameters; Mamba makes B, C and step Δ input-dependent (selective SSM)
 Key insight: fixed-size state → O(n) time, O(1) memory per step. Trade-off: lossy recall, so hybrids keep a few attention layers.
 Sources: Gu & Dao (2023); Dao & Gu (2024)
 33
 
-<!-- slide:34 -->
-## Slide 34: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 34]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Small Language Models (SLMs)
 Efficient models (≤ 15B) for edge devices and request routing — October 2026
 Model
@@ -892,57 +895,57 @@ Pro
 Strengths
 Deployment Target
 Gemma 4 (Google)
-E2B / E4B
+E2B / E4B 
 / 12B
-128K /
+128K / 
 256K
-60 / 69
+60 / 69 
 / 77%
 Multimodal (image, audio); Apache 2.0
-Phones (LiteRT),
+Phones (LiteRT), 
 laptops, Jetson
 Qwen3.5 (Alibaba)
 0.8B – 9B
 262K
-82.5%
+82.5% 
 (9B)
-Hybrid DeltaNet; text, image, video; 201
+Hybrid DeltaNet; text, image, video; 201 
 languages
-Phones, laptops;
+Phones, laptops; 
 Ollama, vLLM
 Granite 4.2 (IBM)
 3B / 8B
 128K
-68 /
+68 / 
 74%
 Dense, explicit reasoning; Apache 2.0
-vLLM, watsonx, AWS,
+vLLM, watsonx, AWS, 
 Ollama
 Phi-4-mini (Microsoft)
 3.8B
 128K
 ~53%
 Strong maths and code for its size; MIT
-Copilot+ PC NPUs, 4 GB
+Copilot+ PC NPUs, 4 GB 
 GPUs
 Ministral 3 (Mistral)
-3B / 8B /
+3B / 8B / 
 14B
 256K
 n/r
-Base, instruct and reasoning variants;
+Base, instruct and reasoning variants; 
 Apache 2.0
 Edge, local, NVIDIA NIM
 Routing tip:
-Let an SLM tier handle simple intents (FAQ, classification, slot-filling). If it serves 80% of traffic at 1/20
+Let an SLM tier handle simple intents (FAQ, classification, slot-filling). If it serves 80% of traffic at 1/20 
 the price (e.g., Claude Haiku 5.5 vs Sonnet 5.5), total spend drops by ~76%.
-MMLU-Pro as reported by developers; n/r = not reported. Sources: Google (2026) Gemma 4; Alibaba (2026) Qwen3.5; IBM (2026) Granite 4.2; Microsoft (2025) Phi-4-mini;
+MMLU-Pro as reported by developers; n/r = not reported. Sources: Google (2026) Gemma 4; Alibaba (2026) Qwen3.5; IBM (2026) Granite 4.2; Microsoft (2025) Phi-4-mini; 
 Mistral AI (2025) Ministral 3; BenchLM (2026)
 34
 
-<!-- slide:35 -->
-## Slide 35: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 35]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Model Tiering: Cascade with Fallback
 Request
 Router (small model)
@@ -955,16 +958,16 @@ pass
 •
 Fallback: switch model or provider on errors, timeouts, or rate limits
 •
-Self-hosting? Shrink models (distillation, quantization, pruning, ONNX); benchmark quality, latency, and
+Self-hosting? Shrink models (distillation, quantization, pruning, ONNX); benchmark quality, latency, and 
 memory before and after
 •
 Measure the router itself: it must be cheap and mostly right
 35
 Sources: Chen et al. (2023); Ong et al. (2024); Tunstall et al. (2022), Ch. 8
 
-<!-- slide:36 -->
-## Slide 36: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 36]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Floating Point Formats
 Understanding Precision Trade-offs — Why BF16 Won the LLM Era
 FP32 (Float32)
@@ -989,26 +992,26 @@ Mantissa:10
 • Mixed-precision training (with loss scaling)
 • 2 bytes but narrower range than BF16
 FP8 — Hopper (H100) and Later GPUs
-E4M3 (weights, activations): 4-bit exponent, 3-bit mantissa;
+E4M3 (weights, activations): 4-bit exponent, 3-bit mantissa; 
 max 448. More precision, less range.
-E5M2 (gradients): 5-bit exponent, 2-bit mantissa; max
+E5M2 (gradients): 5-bit exponent, 2-bit mantissa; max 
 57,344. More range, less precision.
 H100 FP8 Tensor Cores: up to 2× BF16 peak throughput
 Sweet spot: BF16 as the inference default; FP8 on H100-class GPUs; NF4 for QLoRA or consumer GPUs.
 Sources: Micikevicius et al. (2022); NVIDIA (2023)
 36
 
-<!-- slide:37 -->
-## Slide 37: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 37]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Quantization: Making Models Efficient
 Lower precision → smaller, faster models
 Precision
 Bits/Par
 am
-Memory
+Memory 
 (7B)
-Memory
+Memory 
 (70B)
 Quality
 Speed
@@ -1033,7 +1036,7 @@ FP8 (E4M3/E5M2)
 70 GB
 ~99.5%
 2–3×
-H100/B200 native (Transformer Engine); current
+H100/B200 native (Transformer Engine); current 
 default
 INT8 (LLM.int8)
 8
@@ -1058,63 +1061,63 @@ INT4 / AWQ
 Mobile/edge; best quality at 4-bit
 Production rule:
 INT8 halves BF16 memory (4× smaller than FP32) for ~1% quality loss; 4-bit halves it again.
-4-bit (GPTQ/AWQ) costs ~1–2% quality. Use FP8 on H100-class GPUs; keep BF16 when memory
+4-bit (GPTQ/AWQ) costs ~1–2% quality. Use FP8 on H100-class GPUs; keep BF16 when memory 
 allows.
 Sources: Dettmers et al. (2022); Frantar et al. (2022); Lin et al. (2024); Micikevicius et al. (2022)
 37
 
-<!-- slide:38 -->
-## Slide 38: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 38]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Why Do We Need KV-Cache?
 Understanding Attention Computation in Autoregressive Generation
 Problem: tokens are generated one at a time. Recomputing all earlier K and V at every step costs O(n²).
 Without KV-Cache (Naïve)
 Token 1: "The" → Compute Q₁, K₁, V₁
 Token 2: "cat" → Compute Q₁,K₁,V₁, Q₂,K₂,V₂  (recompute!)
-Token 3: "is" → Compute Q₁,K₁,V₁, Q₂,K₂,V₂, Q₃,K₃,V₃
+Token 3: "is" → Compute Q₁,K₁,V₁, Q₂,K₂,V₂, Q₃,K₃,V₃ 
 (recompute all)
 Token n: Recompute everything for tokens 1 to n-1
-✗  Cost grows as O(n²) for n tokens
+✗Cost grows as O(n²) for n tokens
 With KV-Cache (Optimised)
 Token 1: "The" → Compute K₁, V₁ → Cache them
 Token 2: "cat" → Reuse K₁,V₁; compute K₂,V₂ → Cache
 Token 3: "is" → Reuse K₁,K₂,V₁,V₂; compute K₃,V₃
 Token n: Reuse all cached K,V — compute only Kₙ,Vₙ
-✓  New K,V only → O(n) projection work
+✓New K,V only → O(n) projection work
 Why Only Cache K and V?
-Query (Q): Changes with each new token position — must recompute.
-Keys (K) & Values (V): Represent previous context — constant once computed.
+Query (Q): Changes with each new token position — must recompute. 
+Keys (K) & Values (V): Represent previous context — constant once computed. 
 Compute once, reuse for the rest of the sequence.
 Sources: Pope et al. (2023); Alammar & Grootendorst (2024), Ch. 3
 38
 
-<!-- slide:39 -->
-## Slide 39: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 39]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 KV-Cache: The Hidden Memory Consumer
 Understanding and Quantifying Key-Value Cache Overhead
 KV-Cache Memory Formula
-M_KV  =  2  ×  layers  ×  heads  ×  d_head  ×  seq_len  ×  batch_size  ×  bytes_per_element
+M_KV  =  2  × layers  × heads  × d_head  × seq_len  × batch_size  × bytes_per_element
 Example: Llama 2 7B (MHA)
-▸  Layers: 32
-▸  Attention Heads: 32
-▸  d_head: 128
-▸  Precision: BF16 (2 bytes)
+▸Layers: 32
+▸Attention Heads: 32
+▸d_head: 128
+▸Precision: BF16 (2 bytes)
 For 2K context, batch=1:
 M_KV = 2 × 32 × 32 × 128 × 2048 × 1 × 2
 = 1,073,741,824 bytes
 ≈  1.07 GB
 (1 GiB; the weights are ~13.5 GB)
 Scaling Warning:
-At 128K context, batch 8: M_KV ≈ 550 GB, about 40× the weights. GQA with 8 KV heads (Llama 3.1
+At 128K context, batch 8: M_KV ≈ 550 GB, about 40× the weights. GQA with 8 KV heads (Llama 3.1 
 8B) cuts it 4× to ≈ 137 GB.
 Sources: Touvron et al. (2023); Ainslie et al. (2023); Kwon et al. (2023)
 39
 
-<!-- slide:40 -->
-## Slide 40: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 40]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 GPU Memory Estimation
 Three components decide whether a model fits on a GPU
 Total Memory Formula
@@ -1125,31 +1128,31 @@ bytes_per_param
 7B BF16 = 7B × 2 = 14 GB
 70B NF4 = 70B × 0.5 = 35 GB
 KV-Cache
-Dynamic: grows with seq length &
+Dynamic: grows with seq length & 
 batch
 2 × layers × heads × d_head × seq ×
 batch × 2 bytes
 Llama 2 7B @ 2K ctx ≈ 1 GB
 Activations
 Temporary: during forward pass only
-Short-lived buffers, reused layer by
+Short-lived buffers, reused layer by 
 layer
 Rule of thumb: ≤ 10–20% of weights
 Example: 7B in BF16 (14 GB) + KV cache at 4K context (~2 GB) + activations (~1–2 GB) ≈ 17–18 GB.
 Sources: Pope et al. (2023); Kwon et al. (2023)
 40
 
-<!-- slide:41 -->
-## Slide 41: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 41]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Hands-On: Memory Calculation
 Estimate VRAM to serve a GPT-3-class 175B model
 Given Configuration:
-▸  Parameters: 175B
-▸  Precision: BF16 (2 bytes/param)
-▸  Sequence Length: 4,096 tokens
-▸  Batch Size: 4
-▸  Layers / Heads / d_head: 96 / 96 / 128
+▸Parameters: 175B
+▸Precision: BF16 (2 bytes/param)
+▸Sequence Length: 4,096 tokens
+▸Batch Size: 4
+▸Layers / Heads / d_head: 96 / 96 / 128
 1. Model Weights
 175B × 2 bytes
 = 350 GB
@@ -1168,49 +1171,49 @@ With FP8 weights: 175 + 77 + 39 ≈ 291 GB → fits on 4× H100 80 GB (320 GB), 
 Sources: Brown et al. (2020) for the 175B configuration; Pope et al. (2023)
 41
 
-<!-- slide:42 -->
-## Slide 42: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 42]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Memory-Efficient Inference at Scale
 Advanced Techniques for Production Deployment — 2026
 FlashAttention-3
-▸  Tiles attention into on-chip SRAM
-▸  1.5–2× faster than FA-2 (H100)
-▸  Memory linear in sequence length
-▸  Enables long (8K+) contexts
-▸  FA-4 (2026) targets Blackwell
+▸Tiles attention into on-chip SRAM
+▸1.5–2× faster than FA-2 (H100)
+▸Memory linear in sequence length
+▸Enables long (8K+) contexts
+▸FA-4 (2026) targets Blackwell
 PagedAttention (vLLM)
-▸  Pages the KV cache in blocks
-▸  KV waste: 60–80% → under 4%
-▸  2–4× higher serving throughput
-▸  Works with continuous batching
-▸  Used in vLLM, TGI, TRT-LLM
+▸Pages the KV cache in blocks
+▸KV waste: 60–80% → under 4%
+▸2–4× higher serving throughput
+▸Works with continuous batching
+▸Used in vLLM, TGI, TRT-LLM
 CPU / NVMe Offloading
-▸  Spills weights/KV to CPU or SSD
-▸  Fits models beyond GPU memory
-▸  Much slower (PCIe-bound)
-▸  FlexGen: 175B on one 16 GB GPU
-▸  For research / batch workloads
+▸Spills weights/KV to CPU or SSD
+▸Fits models beyond GPU memory
+▸Much slower (PCIe-bound)
+▸FlexGen: 175B on one 16 GB GPU
+▸For research / batch workloads
 Parallelism Strategies
 Tensor Parallelism (TP)
-▸  Split weight matrices across GPUs (Megatron-LM style)
-▸  Lower latency; all-reduce in every layer
-▸  Best within one node (2–8 GPUs, NVLink)
+▸Split weight matrices across GPUs (Megatron-LM style)
+▸Lower latency; all-reduce in every layer
+▸Best within one node (2–8 GPUs, NVLink)
 Pipeline Parallelism (PP)
-▸  Split transformer layers across GPUs (depth-wise)
-▸  Higher throughput via micro-batching
-▸  Suits multi-node; idle “bubbles” need scheduling
+▸Split transformer layers across GPUs (depth-wise)
+▸Higher throughput via micro-batching
+▸Suits multi-node; idle “bubbles” need scheduling
 Recommendation: FlashAttention + PagedAttention as the baseline; tensor parallelism (TP = 4–8) for 70B+.
 Sources: Shah et al. (2024); Kwon et al. (2023); Sheng et al. (2023); Shoeybi et al. (2019); Zadouri et al. (2026)
 42
 
-<!-- slide:43 -->
-## Slide 43: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 43]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Latency: Anatomy of a Streamed Response
-Network +
+Network + 
 queue
-Prefill: all input tokens processed in
+Prefill: all input tokens processed in 
 parallel
 t1
 t2
@@ -1219,7 +1222,7 @@ t4
 t5
 …
 Time to first token
-Decode: one token per step, cached keys and values
+Decode: one token per step, cached keys and values 
 reused
 •
 Longer prompts mean longer prefill: trim context
@@ -1246,9 +1249,9 @@ Total
 Decode reuses cached keys and values, so each new token needs one forward step. Sources: Alammar & Grootendorst (2024), Ch. 3; Pope et al. (2023)
 43
 
-<!-- slide:44 -->
-## Slide 44: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 44]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Token Economics: Understanding API Costs
 October 2026 pricing — USD per 1M tokens (list prices)
 Model
@@ -1297,22 +1300,22 @@ $0.60
 N/A
 128K
 Key observation: output ≈ 5× input; cache reads cost 90–95% less. Cap output and cache prompts.
-GPT-6.x prices rise above 272K-token prompts; Haiku 5.5 rate is for ≤100K-token prompts; DeepSeek shown at peak rate. † Introductory until 30 Nov 2026, then $4 / $20. Sources:
+GPT-6.x prices rise above 272K-token prompts; Haiku 5.5 rate is for ≤100K-token prompts; DeepSeek shown at peak rate. † Introductory until 30 Nov 2026, then $4 / $20. Sources: 
 Anthropic, OpenAI, Google and DeepSeek pricing pages (Nov 2026)
 44
 
-<!-- slide:45 -->
-## Slide 45: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 45]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Prompt Caching: Up to 90% Off Repeated Input
 Reuse Repeated Context Across Requests
 How It Works
-▸  Cache static prompts: System prompts, few-shot
+▸Cache static prompts: System prompts, few-shot 
 examples, large documents
-▸  TTL: 5 min default, 1 h option (Anthropic); varies by
+▸TTL: 5 min default, 1 h option (Anthropic); varies by 
 provider
-▸  Minimum prefix: 1,024 tokens (Claude Sonnet; OpenAI)
-▸  Discount: ~90% on cache reads (Anthropic, OpenAI GPT-
+▸Minimum prefix: 1,024 tokens (Claude Sonnet; OpenAI)
+▸Discount: ~90% on cache reads (Anthropic, OpenAI GPT-
 6); 95% (Gemini 4)
 Cost Example (illustrative $3 per 1M input)
 Without Caching:
@@ -1323,17 +1326,17 @@ Next 99: 10K × $0.30/1M × 99 = $0.297
 Total: $0.33  →  89% saving
 Optimisation Strategies
 1. Prompt Structure:
-Static content first (system prompt, examples, docs);
+Static content first (system prompt, examples, docs); 
 dynamic query last.
 2. Cache Invalidation:
-Any byte change before the breakpoint = cache miss. Use
+Any byte change before the breakpoint = cache miss. Use 
 fixed, versioned templates; no timestamps up front.
 Sources: Anthropic (2025), prompt-caching docs; OpenAI (2025), prompt-caching guide
 45
 
-<!-- slide:46 -->
-## Slide 46: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 46]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Cost Worked Example: Routing at Scale
 Option (80,000 turns/day)
 Per day
@@ -1358,9 +1361,9 @@ Detailed cost optimization comes in L11
 46
 Illustrative prices. Sources: Ong et al. (2024); Chen et al. (2023)
 
-<!-- slide:47 -->
-## Slide 47: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 47]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Self-Hosting vs. API: Break-Even Analysis
 Indicative October 2026 costs — verify current pricing before deciding
 Factor
@@ -1370,8 +1373,8 @@ Upfront Cost
 $0
 Rent: $0. Buy: $35–40K (H100), $30–50K (B200)
 Monthly @ 1B input tokens
-~$2,000 (Sonnet 5.5 / GPT-6.1 Sol); ~$100–
-300 small tiers
+~$2,000 (Sonnet 5.5 / GPT-6.1 Sol); 
+~$100–300 small tiers
 ~$1K–4.5K per H100-month + DevOps
 Maintenance
 Zero — SLAs, updates included
@@ -1392,33 +1395,33 @@ Rule of thumb: start with APIs; self-host for residency, steady volume, or custo
 GPU rental, Oct 2026: H100 ~$2.90/hr, H200 ~$5.30, B200 ~$8.80 (on-demand). Sources: IntuitionLabs (2026); gpuperhour (2026); vendor pricing pages
 47
 
-<!-- slide:48 -->
-## Slide 48: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 48]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Reliability: Planning for Failure
 Timeouts and retries
 Bounded retries with backoff and jitter
 Fallbacks
-Second model or provider; cached or
+Second model or provider; cached or 
 templated answer
 Circuit breakers
-Stop calling a failing dependency;
+Stop calling a failing dependency; 
 recover gradually
 Graceful degradation
-If a tool is down, answer from
+If a tool is down, answer from 
 knowledge base and say so
 Safe repeats
-Make actions idempotent so retries
+Make actions idempotent so retries 
 never double-charge
 Human handoff
-Escalate with full context when
+Escalate with full context when 
 confidence is low
 48
 Sources: Nygard (2018); Kleppmann (2017)
 
-<!-- slide:49 -->
-## Slide 49: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 49]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Case Study: Retail Bank Assistant
 Requirement
 Design decision
@@ -1439,9 +1442,9 @@ Streaming, timeouts, fallback model
 49
 Design synthesis of this session. Sources: Anthropic (2024); Nygard (2018); Ong et al. (2024)
 
-<!-- slide:50 -->
-## Slide 50: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 50]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 Key Takeaways
 •
 The LLM is one component; architecture decides reliability, speed, and cost
@@ -1457,14 +1460,14 @@ Size GPUs from weights + KV cache; quantize and cache prompts to cut cost
 Plan for failure: timeouts, fallbacks, graceful degradation, human handoff
 50
 
-<!-- slide:51 -->
-## Slide 51: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 51]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 References
 Textbooks
-Alammar & Grootendorst (2024). Hands-On Large Language
+Alammar & Grootendorst (2024). Hands-On Large Language 
 Models. O’Reilly.
-Jurafsky & Martin (2025). Speech and Language Processing, 3rd ed.
+Jurafsky & Martin (2025). Speech and Language Processing, 3rd ed. 
 draft.
 Kleppmann (2017). Designing Data-Intensive Applications. O’Reilly.
 Nygard (2018). Release It!, 2nd ed. Pragmatic Bookshelf.
@@ -1472,14 +1475,14 @@ Tunstall, von Werra & Wolf (2022). NLP with Transformers. O’Reilly.
 Vajjala et al. (2020). Practical Natural Language Processing. O’Reilly.
 Papers (A–D)
 Ainslie et al. (2023). GQA: grouped-query attention. EMNLP.
-Brown et al. (2020). Language models are few-shot learners.
+Brown et al. (2020). Language models are few-shot learners. 
 NeurIPS.
 Budzianowski et al. (2018). MultiWOZ. EMNLP.
 Chen, Zaharia & Zou (2023). FrugalGPT. arXiv:2305.05176.
 Dao et al. (2022). FlashAttention. NeurIPS.
 Dao (2023). FlashAttention-2. arXiv:2307.08691.
 Dao & Gu (2024). Transformers are SSMs (Mamba-2). ICML.
-DeepSeek-AI (2024). DeepSeek-V3 technical report.
+DeepSeek-AI (2024). DeepSeek-V3 technical report. 
 arXiv:2412.19437.
 Dettmers et al. (2022). LLM.int8(). NeurIPS.
 Dettmers et al. (2023). QLoRA. NeurIPS.
@@ -1501,9 +1504,9 @@ Shazeer et al. (2017). Sparsely-gated mixture of experts. ICLR.
 Sheng et al. (2023). FlexGen. ICML.
 Shoeybi et al. (2019). Megatron-LM. arXiv:1909.08053.
 
-<!-- slide:52 -->
-## Slide 52: BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
+## [Slide 52]
 
+BITS Pilani, Deemed to be University under Section 3 of UGC Act, 1956
 References (continued)
 Papers (T–Z)
 Touvron et al. (2023). Llama 2. arXiv:2307.09288.
@@ -1529,7 +1532,7 @@ IBM (2026). Granite 4.2. ibm.com
 Microsoft (2025). Phi-4-mini. Hugging Face.
 Mistral AI (2025). Ministral 3. mistral.ai
 BenchLM (2026). LLM leaderboards (MMLU-Pro). benchlm.ai
-Vendor pricing pages: Anthropic, OpenAI, Google, DeepSeek (Nov
+Vendor pricing pages: Anthropic, OpenAI, Google, DeepSeek (Nov 
 2026).
 IntuitionLabs (2026); gpuperhour (2026). GPU rental prices.
 Figure credit

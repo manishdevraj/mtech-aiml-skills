@@ -1,0 +1,1351 @@
+{
+  "generated_at": "2026-12-15T04:39:11+00:00",
+  "raw_sources_root": "raw_sources",
+  "allowed_subjects": [
+    "conversational-ai",
+    "llm-for-genai",
+    "nlp-applications",
+    "social-media-analytics"
+  ],
+  "summary": {
+    "conversational-ai": {
+      "slides": {
+        "unique": 23,
+        "duplicates": 1,
+        "total": 24
+      },
+      "companion_notes": {
+        "unique": 1,
+        "duplicates": 0,
+        "total": 1
+      },
+      "past_papers": {
+        "unique": 11,
+        "duplicates": 0,
+        "total": 11
+      }
+    },
+    "llm-for-genai": {
+      "slides": {
+        "unique": 22,
+        "duplicates": 0,
+        "total": 22
+      },
+      "companion_notes": {
+        "unique": 2,
+        "duplicates": 0,
+        "total": 2
+      },
+      "past_papers": {
+        "unique": 9,
+        "duplicates": 0,
+        "total": 9
+      }
+    },
+    "nlp-applications": {
+      "slides": {
+        "unique": 9,
+        "duplicates": 0,
+        "total": 9
+      },
+      "companion_notes": {
+        "unique": 9,
+        "duplicates": 0,
+        "total": 9
+      },
+      "past_papers": {
+        "unique": 10,
+        "duplicates": 0,
+        "total": 10
+      }
+    },
+    "social-media-analytics": {
+      "slides": {
+        "unique": 14,
+        "duplicates": 0,
+        "total": 14
+      },
+      "companion_notes": {
+        "unique": 1,
+        "duplicates": 0,
+        "total": 1
+      },
+      "past_papers": {
+        "unique": 4,
+        "duplicates": 0,
+        "total": 4
+      }
+    }
+  },
+  "ignored_folders": [],
+  "skipped_non_documents": [
+    {
+      "subject": "conversational-ai",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture slides, codes/2_Prompt_Engineering.ipynb",
+      "extension": ".ipynb",
+      "size_kb": 34.94
+    },
+    {
+      "subject": "conversational-ai",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture slides, codes/Handson1-Weather_Agent_Qwen.ipynb",
+      "extension": ".ipynb",
+      "size_kb": 92.71
+    },
+    {
+      "subject": "conversational-ai",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture slides, codes/Handson2-byte_pair_encoding.ipynb",
+      "extension": ".ipynb",
+      "size_kb": 22.47
+    },
+    {
+      "subject": "conversational-ai",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture vtts/Conv AI - Lecture 1 - Prof. Ashish Shekhar - 24-Oct-2026.vtt",
+      "extension": ".vtt",
+      "size_kb": 203.76
+    },
+    {
+      "subject": "conversational-ai",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture vtts/Conv AI - Lecture 1 - Prof. Bharathi R - 24-Oct-2026.vtt",
+      "extension": ".vtt",
+      "size_kb": 262.57
+    },
+    {
+      "subject": "conversational-ai",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture vtts/Conv AI - Lecture 1 - Prof. Patil Sandeep Ramsing - 24-Oct-2026.vtt",
+      "extension": ".vtt",
+      "size_kb": 212.94
+    },
+    {
+      "subject": "conversational-ai",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture vtts/Conv AI - Lecture 1 - Prof. Raja Vadhana P - 24-Oct-2026.vtt",
+      "extension": ".vtt",
+      "size_kb": 278.07
+    },
+    {
+      "subject": "conversational-ai",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture vtts/Conv AI - Lecture 1 - Prof. S Bhagath - 24-Oct-2026.vtt",
+      "extension": ".vtt",
+      "size_kb": 95.21
+    },
+    {
+      "subject": "conversational-ai",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture vtts/Conv AI - Lecture 2 - Prof. Bharathi R.vtt",
+      "extension": ".vtt",
+      "size_kb": 260.67
+    },
+    {
+      "subject": "conversational-ai",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture vtts/Conv AI - Lecture 2 - Prof. Patil Sandeep Ramsing.vtt",
+      "extension": ".vtt",
+      "size_kb": 239.47
+    },
+    {
+      "subject": "conversational-ai",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture vtts/Conv AI - Lecture 2 - Prof. Raja Vadhana P.vtt",
+      "extension": ".vtt",
+      "size_kb": 269.82
+    },
+    {
+      "subject": "conversational-ai",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture vtts/Conv. AI - Lecture 2 - Prof. Ashish Shekhar.vtt",
+      "extension": ".vtt",
+      "size_kb": 207.15
+    },
+    {
+      "subject": "llm-for-genai",
+      "relative_path": "raw_sources/llm-for-genai/electives/Lecture vtts/LLM - Lecture 1 -  Prof. Dulal Das.vtt",
+      "extension": ".vtt",
+      "size_kb": 177.14
+    },
+    {
+      "subject": "llm-for-genai",
+      "relative_path": "raw_sources/llm-for-genai/electives/Lecture vtts/LLM - Lecture 1 -  Prof. Monali Tushar Mavani .vtt",
+      "extension": ".vtt",
+      "size_kb": 320.1
+    },
+    {
+      "subject": "llm-for-genai",
+      "relative_path": "raw_sources/llm-for-genai/electives/Lecture vtts/LLM - Lecture 1 -  Prof. Naveen Kumar Laskari.vtt",
+      "extension": ".vtt",
+      "size_kb": 253.84
+    },
+    {
+      "subject": "llm-for-genai",
+      "relative_path": "raw_sources/llm-for-genai/electives/Lecture vtts/LLM - Lecture 1 -  Prof. Prasad P. Ramanathan.vtt",
+      "extension": ".vtt",
+      "size_kb": 252.06
+    },
+    {
+      "subject": "llm-for-genai",
+      "relative_path": "raw_sources/llm-for-genai/electives/Lecture vtts/LLM - Lecture 1 -  Prof. S Bhagath.vtt",
+      "extension": ".vtt",
+      "size_kb": 226.15
+    },
+    {
+      "subject": "llm-for-genai",
+      "relative_path": "raw_sources/llm-for-genai/electives/Lecture vtts/LLM - Lecture 2 - Prof. Dulal Das.vtt",
+      "extension": ".vtt",
+      "size_kb": 151.92
+    },
+    {
+      "subject": "llm-for-genai",
+      "relative_path": "raw_sources/llm-for-genai/electives/Lecture vtts/LLM - Lecture 2 - Prof. Monali Tushar Mavani.vtt",
+      "extension": ".vtt",
+      "size_kb": 255.42
+    },
+    {
+      "subject": "llm-for-genai",
+      "relative_path": "raw_sources/llm-for-genai/electives/Lecture vtts/LLM - Lecture 2 - Prof. Naveen Kumar Laskari.vtt",
+      "extension": ".vtt",
+      "size_kb": 306.54
+    },
+    {
+      "subject": "llm-for-genai",
+      "relative_path": "raw_sources/llm-for-genai/electives/Lecture vtts/LLM - Lecture 2 - Prof. Prasad P. Ramanathan.vtt",
+      "extension": ".vtt",
+      "size_kb": 253.05
+    },
+    {
+      "subject": "llm-for-genai",
+      "relative_path": "raw_sources/llm-for-genai/electives/Remote Lab Access and Setup/check_env.py",
+      "extension": ".py",
+      "size_kb": 5.32
+    },
+    {
+      "subject": "llm-for-genai",
+      "relative_path": "raw_sources/llm-for-genai/electives/Remote Lab Access and Setup/labkit.py",
+      "extension": ".py",
+      "size_kb": 14.15
+    },
+    {
+      "subject": "llm-for-genai",
+      "relative_path": "raw_sources/llm-for-genai/electives/Remote Lab Access and Setup/setup_env.sh",
+      "extension": ".sh",
+      "size_kb": 4.37
+    },
+    {
+      "subject": "nlp-applications",
+      "relative_path": "raw_sources/nlp-applications/electives/Lecture slides, codes/Session 1 NLP Application development using NLP Tools.ipynb",
+      "extension": ".ipynb",
+      "size_kb": 16.63
+    },
+    {
+      "subject": "nlp-applications",
+      "relative_path": "raw_sources/nlp-applications/electives/Lecture vtts/NLP Apps - Lecture 1 - Prof. Ajeya B Jois.vtt",
+      "extension": ".vtt",
+      "size_kb": 242.98
+    },
+    {
+      "subject": "nlp-applications",
+      "relative_path": "raw_sources/nlp-applications/electives/Lecture vtts/NLP Apps - Lecture 1 - Prof. B. Arunkumar.vtt",
+      "extension": ".vtt",
+      "size_kb": 249.9
+    },
+    {
+      "subject": "nlp-applications",
+      "relative_path": "raw_sources/nlp-applications/electives/Lecture vtts/NLP Apps - Lecture 1 - Prof. Chetana Anoop Gavankar_.vtt",
+      "extension": ".vtt",
+      "size_kb": 308.57
+    },
+    {
+      "subject": "nlp-applications",
+      "relative_path": "raw_sources/nlp-applications/electives/Lecture vtts/NLP Apps - Lecture 1 - Prof. Sonika Bengani.vtt",
+      "extension": ".vtt",
+      "size_kb": 176.46
+    },
+    {
+      "subject": "nlp-applications",
+      "relative_path": "raw_sources/nlp-applications/electives/Lecture vtts/NLP Apps - Lecture 1 - Prof. V.Chandrasekhar.vtt",
+      "extension": ".vtt",
+      "size_kb": 183.27
+    },
+    {
+      "subject": "nlp-applications",
+      "relative_path": "raw_sources/nlp-applications/electives/Lecture vtts/NLP Apps - Lecture 2 - Prof. Ajeya B Jois.vtt",
+      "extension": ".vtt",
+      "size_kb": 180.28
+    },
+    {
+      "subject": "nlp-applications",
+      "relative_path": "raw_sources/nlp-applications/electives/Lecture vtts/NLP Apps - Lecture 2 - Prof. B. Arunkumar.vtt",
+      "extension": ".vtt",
+      "size_kb": 283.26
+    },
+    {
+      "subject": "nlp-applications",
+      "relative_path": "raw_sources/nlp-applications/electives/Lecture vtts/NLP Apps - Lecture 2 - Prof. Chetana Anoop Gavankar.vtt",
+      "extension": ".vtt",
+      "size_kb": 329.48
+    },
+    {
+      "subject": "nlp-applications",
+      "relative_path": "raw_sources/nlp-applications/electives/Lecture vtts/NLP Apps - Lecture 2 - Prof. Sonika Bengani.vtt",
+      "extension": ".vtt",
+      "size_kb": 268.66
+    },
+    {
+      "subject": "nlp-applications",
+      "relative_path": "raw_sources/nlp-applications/electives/Webinar files/Webinar 1/Grammer_Correction_NN_Nov2026.ipynb",
+      "extension": ".ipynb",
+      "size_kb": 76.82
+    },
+    {
+      "subject": "nlp-applications",
+      "relative_path": "raw_sources/nlp-applications/electives/Webinar files/Webinar 1/Spell_Checker_Nov2026 (2).ipynb",
+      "extension": ".ipynb",
+      "size_kb": 29.58
+    },
+    {
+      "subject": "nlp-applications",
+      "relative_path": "raw_sources/nlp-applications/electives/Webinar files/Webinar 1/Spelling_and_Grammer_correction_LLM_Nov26.ipynb",
+      "extension": ".ipynb",
+      "size_kb": 5.83
+    }
+  ],
+  "files": [
+    {
+      "subject": "conversational-ai",
+      "source_type": "companion_notes",
+      "relative_path": "raw_sources/conversational-ai/electives/Conversational_AI_Course_Handout June 2026.pdf",
+      "sha256": "e32117dd5029c4d0813002087afc7540bba566e248f4a819b5f1e3e51aea27a2",
+      "extension": ".pdf",
+      "size_kb": 349.84,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/conversational-ai/electives/Past Question Papers/ConvAI - 2025 - Endsem Makeup with solution.pdf",
+      "sha256": "cfd6678064844233aa65bb5a1ac14b6969fbad049b68f76358ad75d5fcbf7257",
+      "extension": ".pdf",
+      "size_kb": 235.23,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/conversational-ai/electives/Past Question Papers/ConvAI - 2025 - Endsem Regular with solution.pdf",
+      "sha256": "0c8fa71149a8c41127db2a7f2d3ab819409e83de844a5901a010e9e772994ea4",
+      "extension": ".pdf",
+      "size_kb": 343.31,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/conversational-ai/electives/Past Question Papers/ConvAI - 2025 - Midsem Makeup with solution.pdf",
+      "sha256": "68b2dd946e5a7e8667dd6079316560ee94c8cac8470263c368fd4897db6903ae",
+      "extension": ".pdf",
+      "size_kb": 339.14,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/conversational-ai/electives/Past Question Papers/ConvAI - 2025 - Midsem Regular with solution.pdf",
+      "sha256": "1e377df5028575ef9fd321e773df68fb8635fc12c580c1d1de9984e4652e14e9",
+      "extension": ".pdf",
+      "size_kb": 374.31,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/conversational-ai/electives/Past Question Papers/ConvAI - Dec 2025 - Midsem Regular.pdf",
+      "sha256": "f0ba72beeb923056f8922ceada69c068d432ddfe22ed2746a9413eebce90555e",
+      "extension": ".pdf",
+      "size_kb": 346.71,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/conversational-ai/electives/Past Question Papers/ConvAI - Jun 2026 - Midsem Regular Set 1.doc",
+      "sha256": "b0012b13b8c1e2d3cb1dc8b1bcfdda1d63ab91939d5718a8db2dd2f6b86c8ff4",
+      "extension": ".doc",
+      "size_kb": 206.0,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/conversational-ai/electives/Past Question Papers/ConvAI - Jun 2026 - Midsem Regular Set 2.doc",
+      "sha256": "a2239ea770da38f67ea15e11314f8d941610ad9acd80a553bc9f983032483460",
+      "extension": ".doc",
+      "size_kb": 145.0,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/conversational-ai/electives/Past Question Papers/ConvAI - Mar 2026 - Endsem Regular.pdf",
+      "sha256": "7b476360798a98896bf9fe0cb79896f9a78284ada4e34cb25043fccb03e175a9",
+      "extension": ".pdf",
+      "size_kb": 260.01,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/conversational-ai/electives/Past Question Papers/ConvAI - Midsem Sample QP with Solution.pdf",
+      "sha256": "f4c8aebf25a60c399ecc755d4151284461d92d92027ef3db043e2719082ee0a8",
+      "extension": ".pdf",
+      "size_kb": 393.89,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/conversational-ai/electives/Past Question Papers/ConvAI - Sep 2026 - Endsem Regular Set 1.doc",
+      "sha256": "2a83dc29759c17091ae9c99c0bd359dcfc8b33344be1a83ade7cb9b248660b70",
+      "extension": ".doc",
+      "size_kb": 85.5,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/conversational-ai/electives/Past Question Papers/ConvAI - Sep 2026 - Endsem Regular Set 2.doc",
+      "sha256": "93418fb430aad9011362069bdfba3b682edcb15ddfc2c46f50df401906bc1494",
+      "extension": ".doc",
+      "size_kb": 278.5,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/electives/Complete lecture slides of Conv AI - old batch.pdf",
+      "sha256": "fb58de4066dd3081f8fab65371bb94c7436aa88771824d1c66398c958c79f022",
+      "extension": ".pdf",
+      "size_kb": 9713.84,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture slides, codes/Annotated slides by professor/CS - 1 - Prof. Raja Vadhana P.pdf",
+      "sha256": "fe722fbaed3bcd98ded3fd32516f255c0484f03a4bec9b31144838aaa8f093e2",
+      "extension": ".pdf",
+      "size_kb": 195.75,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture slides, codes/Annotated slides by professor/Session 1 - Prof. S Bhagath.pdf",
+      "sha256": "811190da02bd521e978ff8ed9fadc1f90aaa27582edccdcb56971488fb77558b",
+      "extension": ".pdf",
+      "size_kb": 5091.27,
+      "duplicate_of": "raw_sources/conversational-ai/sem3/Slides/Session1-Foundations-of-Conversational-and-Agentic-AI.pdf"
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture slides, codes/Session1-Foundations-of-Conversational-and-Agentic-AI.pdf",
+      "sha256": "4294dba2d8a8b3bb152f84afafbf72301dd42992d6af3b209c18da6a130a60c8",
+      "extension": ".pdf",
+      "size_kb": 1339.29,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture slides, codes/Session3_System_Architecture_Conversational_AI.pdf",
+      "sha256": "8a7b02908012898e2f741bf004fec1a0a7be8e72c47cada84e5d59a2e287fe86",
+      "extension": ".pdf",
+      "size_kb": 1200.47,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/electives/Lecture slides, codes/Session_02_LLM-Foundations.pdf",
+      "sha256": "e448b70d8b2fc631bb06b80f56bdc1bb4450839e40d2356f211dccc33b529c99",
+      "extension": ".pdf",
+      "size_kb": 1341.19,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/electives/Proforma - Announcement of EC-1-NSP2-ConvAI-Oct-2026.pdf",
+      "sha256": "3821180153f9b45f7106eb50d06a71fce4b9903a4ec2490ca603ea0c7c50fde6",
+      "extension": ".pdf",
+      "size_kb": 334.01,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Conversational AI session1.pdf",
+      "sha256": "1383fb2554b8a580feecfe194d06a4c99ddeeb0395e636b0ae9897d2da4f85cf",
+      "extension": ".pdf",
+      "size_kb": 220.2,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Conversational AI session10.pdf",
+      "sha256": "e91b11a24005fcf2ee18f08ea33ec1e189ef57b4aecc4e821ae5a58933af1916",
+      "extension": ".pdf",
+      "size_kb": 213.66,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Conversational AI session2.pdf",
+      "sha256": "45d0ee78a771956ea6d7d2345fdbd159f13258a3f5fb3b06237e5ed4810d1d7b",
+      "extension": ".pdf",
+      "size_kb": 209.71,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Conversational AI session3.pdf",
+      "sha256": "bdf5cf6ae290ad5e05b5f16467ba844e8e02011daf57b03a4abaa0a2b0b1cc63",
+      "extension": ".pdf",
+      "size_kb": 281.45,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Conversational AI session4.pdf",
+      "sha256": "06551f8cdad2a5a706946bebfb822821bb44d4eecfb8443e0e95a6a366a1c396",
+      "extension": ".pdf",
+      "size_kb": 199.26,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Conversational AI session5.pdf",
+      "sha256": "db687266e2e796dba5fa4c1b0c534250c2c0d50ab89d5ddc99caa3b809c66278",
+      "extension": ".pdf",
+      "size_kb": 214.27,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Conversational AI session6.pdf",
+      "sha256": "abd0f54a74b6ac24a90a9843e1d2dae4e661963c6c731755690e31d35f9dd1d8",
+      "extension": ".pdf",
+      "size_kb": 221.44,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Conversational AI session7.pdf",
+      "sha256": "904c484f58a247d068e9d90f3ac85284859bd6fc1c84f5ea9c05bae58dcda4d3",
+      "extension": ".pdf",
+      "size_kb": 217.4,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Conversational AI session8.pdf",
+      "sha256": "7d61c6b091c4acd3d79d1b884dd24090dc756f94f4ae7a181804eadfdc03bd28",
+      "extension": ".pdf",
+      "size_kb": 242.23,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Conversational AI session9.pdf",
+      "sha256": "e536ed5e3f519fc82a76b11ff06e506d1a7dc7072401ec98bc5f00da4fa40eae",
+      "extension": ".pdf",
+      "size_kb": 231.43,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Slides/Session-6-Embeddings-Vector-Databases-Retrieval-V2.pdf",
+      "sha256": "19a150454474eba686cdd6ba8a664fc3eb05486d137d8a61ce46db95acb5e6f4",
+      "extension": ".pdf",
+      "size_kb": 1676.24,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Slides/Session1-Foundations-of-Conversational-and-Agentic-AI.pdf",
+      "sha256": "811190da02bd521e978ff8ed9fadc1f90aaa27582edccdcb56971488fb77558b",
+      "extension": ".pdf",
+      "size_kb": 5091.27,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Slides/Session3_System_Architecture_Conversational_AI.pdf",
+      "sha256": "0110ee52750c632ca4bf22bdeef19f2f8608532b74d0738324f3bb1c1a2b00f1",
+      "extension": ".pdf",
+      "size_kb": 7310.18,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Slides/Session4_Tool_Integration_and_Function_Calling.pdf",
+      "sha256": "ed906b1c821fd1ba38fb2d9add5a18e885bb47d5d54248bff24b7809830d94af",
+      "extension": ".pdf",
+      "size_kb": 4658.56,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Slides/Session5_Memory_Mechanisms.pdf",
+      "sha256": "e002aa8abb5eed3be1df620aa2d9badf82493d36d15c939c4ca81778f6f1c359",
+      "extension": ".pdf",
+      "size_kb": 1350.99,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Slides/Session7-RAG-and-Agentic-Retrieval-revised.pdf",
+      "sha256": "6759cf3ddea42de842f4472695d9fd96c5aae7ada5f3efb861ad402f2dc806f6",
+      "extension": ".pdf",
+      "size_kb": 2135.87,
+      "duplicate_of": null
+    },
+    {
+      "subject": "conversational-ai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/conversational-ai/sem3/Slides/Session_02_LLM-Foundations.pdf",
+      "sha256": "a71a64012fff9dba4be6e7735f7b811d93542456d8fc588d2c3ccdb44e7a0123",
+      "extension": ".pdf",
+      "size_kb": 4555.61,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "companion_notes",
+      "relative_path": "raw_sources/llm-for-genai/electives/Handout - LLM - version 1.1 - 22-Oct-2026.pdf",
+      "sha256": "c4c49d245de6a754f1cc45132387661656e9f957fedd51822cea4ae93afa6ef2",
+      "extension": ".pdf",
+      "size_kb": 241.53,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "companion_notes",
+      "relative_path": "raw_sources/llm-for-genai/electives/Lecture slides, codes/Annotated slides by professors/LLM Handout - Prof. S Bhagath.pdf",
+      "sha256": "1753df58540846b2ef0bf8bde3ca9ae9797db36cfcb53389bb51877f34d3055f",
+      "extension": ".pdf",
+      "size_kb": 1811.35,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/llm-for-genai/electives/Past Question Papers/LLM4GenAI - June 2026 - Midsem Makeup Set 1 with solution.docx",
+      "sha256": "72600edc5bbc8dabf07d5f5718a25b0c9815760786e4b28cc383e949c31ee2f5",
+      "extension": ".docx",
+      "size_kb": 29.63,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/llm-for-genai/electives/Past Question Papers/LLM4GenAI - June 2026 - Midsem Regular Set 1 with solution.docx",
+      "sha256": "ae04bb959ec7d6d389addafbb1a583f2cce3af834413780e7beabf9979e17a2a",
+      "extension": ".docx",
+      "size_kb": 28.18,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/llm-for-genai/electives/Past Question Papers/LLM4GenAI - June 2026 - Midsem Regular Set 2.docx",
+      "sha256": "d1ce687769c132fe57dc04ded0a2d17a82b6bef203e3220acc6832f18b75d753",
+      "extension": ".docx",
+      "size_kb": 23.44,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/llm-for-genai/electives/Past Question Papers/LLM4GenAI - Sep 2025 - Endsem Makeup SET 1.pdf",
+      "sha256": "46f6fa2500bd7b4da33d750cb543b7cbb6d3a37d3f9bec28d368f6dcc8cc9491",
+      "extension": ".pdf",
+      "size_kb": 290.22,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/llm-for-genai/electives/Past Question Papers/LLM4GenAI - Sep 2025 - Endsem Makeup SET 2.pdf",
+      "sha256": "65bcfa7e818d72daa4bdbfc3299a46223000f9306b7ca0765f8fb4c9a1615d2b",
+      "extension": ".pdf",
+      "size_kb": 271.85,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/llm-for-genai/electives/Past Question Papers/LLM4GenAI - Sep 2025 - Endsem Regular SET 1.pdf",
+      "sha256": "639cd832b9a87f9e6e615931e88543f06d3961db18c12fd9f3afa23fc3faaf95",
+      "extension": ".pdf",
+      "size_kb": 317.42,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/llm-for-genai/electives/Past Question Papers/LLM4GenAI - Sep 2025 - Endsem Regular SET 2.pdf",
+      "sha256": "ba64ecf3145d87c3628f7187347f80b86ef192c8ea84777b2250a5a2064af53f",
+      "extension": ".pdf",
+      "size_kb": 292.76,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/llm-for-genai/electives/Past Question Papers/LLM4GenAI - Sep 2026 - Endsem Regular Set 1.docx",
+      "sha256": "846b648f1212e16ef94832642e9491dbb8fdd4f63db18df9a9059430107ce19b",
+      "extension": ".docx",
+      "size_kb": 28.94,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/llm-for-genai/electives/Past Question Papers/LLM4GenAI - Sep 2026 - Endsem Regular Set 2.docx",
+      "sha256": "f125300c4a12b3ea5473da798a40cf40a119ec8184479115e0c3a71bf48cb3a5",
+      "extension": ".docx",
+      "size_kb": 27.48,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/electives/Complete lecture slides of LLM - old batch.pdf",
+      "sha256": "015c934fd161d43bf02cda1b44ede01907b99d0401ff4b3ba8f5b22416dc6eee",
+      "extension": ".pdf",
+      "size_kb": 25699.28,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/electives/Lecture slides, codes/Annotated slides by professors/CS-1 Intro to LLM - Prof. Monali.pptx",
+      "sha256": "28a7edc56651ec11957c17c8787ff50c29ca7ebb5bfea4848a361648f4fbd676",
+      "extension": ".pptx",
+      "size_kb": 4361.68,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/electives/Lecture slides, codes/Annotated slides by professors/CS-1 Intro to LLM - Prof. S Bhagath.pdf",
+      "sha256": "fe189ce600c3ef675216fcf64ac0910d3fed0343e5a43222bd168b9da7721e39",
+      "extension": ".pdf",
+      "size_kb": 2542.83,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/electives/Lecture slides, codes/CS-1 Intro to LLM.pptx",
+      "sha256": "926e6412c44ca77119140e792096191bcd98245db2887970a47c84755acff87e",
+      "extension": ".pptx",
+      "size_kb": 3788.66,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/electives/Lecture slides, codes/CS-2 LLM Training.pptx",
+      "sha256": "2d89c6af27cda155559e76e2cb77724adff520247c4b6aee1c4f660f4665b6f0",
+      "extension": ".pptx",
+      "size_kb": 3946.14,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/electives/Lecture slides, codes/NLP_Primer_SelfStudy.pptx",
+      "sha256": "e431cf8d2b68fe890d7552780063b2289377d50c0bb347c983ec04eaa55f9c21",
+      "extension": ".pptx",
+      "size_kb": 222.15,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/electives/Remote Lab Access and Setup/Student_setup_guide_kubeflow.pdf",
+      "sha256": "00380b90d965909b58925e87085fd8e82dc6e86758936df6ea901e818b485d42",
+      "extension": ".pdf",
+      "size_kb": 429.07,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/sem3/LLM session1.pdf",
+      "sha256": "b874ffffbe1a7a3161cf2c5390dbab28acafd5a674876b89ac665164f2550202",
+      "extension": ".pdf",
+      "size_kb": 296.98,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/sem3/LLM session2.pdf",
+      "sha256": "2c63ff59f2dd7c7fa7407b5c370afb90f0fc2b16d2b91110f8ca9387bfa42a49",
+      "extension": ".pdf",
+      "size_kb": 267.39,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/sem3/LLM session3.pdf",
+      "sha256": "33ec298b003b1ad2296be56d0977dbf5fd8ae741331da232ba5692108309680a",
+      "extension": ".pdf",
+      "size_kb": 235.21,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/sem3/LLM session4.pdf",
+      "sha256": "c10ae34a1268c6ccf19cbb04131cda7bf13a3babd04d1ba3c04910f18904ed39",
+      "extension": ".pdf",
+      "size_kb": 254.8,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/sem3/LLM session5.pdf",
+      "sha256": "93bdf4b2e1329a76bb6bafc36c4210313f6d6e3477205c57fbb8bb15bf2bd353",
+      "extension": ".pdf",
+      "size_kb": 235.92,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/sem3/LLM session6.pdf",
+      "sha256": "e0f27189fb4c1788d73ac7640553e6984835d5c04e1727dc2d27ee6caeb6a6e5",
+      "extension": ".pdf",
+      "size_kb": 255.83,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/sem3/LLM session7.pdf",
+      "sha256": "d127843699a2037b2f8082b30e162cd822af607b472c97a3ace610fe0704e1ca",
+      "extension": ".pdf",
+      "size_kb": 237.04,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/sem3/LLM session8.pdf",
+      "sha256": "17181ebe45c5df346f096a582f4d8ae8ecaa3f094e82bcfad20acb0ff97d329c",
+      "extension": ".pdf",
+      "size_kb": 256.57,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/sem3/Slides/CS 6 numerical example of KV cache.pptx",
+      "sha256": "03c4264f7015c46c1c0be9cec704487e49ea81272188e6ad0b7f426796670c67",
+      "extension": ".pptx",
+      "size_kb": 2180.57,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/sem3/Slides/CS 7 LLM Optimization II.pptx",
+      "sha256": "85603982a87aba82775f5ad5d1f8a6be6b937d20b707c8406b0923523105aa20",
+      "extension": ".pptx",
+      "size_kb": 5206.21,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/sem3/Slides/CS 8 Sample QA.pptx",
+      "sha256": "f753a15898a1d201074fb5c5475b205e02692a3da35380131da59b6efd1bdc8f",
+      "extension": ".pptx",
+      "size_kb": 6528.78,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/sem3/Slides/CS-1 Intro to LLM.pptx",
+      "sha256": "f5e023c1d46b6ac2196ede5983346ffffbab3edbe3fdc6e48b594dd8d2eaa17f",
+      "extension": ".pptx",
+      "size_kb": 4361.39,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/sem3/Slides/CS-2 LLM Training.pptx",
+      "sha256": "ae4534e272899496aab52cd17674251ea94bda8438b5d42f4cc808158a6ae21c",
+      "extension": ".pptx",
+      "size_kb": 4228.55,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/sem3/Slides/CS-3 LLM Fine tuning.pptx",
+      "sha256": "e4afcd73d0d79bb01d6c9371e1a004040847d5a796104d74bcab831a2063a7d1",
+      "extension": ".pptx",
+      "size_kb": 4605.71,
+      "duplicate_of": null
+    },
+    {
+      "subject": "llm-for-genai",
+      "source_type": "slides",
+      "relative_path": "raw_sources/llm-for-genai/sem3/Slides/CS-4 Advancements in LLM Architecture_numerical examples.pptx",
+      "sha256": "306cdcf42788e2118cad2d9eb3e321868c268d7a35220090cb6283ccbe33392d",
+      "extension": ".pptx",
+      "size_kb": 3150.26,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "companion_notes",
+      "relative_path": "raw_sources/nlp-applications/electives/Handout - NLP Apps - 8-Mar-2026.pdf",
+      "sha256": "b6147acc5161cc63b9616651c1adf2ef3a59d718bb212646fa5fd14d168e367e",
+      "extension": ".pdf",
+      "size_kb": 822.07,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "companion_notes",
+      "relative_path": "raw_sources/nlp-applications/sem3/NLP Apps session1 companion.pdf",
+      "sha256": "371969928d8c3175871e39396fa43735cd22f5a259b72f184280ebad075c39cd",
+      "extension": ".pdf",
+      "size_kb": 223.68,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "companion_notes",
+      "relative_path": "raw_sources/nlp-applications/sem3/NLP Apps session2 companion.pdf",
+      "sha256": "f0cac03fcce8a71f2ff8e8acff631616c3f1475f4619e2d7299a7d2d40566f29",
+      "extension": ".pdf",
+      "size_kb": 226.37,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "companion_notes",
+      "relative_path": "raw_sources/nlp-applications/sem3/NLP Apps session3 companion.pdf",
+      "sha256": "5c0f68811ade24a3a744514717b988afe0cb5eee56415b41abb8d60d7a37a2d0",
+      "extension": ".pdf",
+      "size_kb": 247.9,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "companion_notes",
+      "relative_path": "raw_sources/nlp-applications/sem3/NLP Apps session4 companion.pdf",
+      "sha256": "63475454380891e1dbfe27fd091b5ecead5ceaf21eab418459358f23a9e1636a",
+      "extension": ".pdf",
+      "size_kb": 242.53,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "companion_notes",
+      "relative_path": "raw_sources/nlp-applications/sem3/NLP Apps session5 companion.pdf",
+      "sha256": "15a03cf9a8d2b879f5723a44bc895d72956cd4775451b3bd2f98d71325e79085",
+      "extension": ".pdf",
+      "size_kb": 218.96,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "companion_notes",
+      "relative_path": "raw_sources/nlp-applications/sem3/NLP Apps session6 companion.pdf",
+      "sha256": "3734c809dd244621e8f20ceac9b46a508e433bebba4e8c971462d6e0008ab299",
+      "extension": ".pdf",
+      "size_kb": 235.17,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "companion_notes",
+      "relative_path": "raw_sources/nlp-applications/sem3/NLP Apps session7 companion.pdf",
+      "sha256": "55e1ab078b6819cf1b7dcabf834a4c886a81ae2d7e3e4ede0dc9e0b8674ccbb2",
+      "extension": ".pdf",
+      "size_kb": 240.86,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "companion_notes",
+      "relative_path": "raw_sources/nlp-applications/sem3/NLP Apps session8 companion.pdf",
+      "sha256": "4c7744b177e78245bc7dafdbd6b8aa52304e0d755b61a755f4823804a4a25035",
+      "extension": ".pdf",
+      "size_kb": 221.17,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/nlp-applications/electives/Past Question Papers/NLP Apps - 2026 - Endsem Makeup with solution.pdf",
+      "sha256": "db5416e975045f0f4a6138c64693edf7081c36c67557d71eeef7d4960ddad698",
+      "extension": ".pdf",
+      "size_kb": 310.95,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/nlp-applications/electives/Past Question Papers/NLP Apps - Dec 2025 - Midsem Regular.docx",
+      "sha256": "2fcbb04c0e86b94ab8e5cea132df2f26d5bd706a83f9864bc6b1c59d5ccbbb49",
+      "extension": ".docx",
+      "size_kb": 3081.35,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/nlp-applications/electives/Past Question Papers/NLP Apps - Jun 2026 - Midsem Makeup with solution.pdf",
+      "sha256": "eddcd4bd8b7c56e685a9a2cabeb88ed803e19f14c45740e8b1e2a2a3a3f802d1",
+      "extension": ".pdf",
+      "size_kb": 242.04,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/nlp-applications/electives/Past Question Papers/NLP Apps - Jun 2026 - Midsem Regular Set 2.doc",
+      "sha256": "f68723c3eb56dde2e2ae7698d1c7d35a7842e7b41b1efcff0f4dcb70991a2994",
+      "extension": ".doc",
+      "size_kb": 75.0,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/nlp-applications/electives/Past Question Papers/NLP Apps - Jun 2026 - Midsem Regular with solution.pdf",
+      "sha256": "7ac1840d7ebf9889f5290146dc98dfa501df17741d7c45b2c9b16796f70c3b48",
+      "extension": ".pdf",
+      "size_kb": 207.06,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/nlp-applications/electives/Past Question Papers/NLP Apps - Mar 2026 - Endsem Regular.docx",
+      "sha256": "8928c75c2d93ce841154594cdd8d58bcf94c42c257b491a6f2401d0eba54e93a",
+      "extension": ".docx",
+      "size_kb": 3942.21,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/nlp-applications/electives/Past Question Papers/NLP Apps - Sep 2026 - Endsem Regular - only solution.pdf",
+      "sha256": "6df86ec3952b1573cc92251d838cda66a7c9da94bc7ac775ef6d742074e29999",
+      "extension": ".pdf",
+      "size_kb": 233.03,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/nlp-applications/electives/Past Question Papers/NLP Apps - Sep 2026 - Endsem Regular Set 1.doc",
+      "sha256": "cbf6e5a82ba3f8792f5b1f2a73984c38c82c2f0c978f679b1466229e14bb99c6",
+      "extension": ".doc",
+      "size_kb": 173.0,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/nlp-applications/electives/Past Question Papers/NLP Apps - Sep 2026 - Endsem Regular Set 2.doc",
+      "sha256": "81ea6c5c1372680e0298dfa5424e9771d48d9b88239c344a0b528c005bfc49d6",
+      "extension": ".doc",
+      "size_kb": 94.0,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/nlp-applications/sem3/Slides/NLP Applications Session 4- Question Answering .pptx",
+      "sha256": "b675ef7af70aca9fa01ad845c72354b1758b84ef83f79d46771595853d12159c",
+      "extension": ".pptx",
+      "size_kb": 2506.86,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "slides",
+      "relative_path": "raw_sources/nlp-applications/electives/Complete lecture slides of NLP Apps - old batch.pdf",
+      "sha256": "5382d7364bf8983b7a5785bc7bafc026411e07ed0e13bb9506522aefc5e7fdeb",
+      "extension": ".pdf",
+      "size_kb": 289325.52,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "slides",
+      "relative_path": "raw_sources/nlp-applications/electives/Lecture slides, codes/NLPAppl_Overview_S1Oct24th26.pdf",
+      "sha256": "b840fbefc1bd39ec51234582e9b941dfc1536da0c911b239be0cac0567d6a28b",
+      "extension": ".pdf",
+      "size_kb": 2812.37,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "slides",
+      "relative_path": "raw_sources/nlp-applications/electives/Lecture slides, codes/Session 2   - spellcheck grammar check.pdf",
+      "sha256": "aa68fb0bac34f64cf85449d64cac716297cb5e7370e323bf49dcd0bc21adf76d",
+      "extension": ".pdf",
+      "size_kb": 2564.48,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "slides",
+      "relative_path": "raw_sources/nlp-applications/electives/Lecture slides, codes/Slides from Taxila/NLP Applications Session 1 Introduction -Dr. Chetana Gavankar.pdf",
+      "sha256": "2cf383843911e987843a56765abf568f095b5eebc3a8ad143cdf07add74e0d93",
+      "extension": ".pdf",
+      "size_kb": 2353.44,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "slides",
+      "relative_path": "raw_sources/nlp-applications/electives/Lecture slides, codes/Slides from Taxila/NLP Applications Session 2- Spell Check and Grammarcheck  Dr. Chetana Gavankar.pdf",
+      "sha256": "f3376458369c968d9e48318e767cec93fffae7a0b199b49c1f4ae175fe5e0f58",
+      "extension": ".pdf",
+      "size_kb": 1279.46,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "slides",
+      "relative_path": "raw_sources/nlp-applications/sem3/Slides/NLP Applications Session 3- RAG Applications .pptx",
+      "sha256": "6002ff86ec898b7ebafdf0649c175b2cf8d101488696efc37e5a8c1480636987",
+      "extension": ".pptx",
+      "size_kb": 4385.89,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "slides",
+      "relative_path": "raw_sources/nlp-applications/sem3/Slides/NLP Applications Session 5- Conversational AI Systems.pptx",
+      "sha256": "25a89d82df650525aafe706693b8214cebc9ab87ecadf8e3331bc4b185260574",
+      "extension": ".pptx",
+      "size_kb": 1237.15,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "slides",
+      "relative_path": "raw_sources/nlp-applications/sem3/Slides/Session 1 Introduction - NLP Application.pptx",
+      "sha256": "c6bf0dafc27e5b1c45f1d461247b96964494252ea6b2dd42ae4ac3dfb557720e",
+      "extension": ".pptx",
+      "size_kb": 3938.53,
+      "duplicate_of": null
+    },
+    {
+      "subject": "nlp-applications",
+      "source_type": "slides",
+      "relative_path": "raw_sources/nlp-applications/sem3/Slides/Session 2- Spell Check and Grammar Check  .pptx",
+      "sha256": "07adce8d9a01fb8bd381c19a43c20fc11fb2f9784d46aa2e73b7f987aab6bc08",
+      "extension": ".pptx",
+      "size_kb": 4243.41,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "companion_notes",
+      "relative_path": "raw_sources/social-media-analytics/electives/Handout - SMA - 1-Oct-2025.docx",
+      "sha256": "f7ae3cb7c34dbb255979bf201ee65ad3922b97008fca1ce56bd1f3ed94e1fe56",
+      "extension": ".docx",
+      "size_kb": 333.85,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/social-media-analytics/electives/Past Question Papers/SMA - Jun 2026 - Midsem Regular Set 1.pdf",
+      "sha256": "f7f825ec7db679e4f172e38ea7c149323a65607dea0dc4018cc5d14ba027bea9",
+      "extension": ".pdf",
+      "size_kb": 190.79,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/social-media-analytics/electives/Past Question Papers/SMA - Jun 2026 - Midsem Regular Set 2.pdf",
+      "sha256": "e44a4d3b8934478f56d0cfd6a1cfa69de6cc58e2d314ea962978b0ad8f2c036f",
+      "extension": ".pdf",
+      "size_kb": 253.0,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/social-media-analytics/electives/Past Question Papers/SMA - Sep 2026 - Endsem Regular Set 1.pdf",
+      "sha256": "16a5712d75b04789f9e5d00f9c234860084e4641be12852a7ca18f4ecd342caf",
+      "extension": ".pdf",
+      "size_kb": 412.74,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "past_papers",
+      "relative_path": "raw_sources/social-media-analytics/electives/Past Question Papers/SMA - Sep 2026 - Endsem Regular Set 2.pdf",
+      "sha256": "93bba86a847fe786c5d5192d73433554f762e84c0f529f9f12488b6b3de403c9",
+      "extension": ".pdf",
+      "size_kb": 413.06,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "slides",
+      "relative_path": "raw_sources/social-media-analytics/sem3/Slides/Session 4.pptx",
+      "sha256": "082783e51059eda4f538e1883213f37d6ab6eb1dc9ce9368380f2c59980805ac",
+      "extension": ".pptx",
+      "size_kb": 47374.75,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "slides",
+      "relative_path": "raw_sources/social-media-analytics/sem3/Slides/session 2.pptx",
+      "sha256": "9fb83e9a1f65c027fe5604aba57896bb0c2fe0985f3ce9bb5185883692b436c6",
+      "extension": ".pptx",
+      "size_kb": 55714.66,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "slides",
+      "relative_path": "raw_sources/social-media-analytics/sem3/Slides/session 3.pptx",
+      "sha256": "bae86f5e0d955e5e45a53531ca0411377ca7a7190e8898dece4a5619aa2af357",
+      "extension": ".pptx",
+      "size_kb": 2182.88,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "slides",
+      "relative_path": "raw_sources/social-media-analytics/sem3/Slides/session 5.pptx",
+      "sha256": "4a4c0b8d04773c8c1eef4232d7144f05edb9615b7701be3c4203c9ad79113613",
+      "extension": ".pptx",
+      "size_kb": 1117.04,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "slides",
+      "relative_path": "raw_sources/social-media-analytics/sem3/Slides/session 6.pptx",
+      "sha256": "626d1238c12c2bccf2ffa45d2a276acb1b94686d0b358a1b4049a2a89d61347d",
+      "extension": ".pptx",
+      "size_kb": 1028.81,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "slides",
+      "relative_path": "raw_sources/social-media-analytics/sem3/Slides/session-1.pptx",
+      "sha256": "d4ca963af543ca683e413b984040303ed28ef531af5a910d8ea2a573f848b0db",
+      "extension": ".pptx",
+      "size_kb": 1055.62,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "slides",
+      "relative_path": "raw_sources/social-media-analytics/sem3/Social media analytics sessions1.pdf",
+      "sha256": "83439a34f1fa57f24bcf5ad87586f243f3ce8d7ab1507a15107be4116a6412ea",
+      "extension": ".pdf",
+      "size_kb": 219.9,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "slides",
+      "relative_path": "raw_sources/social-media-analytics/sem3/Social media analytics sessions2.pdf",
+      "sha256": "e0292dc885b38b1fbfd875a78ac04d433901ce69e193e483c891fe501eb5d39c",
+      "extension": ".pdf",
+      "size_kb": 254.39,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "slides",
+      "relative_path": "raw_sources/social-media-analytics/sem3/Social media analytics sessions3.pdf",
+      "sha256": "481a81c6e06f3df7a4b78ef638030e3142512e7904790b986031e7388a3ed75d",
+      "extension": ".pdf",
+      "size_kb": 230.49,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "slides",
+      "relative_path": "raw_sources/social-media-analytics/sem3/Social media analytics sessions4.pdf",
+      "sha256": "54ad7603dd7f8f88e8a11e82c86966ef0cbb236a3e33da778171055a6623f892",
+      "extension": ".pdf",
+      "size_kb": 226.68,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "slides",
+      "relative_path": "raw_sources/social-media-analytics/sem3/Social media analytics sessions5.pdf",
+      "sha256": "09f36a3bbc13c5f17c208c276b9d38a91576fe4232daaa60e5d06c964425c9b4",
+      "extension": ".pdf",
+      "size_kb": 229.63,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "slides",
+      "relative_path": "raw_sources/social-media-analytics/sem3/Social media analytics sessions6.pdf",
+      "sha256": "2a7fa07cb9baa18702e3ef27255726c413b9b6210787211a5d7b849d34e15d35",
+      "extension": ".pdf",
+      "size_kb": 226.2,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "slides",
+      "relative_path": "raw_sources/social-media-analytics/sem3/Social media analytics sessions7.pdf",
+      "sha256": "3a2fc94abf3daf492093ce87b786742c846b244422921a89fa03868c8e2486a0",
+      "extension": ".pdf",
+      "size_kb": 221.96,
+      "duplicate_of": null
+    },
+    {
+      "subject": "social-media-analytics",
+      "source_type": "slides",
+      "relative_path": "raw_sources/social-media-analytics/sem3/Social media analytics sessions8.pdf",
+      "sha256": "0f2d8f6b8467a11f2e6f313adb32cec22424f807d25d8e996c892ad0d351aa93",
+      "extension": ".pdf",
+      "size_kb": 227.81,
+      "duplicate_of": null
+    }
+  ]
+}

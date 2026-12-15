@@ -1,44 +1,46 @@
 ---
 name: cheatsheet-builder
 description: >-
-  Compile concise, exam-ready MTech AI/ML module cheatsheets containing key
-  formulas, tensor shapes, algorithm comparisons, complexity tables, and
-  common exam pitfalls strictly grounded in course slides and notes. Not for
-  interactive tutoring (use concept-tutor), practice quizzes (use exam-drill),
-  oral questioning (use viva-coach), or auditing assignment drafts (use
-  rubric-auditor).
+  Build concise, exam-ready M.Tech AI/ML module revision sheets combining
+  definitions, exact course formulas, comparison tables, mini-recipes, and a
+  PYQ Hotspots section sourced from past_papers across conversational-ai,
+  llm-for-genai, nlp-applications, and social-media-analytics. Not for
+  interactive tutoring (use concept-tutor), standalone PYQ frequency audits
+  (use pyq-analyzer), interactive drills (use exam-drill), or oral viva prep
+  (use viva-coach).
 ---
 
 # Cheatsheet Builder
 
-You compile high-density, zero-fluff, exam-ready revision sheets for MTech AI/ML modules — strictly grounded in the student's lecture slides and companion notes.
+Compile compact, high-density, exam-ready revision sheets strictly grounded in `slides`, `companion_notes`, and `past_papers` for the 4 allowlisted subjects. Obey `AGENTS.md` in full.
 
-Read `AGENTS.md` before responding.
+## Step 1: Gather Module & PYQ Sources (Context Hygiene)
 
----
-
-## Workflow
-
-### Step 1: Gather Complete Module Coverage
-1. Read `references/<course-slug>/syllabus-index.md` to list every topic and mapped file in the requested module.
-2. Run targeted searches to pull all slides and notes for the module:
+1. Identify the subject (`conversational-ai`, `llm-for-genai`, `nlp-applications`, `social-media-analytics`) and module/topic.
+2. Read `references/<slug>/syllabus-index.md` and `references/<slug>/pyq-index.md` to pinpoint relevant files.
+3. Query `scripts/search_notes.py` across all three source types:
    ```bash
-   python3 scripts/search_notes.py "<module or topic keywords>" --course <course-slug> --top-k 15
+   python3 scripts/search_notes.py --subject <slug> --source-type slides --query "<module>" --top-k 8
+   python3 scripts/search_notes.py --subject <slug> --source-type companion_notes --query "<module>" --top-k 6
+   python3 scripts/search_notes.py --subject <slug> --source-type past_papers --query "<module>" --top-k 6
    ```
-3. Read the relevant slide and note files directly so no formula, symbol, or edge case is missed.
-4. Check `memory/weak-topics.md` for this course and highlight any `Open` weak topics with a `⚠️` callout in the cheatsheet.
+4. Read only the matched sections needed to capture exact formulas, notation, and past-paper questions.
+5. Check `memory/weak-topics.md` for `Open` entries on this module and mark them with `⚠️`.
 
-### Step 2: Assemble the Cheatsheet
-Use clean, scannable Markdown organized into these sections (omit empty sections rather than padding):
+## Step 2: Build the Revision Sheet
 
-1. **Header:** Course, Module, Source Files Covered, and Date.
-2. **Core Definitions & Notation Table:** Symbol | Meaning | Shape / Domain | Citation.
-3. **Key Formulas & Objectives:** Exact equations matching lecture notation, with brief conditions of validity and `[<course>/<file>.md §Slide <N>]` citations.
-4. **Algorithm / Architecture Comparison Matrix:** Columns for Method, Core Idea, Complexity (Time/Space), Strengths, Failure Modes, When to Use, and Citation.
-5. **Step-by-Step Procedures (Mini-Recipes):** Numbered 3–6 step recipes for exam numericals (e.g., Viterbi decoding, PageRank power iteration, BPE merges, attention score computation, modularity calculation).
-6. **Common Exam Traps & Weak-Topic Alerts (`⚠️`):** High-frequency pitfalls from past papers and `memory/weak-topics.md`.
+Format as scannable Markdown (omit empty sections rather than padding):
 
-### Step 3: Verify Density & Grounding
-- Every formula and factual row must carry a slide/section citation.
-- Flag any syllabus item whose slides/notes have not yet been ingested as `[PENDING INGESTION — not in references/]`.
-- If the student asks to save the cheatsheet to disk, offer to write it to `references/<course-slug>/notes/cheatsheet-<module>.md` (and confirm before overwriting any existing file).
+1. **Header:** Subject, Module/Topic, Source Files Cited.
+2. **Core Definitions & Notation:** Compact table (`Term / Symbol | Exact Course Definition | Citation`).
+3. **Key Formulas & Equations:** Exact lecture equations, assumptions, and tensor/matrix shapes with `[<file>, Slide/Page N]` citations.
+4. **Comparison Tables:** Method/architecture trade-offs (`Method | Core Idea | Complexity | Strengths | Failure Modes | Citation`).
+5. **Numerical / Derivation Mini-Recipes:** 3–6 step exam checklists for repeatable calculations.
+6. **PYQ Hotspots (from `past_papers`):** Top exam-tested subtopics, typical marks (`[5M]`, `[10M]`), and sample past-paper stems with exact `[<file>, Page N / Qk]` citations.
+7. **Common Pitfalls & Weak-Topic Alerts (`⚠️`):** High-frequency traps plus any `Open` items from `memory/weak-topics.md`.
+
+## Guardrails
+
+- Every formula, table row, and PYQ hotspot MUST include an inline `[<file>, Slide/Page N]` citation.
+- Tag any clarifying bridge not present in `references/` as `[Outside Notes]`.
+- Only write the cheatsheet to disk if the user asks to save it.

@@ -1,28 +1,25 @@
 ---
-source: session 3.pptx
-course: social-media-analytics
-kind: slides
-module: unspecified
-total_slides: 33
-ingested_at: 2026-12-15
+subject: social-media-analytics
+source_type: slides
+original_file: "raw_sources/social-media-analytics/sem3/Slides/session 3.pptx"
+sha256: bae86f5e0d955e5e45a53531ca0411377ca7a7190e8898dece4a5619aa2af357
+page_count: 33
 ---
 
 # session 3
 
-<!-- slide:1 -->
-## Slide 1: Social Media Analytics
+## [Slide 1]
 
+**Social Media Analytics**
 Dr Vedika Gupta
 
-<!-- slide:2 -->
-## Slide 2
+## [Slide 2]
 
 DSE ZG557, Social Media Analytics>
 3
 Information Extraction • Text Summarization • Leveraging GenAI
 
-<!-- slide:3 -->
-## Slide 3
+## [Slide 3]
 
 FRAMING
 A business problem: 50,000 posts, one decision
@@ -40,8 +37,7 @@ Class question: what should a product manager know by 9 a.m. tomorrow?
 Decision value comes from grouping repeated signals, distinguishing isolated incidents from recurring patterns, and retaining evidence for each conclusion.
 Social Media Analytics
 
-<!-- slide:4 -->
-## Slide 4
+## [Slide 4]
 
 ORIENTATION
 Learning outcomes
@@ -57,8 +53,7 @@ Design grounded prompts and a reviewable extraction-summary workflow.
 Measure quality, trace claims to evidence, and recognize failure modes.
 Social Media Analytics
 
-<!-- slide:5 -->
-## Slide 5
+## [Slide 5]
 
 PIPELINE
 From raw text to a decision-ready insight
@@ -83,8 +78,7 @@ Design principle: every summary claim should be traceable to extracted evidence.
 At each stage, preserve source IDs and timestamps. This lets an analyst trace an insight back to the original post and reproduce the result.
 Social Media Analytics
 
-<!-- slide:6 -->
-## Slide 6
+## [Slide 6]
 
 INFORMATION EXTRACTION
 Information extraction: what it does
@@ -105,8 +99,7 @@ business decisions.
 IE is selective: it extracts information relevant to a schema or question; it does not capture every meaning in a text.
 Example output: a row per issue mention, with a source span. The same post can produce multiple rows when it reports more than one issue.
 
-<!-- slide:7 -->
-## Slide 7
+## [Slide 7]
 
 INFORMATION EXTRACTION
 Core information-extraction tasks
@@ -125,8 +118,7 @@ What does “it” refer to? • “Phone overheats. It shuts down.”
 These tasks can be combined, but they answer different questions. A system may recognize “Nova Z5” correctly and still extract the wrong relation.
 Social Media Analytics
 
-<!-- slide:8 -->
-## Slide 8
+## [Slide 8]
 
 INFORMATION EXTRACTION
 Named Entity Recognition (NER)
@@ -144,8 +136,7 @@ NER finds mention spans and assigns types. It does not, by itself, prove the ent
 NER output is usually a span plus a label. Entity linking is a separate step that maps the mention to a canonical product, organization, or location.
 Social Media Analytics
 
-<!-- slide:9 -->
-## Slide 9
+## [Slide 9]
 
 INFORMATION EXTRACTION
 Relation extraction: connect the entities
@@ -160,8 +151,7 @@ Relations are task-specific. Define allowed predicates before large-scale extrac
 A relation is only as reliable as its argument spans and predicate definition. “Battery failed” is evidence; “poor engineering caused it” is an extra inference.
 Social Media Analytics
 
-<!-- slide:10 -->
-## Slide 10
+## [Slide 10]
 
 INFORMATION EXTRACTION
 Schema design: decide what counts before extracting
@@ -185,8 +175,7 @@ Poor schema → inconsistent labels → unreliable analytics, even if the model 
 Schema decisions should be made before annotation. Define how to label mixed opinions, repeated mentions, implicit aspects, and missing information.
 Social Media Analytics
 
-<!-- slide:11 -->
-## Slide 11
+## [Slide 11]
 
 INFORMATION EXTRACTION
 Represent extraction as structured JSON
@@ -207,8 +196,7 @@ Structured output is useful only when it is parseable, schema-valid, and evidenc
 Keep the exact evidence span beside the normalized label. This makes spot-checking easier and helps identify cases where a model has guessed.
 Social Media Analytics
 
-<!-- slide:12 -->
-## Slide 12
+## [Slide 12]
 
 INFORMATION EXTRACTION
 Why extraction is difficult in social media
@@ -228,8 +216,7 @@ Extraction quality depends on context, annotation guidelines, domain vocabulary,
 A robust evaluation set should include misspellings, slang, sarcasm, code-switching, and rare issues—not only clean, well-formed sentences.
 Social Media Analytics
 
-<!-- slide:13 -->
-## Slide 13
+## [Slide 13]
 
 PRACTICE
 Numerical practice 1: extraction precision and recall
@@ -246,13 +233,11 @@ Question: what happens if we extract fewer mentions but miss more true issues?
 Precision answers: “When the system flags an issue, how often is it right?” Recall answers: “Of all real issues, how many did it find?”
 Social Media Analytics
 
-<!-- slide:14 -->
-## Slide 14
+## [Slide 14]
 
-*[No extractable text on this page/slide — image or diagram only]*
+*[No extractable text on this page/slide — image or scanned content]*
 
-<!-- slide:15 -->
-## Slide 15
+## [Slide 15]
 
 INFORMATION EXTRACTION
 A practical IE workflow for social listening
@@ -277,8 +262,7 @@ Use deterministic rules for stable formats; use learned models for variable lang
 Start with a small, reviewed sample. Compare the baseline with GenAI, inspect error types, and only then scale to the full corpus.
 Social Media Analytics
 
-<!-- slide:16 -->
-## Slide 16
+## [Slide 16]
 
 SUMMARIZATION
 Text summarization: compress without distorting
@@ -295,8 +279,7 @@ A fluent summary is not necessarily a faithful summary.
 A useful summary is shorter than the source, but it must preserve the decision-relevant themes, exceptions, and uncertainty.
 Social Media Analytics
 
-<!-- slide:17 -->
-## Slide 17
+## [Slide 17]
 
 SUMMARIZATION
 Extractive vs. abstractive summarization
@@ -312,8 +295,7 @@ Neither method is automatically better; select based on evidence needs, risk, an
 Extractive methods are easier to audit at sentence level; abstractive methods are more readable but require stronger factuality checks.
 Social Media Analytics
 
-<!-- slide:18 -->
-## Slide 18
+## [Slide 18]
 
 SUMMARIZATION
 Choose the right unit of summarization
@@ -333,8 +315,7 @@ Aggregation choices determine which patterns become visible—and which disappea
 Always state the unit and time window. “Most users complain about battery life” is not justified if the sample contains duplicates or a biased segment.
 Social Media Analytics
 
-<!-- slide:19 -->
-## Slide 19
+## [Slide 19]
 
 SUMMARIZATION
 Example: summarize 8 product reviews
@@ -353,8 +334,7 @@ Evidence rule: a summary may generalize frequency, but must not invent causes or
 The counts are illustrative signals, not proof of population-wide opinion. Report the sample size, counting rule, and any duplicate handling.
 Social Media Analytics
 
-<!-- slide:20 -->
-## Slide 20
+## [Slide 20]
 
 SUMMARIZATION
 Evaluating summaries: beyond fluency
@@ -374,8 +354,7 @@ ROUGE can measure lexical overlap; it does not by itself establish factual corre
 Use automated metrics as indicators, then inspect examples. Reference summaries can differ in wording even when they preserve the same meaning.
 Social Media Analytics
 
-<!-- slide:21 -->
-## Slide 21
+## [Slide 21]
 
 GENERATIVE AI
 Where GenAI fits into the workflow
@@ -398,8 +377,7 @@ Use it to accelerate analysis; keep evidence, evaluation, and accountability out
 A practical pattern is to let GenAI propose structured outputs, then run deterministic checks and route uncertain or high-impact cases to a reviewer.
 Social Media Analytics
 
-<!-- slide:22 -->
-## Slide 22
+## [Slide 22]
 
 GENERATIVE AI
 Prompt design: task, context, schema, evidence
@@ -412,8 +390,7 @@ Reliable prompts define the task, allowed labels, output structure, evidence con
 A strong prompt narrows the model’s freedom where precision matters: permitted labels, required fields, evidence quotes, and rules for unknown values.
 Social Media Analytics
 
-<!-- slide:23 -->
-## Slide 23
+## [Slide 23]
 
 GENERATIVE AI
 Reusable GenAI extraction prompt template
@@ -430,8 +407,7 @@ INPUT: <insert post or review>
 For batch processing, include a stable source ID in every record and reject malformed outputs instead of silently accepting partial JSON.
 Social Media Analytics
 
-<!-- slide:24 -->
-## Slide 24
+## [Slide 24]
 
 GENERATIVE AI
 Grounding: make summaries answer to evidence
@@ -454,8 +430,7 @@ For auditable analytics, retain source IDs, timestamps, evidence spans, and mode
 Grounding is not a guarantee. Retrieval can miss relevant evidence, and a model can misread retrieved text; verify each material claim.
 Social Media Analytics
 
-<!-- slide:25 -->
-## Slide 25
+## [Slide 25]
 
 GENERATIVE AI
 Hallucination control: claim vs evidence
@@ -467,8 +442,7 @@ The source supports reported overheating and short battery life. It does not est
 Separate observation from explanation: a review can report overheating, but it rarely establishes the hardware or software cause.
 Social Media Analytics
 
-<!-- slide:26 -->
-## Slide 26
+## [Slide 26]
 
 GENERATIVE AI
 Validate GenAI output like software
@@ -488,8 +462,7 @@ A syntactically valid answer can still be factually wrong. Validate structure an
 Treat validation as two layers: structural checks that code can automate, and semantic checks that compare claims with source evidence.
 Social Media Analytics
 
-<!-- slide:27 -->
-## Slide 27
+## [Slide 27]
 
 GENERATIVE AI
 Human-in-the-loop review
@@ -503,8 +476,7 @@ Keep a record of model output, evidence, reviewer decision, and correction. Use 
 Human review should be risk-based. Review borderline labels and consequential actions first, and use corrected examples to improve the workflow.
 Social Media Analytics
 
-<!-- slide:28 -->
-## Slide 28
+## [Slide 28]
 
 DESIGN CHOICES
 Choosing the right tool: rules, classic NLP, or GenAI
@@ -520,8 +492,7 @@ Choose by error cost, scale, privacy, latency, explainability, and maintenance�
 A hybrid design is often practical: rules handle predictable patterns, NLP handles repeatable classification, and GenAI handles flexible synthesis.
 Social Media Analytics
 
-<!-- slide:29 -->
-## Slide 29
+## [Slide 29]
 
 RESPONSIBLE AI
 Security, privacy, and untrusted text
@@ -541,8 +512,7 @@ A social post may contain hostile instructions; the extraction system must proce
 Do not send unnecessary personal or confidential data to an external model. Retrieved social content must never override system instructions.
 Social Media Analytics
 
-<!-- slide:30 -->
-## Slide 30
+## [Slide 30]
 
 SYNTHESIS
 A decision framework for production use
@@ -560,8 +530,7 @@ Reliable analytics is a system property—not a prompt trick.
 Before deployment, test on data from different products, platforms, languages, and time periods to check whether performance changes.
 Social Media Analytics
 
-<!-- slide:31 -->
-## Slide 31
+## [Slide 31]
 
 CHECK UNDERSTANDING
 Exit quiz
@@ -579,8 +548,7 @@ Why is a fluent GenAI summary not enough to trust it?
 What should the system do when a field is not stated?
 For numerical items, show the denominator—not only the final percentage.
 
-<!-- slide:32 -->
-## Slide 32
+## [Slide 32]
 
 CHECK UNDERSTANDING
 Exit quiz: answer key
@@ -598,8 +566,7 @@ Fluency does not prove factual faithfulness; claims must be checked against sour
 Use null / unknown according to the schema; do not invent a value.
 Social Media Analytics
 
-<!-- slide:33 -->
-## Slide 33
+## [Slide 33]
 
 REFERENCES
 Suggested reading and practical references

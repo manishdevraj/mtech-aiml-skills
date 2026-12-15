@@ -1,23 +1,20 @@
 ---
-source: NLP_Primer_SelfStudy.pptx
-course: llm-for-genai
-kind: slides
-module: unspecified
-total_slides: 13
-ingested_at: 2026-12-15
+subject: llm-for-genai
+source_type: slides
+original_file: "raw_sources/llm-for-genai/electives/Lecture slides, codes/NLP_Primer_SelfStudy.pptx"
+sha256: e431cf8d2b68fe890d7552780063b2289377d50c0bb347c983ec04eaa55f9c21
+page_count: 13
 ---
 
 # NLP_Primer_SelfStudy
 
-<!-- slide:1 -->
-## Slide 1
+## [Slide 1]
 
 Dr. Monali Mavani
 Large Language Models for Generative AI
 AIML* ZG536
 
-<!-- slide:2 -->
-## Slide 2
+## [Slide 2]
 
 Large Language Models for Generative AI
 The content for these slides has been obtained from books and various other source on the Internet
@@ -26,8 +23,7 @@ I have provided source information wherever necessary
 I have added and modified the content to suit the requirements of the course
 Disclaimer and Acknowledgement
 
-<!-- slide:3 -->
-## Slide 3
+## [Slide 3]
 
 NLP primer for this course
 SELF-STUDY
@@ -40,8 +36,7 @@ What LLMs are used for
 NLU vs NLG · Text classification · NER · POS tagging · Machine translation · Summarization · Question answering
 3
 
-<!-- slide:4 -->
-## Slide 4
+## [Slide 4]
 
 Text basics: corpus, token, tokenization
 SELF-STUDY
@@ -67,8 +62,7 @@ Example
 Why it matters for LLMs: The same sentence can cost very different numbers of tokens on different models, especially for Hindi or code.
 4
 
-<!-- slide:5 -->
-## Slide 5
+## [Slide 5]
 
 Vocabulary and OOV words
 SELF-STUDY
@@ -89,8 +83,7 @@ byte-level: never [UNK]
 Why it matters for LLMs: Byte-level BPE removes OOV: any new word, name or emoji is split into known pieces, just at a higher token cost.
 5
 
-<!-- slide:6 -->
-## Slide 6
+## [Slide 6]
 
 Representing tokens as vectors
 SELF-STUDY
@@ -110,8 +103,7 @@ E = |V| × d ≈ 525M params
 Why it matters for LLMs: Embeddings are the model's input. Everything the Transformer does starts from these vectors.
 6
 
-<!-- slide:7 -->
-## Slide 7
+## [Slide 7]
 
 Static vs contextual embeddings
 SELF-STUDY
@@ -132,8 +124,7 @@ v1 ≠ v2
 Why it matters for LLMs: This is what makes LLMs understand context. The hidden states inside an LLM are contextual embeddings.
 7
 
-<!-- slide:8 -->
-## Slide 8
+## [Slide 8]
 
 Measuring similarity between texts
 SELF-STUDY
@@ -153,8 +144,7 @@ Example
 Why it matters for LLMs: The basis of RAG: find the documents most similar in meaning to the user's question, then give them to the LLM.
 8
 
-<!-- slide:9 -->
-## Slide 9
+## [Slide 9]
 
 Language models and autoregression
 SELF-STUDY
@@ -174,8 +164,7 @@ Example
 Why it matters for LLMs: Explains why output streams word by word and why long answers are slow: one model pass per generated token.
 9
 
-<!-- slide:10 -->
-## Slide 10
+## [Slide 10]
 
 Transformer architecture families
 SELF-STUDY
@@ -202,8 +191,7 @@ Qwen3, DeepSeek-V3
 Why it matters for LLMs: The design of almost all modern LLMs and the focus of this course.
 10
 
-<!-- slide:11 -->
-## Slide 11
+## [Slide 11]
 
 Understanding vs generating text
 SELF-STUDY
@@ -223,8 +211,7 @@ ticket: billing / technical
 Why it matters for LLMs: With LLMs, done by prompting: compare P("positive" | prompt) with P("negative" | prompt), with no task-specific model.
 11
 
-<!-- slide:12 -->
-## Slide 12
+## [Slide 12]
 
 Word-level labelling tasks
 SELF-STUDY
@@ -244,8 +231,7 @@ read a "book" → NOUN
 Why it matters for LLMs: A classic NLP building block. LLMs learn this grammar implicitly, but it helps to understand how text is analysed.
 12
 
-<!-- slide:13 -->
-## Slide 13
+## [Slide 13]
 
 Generation tasks
 SELF-STUDY

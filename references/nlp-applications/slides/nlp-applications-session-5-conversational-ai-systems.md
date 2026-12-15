@@ -1,28 +1,25 @@
 ---
-source: NLP Applications Session 5- Conversational AI Systems.pptx
-course: nlp-applications
-kind: slides
-module: unspecified
-total_slides: 43
-ingested_at: 2026-12-15
+subject: nlp-applications
+source_type: slides
+original_file: "raw_sources/nlp-applications/sem3/Slides/NLP Applications Session 5- Conversational AI Systems.pptx"
+sha256: 25a89d82df650525aafe706693b8214cebc9ab87ecadf8e3331bc4b185260574
+page_count: 43
 ---
 
 # NLP Applications Session 5- Conversational AI Systems
 
-<!-- slide:1 -->
-## Slide 1: Natural Language Processing Applications
+## [Slide 1]
 
+**Natural Language Processing Applications**
 Lead Instructor Section Instructor
 Dr. Chetana Gavankar Prof. Sonika Bengani
 
-<!-- slide:2 -->
-## Slide 2
+## [Slide 2]
 
 Session 5: Conversational AI
 These slides are prepared by the instructor, with grateful acknowledgement of Prof. Dan Jurafsky and many others who made their course materials freely available online.
 
-<!-- slide:3 -->
-## Slide 3
+## [Slide 3]
 
 Session Content
 01
@@ -38,16 +35,14 @@ Evaluation Frameworks
 06
 Production Tech Stack
 
-<!-- slide:4 -->
-## Slide 4
+## [Slide 4]
 
 Notification Assistant
 FAQ Assistant
 Contextual Assistant
 AI Assistants
 
-<!-- slide:5 -->
-## Slide 5
+## [Slide 5]
 
 Personalized Assistant
 Autonomous Organization of Assistants
@@ -57,8 +52,7 @@ Quickly checks a few final things before giving you a quote tailored to your act
 Group of AI assistants that know every customer personally
 Eventually run large parts of company operations—from lead generation over marketing, sales, HR, or finance
 
-<!-- slide:6 -->
-## Slide 6
+## [Slide 6]
 
 Conversational AI Approaches and real world applications
 
@@ -70,8 +64,7 @@ Conversational AI Approaches and real world applications
 | LLM-Based | Large pretrained models with reasoning, context understanding, and generative ability | • Advanced chatbots • Coding assistants • Legal/medical Q&A (supervised) • Enterprise RAG systems |
 | Agentic AI | LLM + tools + memory → autonomous task execution and multi-step planning | • Travel booking agents • Financial analysis bots • Customer service copilots • DevOps/coding agents • Workflow automation |
 
-<!-- slide:7 -->
-## Slide 7
+## [Slide 7]
 
 | Aspect | Question Answering (QA) | Conversational AI |
 | --- | --- | --- |
@@ -81,8 +74,7 @@ Conversational AI Approaches and real world applications
 
 QA versus conversational AI
 
-<!-- slide:8 -->
-## Slide 8
+## [Slide 8]
 
 Phone-based Personal Assistants
     - SIRI (Apple), Alexa (Amazon),
@@ -94,8 +86,7 @@ Lawyer bots
 Chatting for fun, Mr. FriendBot
 Conversational Agents AKA Dialog Agents
 
-<!-- slide:9 -->
-## Slide 9
+## [Slide 9]
 
 Context and Conversation in Virtual Assistants like Siri
 Coreference helps resolve ambiguities
@@ -105,8 +96,7 @@ U: “Chicago pizza”
 S: “Did you mean pizza restaurants in Chicago or Chicago-­‐style pizza?”
 50
 
-<!-- slide:10 -->
-## Slide 10
+## [Slide 10]
 
 Turns
   - dialogue is a sequence of turns
@@ -121,8 +111,7 @@ Speech Acts of Dialog Acts:
   - Acknowledgments: apologizing, greeting, thanking, accepting an acknowledgment
 Conversation Characteristics
 
-<!-- slide:11 -->
-## Slide 11
+## [Slide 11]
 
 Grounding:
   - acknowledging that the listener has understood the speaker
@@ -136,8 +125,7 @@ Inference:
   - A1: And, what day in May did you want to travel? C2: OK uh I need to be there for a meeting that’s from the 12th to the 15th. Notice that the client does not in fact answer the agent’s question. The client merely mentions a meeting at a certain time
 Challenges of Dialog Systems
 
-<!-- slide:12 -->
-## Slide 12
+## [Slide 12]
 
 ELIZA (1960s): pattern matching.
 1990s–2000s: statistical dialogue models.
@@ -145,8 +133,7 @@ ELIZA (1960s): pattern matching.
 2020+: transformers & LLMs.
 Conversational AI journey
 
-<!-- slide:13 -->
-## Slide 13
+## [Slide 13]
 
 Rule-based
   - Pattern-action rules (Eliza)
@@ -155,8 +142,7 @@ Corpus-based (from large chat corpus)
   - Neural network encoder-decoder
 Chatbot Architectures
 
-<!-- slide:14 -->
-## Slide 14
+## [Slide 14]
 
 Dialog in Green are by Eliza system.
 Men are all alike. IN WHAT WAY They're always bugging us about something or other.
@@ -167,8 +153,7 @@ He says I'm depressed much of the time. I AM SORRY TO HEAR YOU ARE DEPRESSED
 WHO ELSE IN YOUR FAMILY TAKES CARE 0F YOU? My father YOUR FATHER
 Eliza: Weizenbaum (1966)
 
-<!-- slide:15 -->
-## Slide 15
+## [Slide 15]
 
 Chatbot for delivering Cognitive Behavior Therapy via brief daily conversations
   - Little decision tree of language and menu responses
@@ -180,15 +165,14 @@ In a 2-week experiment seemed to reduce depression, but not anxiety
 Woebot
 Fitzpatrick, Darcy, Vierhile, 2017. Delivering Cognitive Behavior Therapy to Young Adults with Symptoms of Depression and Anxiety Using a Fully Automated Conversational Agent (Woebot): A Randomized Controlled Trial. JMIR Ment Health 4:2.
 
-<!-- slide:16 -->
-## Slide 16: Simple Chatbot – Rule based Demo
+## [Slide 16]
 
+**Simple Chatbot – Rule based Demo**
 NLTK has a module, nltk.chat, which simplifies building Chatbots
 Chat: This is a class that has all the logic that is used by the chatbot.
 Reflections: This is a dictionary that contains a set of input values and its corresponding output values. It is an optional dictionary that you can use. You can also create your own dictionary in the same format and use it in your code.
 
-<!-- slide:17 -->
-## Slide 17
+## [Slide 17]
 
 Idea: Mine conversations of human chats or human-machine chats
   - Microblogs: Twitter or Weibo
@@ -197,8 +181,7 @@ Cleverbot (Carpenter 2017 http://www.cleverbot.com)
 Microsoft Tay
 IR-based chatbots
 
-<!-- slide:18 -->
-## Slide 18
+## [Slide 18]
 
 | User: | Do you like Doctor Who? |
 | --- | --- |
@@ -216,8 +199,7 @@ IR-based chatbots
 
 A Cleverbot conversation
 
-<!-- slide:19 -->
-## Slide 19
+## [Slide 19]
 
 Non-dialogue text
   - COBOT chatbot (Isbell et al., 2000)
@@ -225,20 +207,18 @@ Non-dialogue text
   - Wikipedia text
 IR-based models of chatbots
 
-<!-- slide:20 -->
-## Slide 20: IR based Chatbot Demo
+## [Slide 20]
 
+**IR based Chatbot Demo**
 Web scraping using Python
 Retrieve Web page on Chatbots
 Bot answers questions related to the Web page content.
 
-<!-- slide:21 -->
-## Slide 21
+## [Slide 21]
 
 Components of Conversational AI systems
 
-<!-- slide:22 -->
-## Slide 22
+## [Slide 22]
 
 Building blocks of systems that understand and generate natural language
 Natural Language Understanding (NLU)
@@ -262,8 +242,7 @@ Multi-modal output support
 Hybrid Approach: Combines rule-based precision with neural flexibility for robust, enterprise-ready conversational systems
 Components of Conversational AI systems
 
-<!-- slide:23 -->
-## Slide 23
+## [Slide 23]
 
 | Approach | NLU (Understand Intent + Extract Slots) | NLG (Generate Responses) | Dialog Management (Planning Flow) | Example Applications |
 | --- | --- | --- | --- | --- |
@@ -273,8 +252,7 @@ Components of Conversational AI systems
 
 Approaches for different components of conversational AI system
 
-<!-- slide:24 -->
-## Slide 24
+## [Slide 24]
 
 | Approach | NLU (Understand Intent + Extract Slots) | NLG (Generate Responses) | Dialog Management (Planning Flow) | Example Applications |
 | --- | --- | --- | --- | --- |
@@ -283,8 +261,7 @@ Approaches for different components of conversational AI system
 
 contd…
 
-<!-- slide:25 -->
-## Slide 25
+## [Slide 25]
 
 CRF: (Conditional Random Field) a probabilistic sequence labelling model, used for slot filling.
 POMDP: (Partially Observable Markov Decision Process) a probabilistic decision-making model under uncertainty, used for dialog management.
@@ -292,8 +269,7 @@ BiLSTM-CRF: In the deep learning approach, a BiLSTM learns the features automati
 CRF is used to understand the user's words (NLU), while POMDP is used to decide what the bot should do next (dialog management).
 A rule-based bot would typically commit to one interpretation or follow a fixed path. A POMDP keeps several possibilities open and chooses the action with the best expected long-term reward. Its drawback is that it is computationally expensive for large problems.
 
-<!-- slide:26 -->
-## Slide 26
+## [Slide 26]
 
 Large Language Models (LLMs) based Conversational AI
 Foundation models powering modern conversational AI
@@ -331,8 +307,7 @@ Popular LLMs for Conversational AI
 | LLaMA 3.x | 8B–405B | Open-source, fine-tuning friendly, on-prem |
 | Mistral / Mixtral | 7B–56B | Efficient MoE, multilingual support |
 
-<!-- slide:27 -->
-## Slide 27
+## [Slide 27]
 
 Retrieval-Augmented Generation (RAG) for Conversational AI
 Grounding LLM responses in verified, up-to-date knowledge sources
@@ -374,8 +349,7 @@ Graph RAG for structured data
 Agentic RAG with tool calling
 Multi-hop reasoning chains
 
-<!-- slide:28 -->
-## Slide 28
+## [Slide 28]
 
 Agentic AI for Conversational AI Systems
 Autonomous AI agents that reason, plan, and act to complete complex goals
@@ -409,8 +383,7 @@ Tree-of-Thought deliberate search
 MCTS-based decision planning
 Reflection & self-correction
 
-<!-- slide:29 -->
-## Slide 29
+## [Slide 29]
 
 Hybrid Conversational AI Architecture
 Combining LLM, RAG, and Agentic AI into a unified, production-grade system
@@ -428,8 +401,7 @@ Knowledge & Data Layer
 Vector Store · Document DB · Graph DB · Structured Data Sources
 Hybrid advantage: Structured precision + neural flexibility + retrieval accuracy + autonomous planning = robust enterprise deployments
 
-<!-- slide:30 -->
-## Slide 30
+## [Slide 30]
 
 | Approach | Architecture | Pros | Cons | Best Used For / Applications |
 | --- | --- | --- | --- | --- |
@@ -442,8 +414,7 @@ Hybrid advantage: Structured precision + neural flexibility + retrieval accuracy
 
 Comparison of approaches
 
-<!-- slide:31 -->
-## Slide 31
+## [Slide 31]
 
 Evaluation of Conversational AI Systems
 Systematic assessment of accuracy, safety, and user experience
@@ -476,8 +447,7 @@ Model-graded evals, classification, string match
 Human Eval
 Likert-scale ratings, A/B testing, expert annotation
 
-<!-- slide:32 -->
-## Slide 32
+## [Slide 32]
 
 Production Environment Tech Stack
 Enterprise-grade infrastructure for deploying, monitoring, and scaling conversational AI
@@ -510,8 +480,7 @@ Model versioning (DVC / MLflow) · Automated eval gates · Blue-green deployment
 Scaling:
 Auto-scaling (K8s HPA) · Semantic caching (Redis) · Rate limiting · Load balancing · Streaming (SSE / WebSocket)
 
-<!-- slide:33 -->
-## Slide 33
+## [Slide 33]
 
 Natural Language Understanding component Evaluation:
   - Slot Error Rate for a Sentence =
@@ -524,8 +493,7 @@ Dialog Manager Component Evaluation
   - End-to-end evaluation (Task Success)
 Evaluation
 
-<!-- slide:34 -->
-## Slide 34
+## [Slide 34]
 
 Evaluation Metrics
 Slot error rate: 1/3
@@ -538,15 +506,13 @@ Task success: At end, was the correct meeting added to the calendar?
 | TIME | 11:30 a.m. |
 | ROOM | Gates 104 |
 
-<!-- slide:35 -->
-## Slide 35
+## [Slide 35]
 
 Study the user and task
 Iteratively test the design on users
 Dialog System Design: User-centered Design
 
-<!-- slide:36 -->
-## Slide 36
+## [Slide 36]
 
 Machine learning systems replicate biases that occurred in the training data.
 Microsoft's Tay chatbot
@@ -556,8 +522,7 @@ In that time it had started posting racial slurs, conspiracy theories, and perso
   - Learned from user interactions (Neff and Nagy 2016)
 Ethical Issues in Dialog System Design
 
-<!-- slide:37 -->
-## Slide 37
+## [Slide 37]
 
 Machine learning systems replicate biases that occurred in the training data.
 Dialog datasets
@@ -568,8 +533,7 @@ Fairness in Machine Learning
 Dialog agents overwhelmingly given female names, perpetuating female servant stereotype(Paolino, 2017).
 Ethical Issues in Dialog System Design
 
-<!-- slide:38 -->
-## Slide 38
+## [Slide 38]
 
 Remember this was noticed in the days of Weizenbaum
 Agents may record sensitive data
@@ -577,8 +541,7 @@ Agents may record sensitive data
 Which may then be used to train a seq2seq conversational model.
 Ethical Issues in Dialog System Design: Privacy
 
-<!-- slide:39 -->
-## Slide 39
+## [Slide 39]
 
 Summary
 01
@@ -593,8 +556,7 @@ Rigorous evaluation (RAGAS, LangSmith, human eval) must be embedded in CI/CD pip
 Production readiness demands observability, guardrails, MLOps automation, and scalable cloud-native infrastructure from day one.
 Conversational AI Systems · Hybrid Architecture · Gen AI Implementation
 
-<!-- slide:40 -->
-## Slide 40
+## [Slide 40]
 
 https://www.topbots.com/building-conversational-ai/
 https://www.mindmeld.com/docs/intro/approaches_for_building_conversational_applications.html
@@ -603,8 +565,7 @@ https://typeset.io/questions/how-are-llms-used-for-task-oriented-dialog-11zynlb2
 https://zapier.com/blog/best-llm/
 References
 
-<!-- slide:41 -->
-## Slide 41
+## [Slide 41]
 
 Speech and Language processing: An introduction to Natural Language Processing, Computational Linguistics and speech Recognition by Daniel Jurafsky and James H. Martin[3rd edition] - Chapter 26 Page 495
 https://www.sciencedirect.com/science/article/abs/pii/0004370277900182
@@ -622,8 +583,7 @@ https://blog.rasa.com/connect-your-rasa-ai-assistant-to-amazon-alexa/
 https://blog.rasa.com/integrating-rasa-with-knowledge-bases/
 References
 
-<!-- slide:42 -->
-## Slide 42
+## [Slide 42]
 
 | Feature | Transfer Learning | Fine-Tuning |
 | --- | --- | --- |
@@ -635,8 +595,7 @@ References
 
 Transfer learning versus Fine-Tuning
 
-<!-- slide:43 -->
-## Slide 43
+## [Slide 43]
 
 | Component | Traditional Stack | LLM Stack | RAG Stack | Agent Stack |
 | --- | --- | --- | --- | --- |

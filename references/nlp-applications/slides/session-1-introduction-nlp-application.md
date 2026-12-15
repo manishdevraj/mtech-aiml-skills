@@ -1,28 +1,25 @@
 ---
-source: Session 1 Introduction - NLP Application.pptx
-course: nlp-applications
-kind: slides
-module: unspecified
-total_slides: 49
-ingested_at: 2026-12-15
+subject: nlp-applications
+source_type: slides
+original_file: "raw_sources/nlp-applications/sem3/Slides/Session 1 Introduction - NLP Application.pptx"
+sha256: c6bf0dafc27e5b1c45f1d461247b96964494252ea6b2dd42ae4ac3dfb557720e
+page_count: 49
 ---
 
 # Session 1 Introduction - NLP Application
 
-<!-- slide:1 -->
-## Slide 1: Natural Language Processing Applications
+## [Slide 1]
 
+**Natural Language Processing Applications**
 Lead Instructor Section Instructor
 Dr. Chetana Gavankar Prof. Sonika Bengani
 
-<!-- slide:2 -->
-## Slide 2
+## [Slide 2]
 
 Session 1
 These slides are prepared by the instructor, with grateful acknowledgement of James Allen and many others who made their course materials freely available online.
 
-<!-- slide:3 -->
-## Slide 3
+## [Slide 3]
 
 Objective of course
 What will we learn in this course?
@@ -31,8 +28,7 @@ Evaluation Plan
 Application areas of Natural Language Processing
 Session Content
 
-<!-- slide:4 -->
-## Slide 4
+## [Slide 4]
 
 Objective of course
 
@@ -42,8 +38,7 @@ Objective of course
 | CO3 | Apply NLP techniques in state of art applications like Machine Translation, Information Extraction including Named entity recognition and Relation extraction |
 | CO4 | Evaluate different approaches of implementing NLP applications along with ethical considerations |
 
-<!-- slide:5 -->
-## Slide 5
+## [Slide 5]
 
 Spellcheckers and Grammar checkers
 Question Answering and Conversational AI
@@ -56,8 +51,7 @@ All applications will be discussed using implementation of Hybrid approaches of 
 Privacy & Ethics in NLP, Scalable & Efficient NLP Systems will also be discussed
 What you will learn in this course
 
-<!-- slide:6 -->
-## Slide 6
+## [Slide 6]
 
 Text books and Reference books
 
@@ -71,8 +65,7 @@ Text books and Reference books
 | R3 | Knowledge Graphs Methodology, Tools and Selected Use Cases by Dieter Fensel , Umutcan Şimşek, Kevin Angele, Elwin Huaman , Elias Kärle , Oleksandra Panasiuk , Ioan Toma, Jürgen Umbrich, and Alexander Wahler, Springer 2019 |
 | R4 | Natural Language Toolkit. Bird and Loper, and other developers. Available for free at: – http://www.nltk.org/ |
 
-<!-- slide:7 -->
-## Slide 7
+## [Slide 7]
 
 Evaluation Plan
 
@@ -85,22 +78,21 @@ Evaluation Plan
 
 Please note that the Assignments (Experiential Learning) will also include situated learning aspect (related to area of work)
 
-<!-- slide:8 -->
-## Slide 8: NLP Tasks and Applications
+## [Slide 8]
 
+**NLP Tasks and Applications**
 600.465 - Intro to NLP - J. Eisner
 ‹#›
 It’s a big world out there
 And everyone uses language
 
-<!-- slide:9 -->
-## Slide 9
+## [Slide 9]
 
 NLP Applications and Difficulty Level
 
-<!-- slide:10 -->
-## Slide 10: Application areas
+## [Slide 10]
 
+**Application areas**
 Text-to-Speech & Speech recognition
 Natural Language Dialogue Interfaces to Databases
 Information Extraction
@@ -116,13 +108,13 @@ Sentiment Analysis (https://aimultiple.com/open-source-sentiment-analysis)
 Amazon textract
 NLP Applications span across domains like Healthcare, Finance, Manufacturing and many more
 
-<!-- slide:11 -->
-## Slide 11: NLP Applications by Industry
+## [Slide 11]
 
-*[No extractable text on this page/slide — image or diagram only]*
+**NLP Applications by Industry**
 
-<!-- slide:12 -->
-## Slide 12: NLP applications Growth
+## [Slide 12]
+
+**NLP applications Growth**
 
 | Application | 5-yr growth. | Key skills required | Top job roles | Primary industries |
 | --- | --- | --- | --- | --- |
@@ -132,20 +124,19 @@ NLP Applications span across domains like Healthcare, Finance, Manufacturing and
 | Machine translation | 20–30% | Seq2seq / multilingual transformers Domain-adaptive fine-tuning Low-resource language handling MT evaluation (BLEU, COMET) | MT Engineer, Localisation AI Engineer, NLP Research Scientist | Tech, Government, E-commerce, Media, Global Enterprises |
 | Grammar check | 15–25% | LLM fine-tuning & RLHF Error detection & style classification AI writing evaluation & red-teaming Prompt engineering | NLP Software Engineer, LLM Evaluator, AI Writing Tool Developer | EdTech, Publishing, SaaS, Enterprise Productivity |
 
-<!-- slide:13 -->
-## Slide 13: Spell check
+## [Slide 13]
 
+**Spell check**
 https://languagetool.org/
 
-<!-- slide:14 -->
-## Slide 14
+## [Slide 14]
 
 slide courtesy of D. Yarowsky
 Spell check and Grammar check
 
-<!-- slide:15 -->
-## Slide 15: Case Study: AI-Powered Communication Enhancement
+## [Slide 15]
 
+**Case Study: AI-Powered Communication Enhancement**
 Challenges
   - Traditional tools often miss contextual errors (e.g., your vs. you're, affect vs. effect).
   - Writers need more than just error correction; they need help communicating effectively and appropriately for their audience and context.
@@ -155,24 +146,24 @@ SOLUTION
   - Beyond Grammar: Employs NLP to analyze tone (e.g., confident, formal, friendly), suggest improvements for clarity and conciseness, check for plagiarism, and offer full-sentence rewrites.
   - Continuous Learning: Models are constantly updated based on user interactions and evolving language patterns
 
-<!-- slide:16 -->
-## Slide 16: Case Study: AI-powered Question Answering (QA) system
+## [Slide 16]
 
+**Case Study: AI-powered Question Answering (QA) system**
 24/7 Demand, High volume, Long wait times
 Training: The AI was trained to accurately handle the top 100 most frequent customer questions.
 Integration: The QA chatbot was launched, acting as the first point of contact for all support inquiries.
 Handoff): A seamless "handoff" protocol was created, allowing the bot to escalate complex or sensitive issues to a live human agent, along with the full chat history.
 
-<!-- slide:17 -->
-## Slide 17: Notification Assistant
+## [Slide 17]
 
+**Notification Assistant**
 FAQ Assistant
 Contextual Assistant
 AI Assistants
 
-<!-- slide:18 -->
-## Slide 18: Personalized Assistant
+## [Slide 18]
 
+**Personalized Assistant**
 Autonomous Organization of Assistants
 AI Assistants
 Assistant knows you much more in detail
@@ -180,9 +171,9 @@ Quickly checks a few final things before giving you a quote tailored to your act
 Group of AI assistants that know every customer personally
 Eventually run large parts of company operations—from lead generation over marketing, sales, HR, or finance
 
-<!-- slide:19 -->
-## Slide 19: Case Study: Automating Customer Support with NLP Chatbots
+## [Slide 19]
 
+**Case Study: Automating Customer Support with NLP Chatbots**
 Background
 HDFC Bank, one of India’s largest private sector banks, was facing increasing customer service demands. Traditional support channels (phone/email) were overburdened, resulting in delayed responses and reduced customer satisfaction.
 Problem
@@ -191,9 +182,9 @@ Long response times
 High operational costs for customer support
 Solution: EVA – HDFC Bank’s AI Chatbot
 
-<!-- slide:20 -->
-## Slide 20: Case Study: Automating Customer Support with NLP Chatbots
+## [Slide 20]
 
+**Case Study: Automating Customer Support with NLP Chatbots**
 Key NLP Features Used
   - Intent recognition: Classifies queries into categories (e.g., account balance, card issues)
   - Named Entity Recognition (NER): Identifies dates, transaction amounts, account types
@@ -209,9 +200,9 @@ Challenges Faced
   - Maintaining user trust (transparency and security)
   - Escalating complex queries to human agents without losing context
 
-<!-- slide:21 -->
-## Slide 21: Retrieval-Augmented Generation
+## [Slide 21]
 
+**Retrieval-Augmented Generation**
 Core RAG Mechanism
   - RAG integrates large language models with retrieval from external sources to improve response accuracy and reduce hallucinations.
 Typical RAG Pipeline Steps
@@ -223,18 +214,18 @@ Agentic AI Orchestration
 
 > **Speaker Notes:** Retrieval-Augmented Generation (RAG) combines the generative capabilities of large language models with retrieval mechanisms from external knowledge sources such as vector databases. This approach grounds generated responses in factual, up-to-date information, significantly reducing hallucination risks. A typical RAG pipeline involves document ingestion, embedding generation, similarity-based retrieval, and response synthesis. Case studies often focus on enterprise document QA systems, where RAG enables employees to query internal knowledge bases securely and efficiently. Extensions to Indic languages further broaden accessibility. Agentic AI can orchestrate these pipelines autonomously, deciding when to retrieve, when to generate, and how to refine responses based on user intent.
 
-<!-- slide:22 -->
-## Slide 22: Case study – Knowledge Graph Applications in Agentic AI
+## [Slide 22]
 
+**Case study – Knowledge Graph Applications in Agentic AI**
 Problem: Large tech company, faced challenges with internal information access. Key data about projects, teams, expertise, and documentation was scattered across various internal wikis, project management tools (like Jira), employee directories, and shared drives.
 Employees spent significant time searching for answers to complex questions like:
 "Who worked on the authentication module for Project X and what were the key technical documents?"
 "Which active projects are using Python and are related to our client Y?"
 "Find the design specification document for the UI redesign led by A’s team."
 
-<!-- slide:23 -->
-## Slide 23: Enterprise Knowledge Graph (EKG) Construction
+## [Slide 23]
 
+**Enterprise Knowledge Graph (EKG) Construction**
 Data Sources: Internal Wiki, Jira, HR Database, Code Repositories (metadata), Document Management System.
 GraphRAG – is useful to build relationship between fragmented facts and explain multistep reasoning
 Entities: Employee, Project, Team, Document, Skill, Client, CodeModule.
@@ -243,18 +234,18 @@ MEMBER_OF (Employee -> Team), AUTHORED (Employee -> Document),
 RELATED_TO (Project -> Document), HAS_SKILL (Employee -> Skill), SERVES_CLIENT (Project -> Client), IMPLEMENTS (CodeModule -> Project).
 Population: NLP techniques (NER, Relation Extraction) were used to extract entities and relationships from unstructured text (wikis, documents). Structured data was mapped directly (HR DB, Jira)
 
-<!-- slide:24 -->
-## Slide 24: Agentic AI System ("Ask Me”)
+## [Slide 24]
 
+**Agentic AI System ("Ask Me”)**
 Core: An LLM (like GPT-4 or a fine-tuned open-source model)
 Tools:
   - query_EKG: Takes a natural language query part and translates it into a structured query (e.g., Cypher for Neo4j) to fetch data from the EKG.
   - document_search: Performs keyword/semantic search over the document system for full-text retrieval when needed.
 Capabilities: Planning, Tool Use, Reasoning, Synthesis.
 
-<!-- slide:25 -->
-## Slide 25: Example of Enterprise KG application
+## [Slide 25]
 
+**Example of Enterprise KG application**
 User Query: "Who led the backend development for Project X and what recent documents did they author?"
 Agent's Plan:
 Identify entities: "Project X" (Project), "backend development" (implicit Skill/Role), "documents" (Document).
@@ -267,8 +258,7 @@ EKG returns "John Smith".
 Agent calls query_EKG ("Find recent documents authored by John Smith"). EKG returns a list: ["API_Design_v2.pdf", "Deployment_Strategy.docx"].
 Agent's Response: “A led the backend development for Project X. Recent documents he authored include 'API_Design_v2.pdf' and Deployment_Strategy.docx'."
 
-<!-- slide:26 -->
-## Slide 26
+## [Slide 26]
 
 English to Hindi
 Simple Sentences.
@@ -280,42 +270,38 @@ NLP applications is an interesting course in MTech AIML of BITS WILP
 Machine Translation
 एनएलपी एप्लिकेशन बिट्स WILP के एमटेक एआईएमएल में एक दिलचस्प कोर्स है
 
-<!-- slide:27 -->
-## Slide 27
+## [Slide 27]
 
 slide courtesy of D. Yarowsky
 Machine Translation - Challenges
 
-<!-- slide:28 -->
-## Slide 28
+## [Slide 28]
 
 slide courtesy of D. Yarowsky
 Machine Translation - Challenges
 Capitalization
 
-<!-- slide:29 -->
-## Slide 29
+## [Slide 29]
 
 Machine Translation - Challenges
 Word sense disambiguation
 
-<!-- slide:30 -->
-## Slide 30
+## [Slide 30]
 
 slide courtesy of D. Yarowsky
 Text to speech
 Machine Translation - Challenges
 
-<!-- slide:31 -->
-## Slide 31: Case Study: Scaling Global Communications
+## [Slide 31]
 
+**Case Study: Scaling Global Communications**
 Custom Engines: The system was trained on specific content to create custom models that understood its unique terminology and branding.
 Centralized Platform: All translation requests were funneled through the MT platform, which was integrated into existing content systems.
 MT + Post-Editing: The platform was used to instantly translate content. For high-visibility materials, human translators would then "post-edit" the AI's output, rather than translating from scratch.
 
-<!-- slide:32 -->
-## Slide 32: Information Extraction
+## [Slide 32]
 
+**Information Extraction**
 Slide from Chris Brew, adapted from slide by William Cohen
 Filling slots in a database from sub-segments of text.
 As a task:
@@ -330,30 +316,30 @@ Bill Veghte VP Microsoft
 Richard Stallman founder Free Soft..
 IE
 
-<!-- slide:33 -->
-## Slide 33: Phrase Types to Identify for IE
+## [Slide 33]
 
+**Phrase Types to Identify for IE**
 Slide from Chris Brew, adapted from slide by William Cohen
 
 > **Speaker Notes:** How complicated a modeling technique will you have to use?
 
-<!-- slide:34 -->
-## Slide 34: Named Entity Recognition
+## [Slide 34]
 
+**Named Entity Recognition**
 10/24/2026
 Slide from Jim Martin
 ‹#›
 CHICAGO (AP) — Citing high fuel prices, United Airlines said Friday it has increased fares by $6 per round trip on flights to some cities also served by lower-cost carriers. American Airlines, a unit AMR, immediately matched the move, spokesman Tim Wagner said. United, a unit of UAL, said the increase took effect Thursday night and applies to most routes where it competes against discount carriers, such as Chicago to Dallas and Atlanta and Denver to San Francisco, Los Angeles and New York.
 
-<!-- slide:35 -->
-## Slide 35: NE Types
+## [Slide 35]
 
+**NE Types**
 Slide from Jim Martin
 ‹#›
 
-<!-- slide:36 -->
-## Slide 36: Example applications for IE
+## [Slide 36]
 
+**Example applications for IE**
 Classified ads
 Restaurant reviews
 Bibliographic citations
@@ -363,9 +349,9 @@ Papers describing clinical medical studies
 …
 Adding facts to the semantic web
 
-<!-- slide:37 -->
-## Slide 37: Sentiment classification
+## [Slide 37]
 
+**Sentiment classification**
 600.465 - Intro to NLP - J. Eisner
 ‹#›
 example from amazon.com, thanks to Delip Rao
@@ -373,9 +359,9 @@ What features of the text could help predict # of stars?
 (e.g., using a log-linear model) How to identify more?
 Are the features hard to compute? (syntax? sarcasm?)
 
-<!-- slide:38 -->
-## Slide 38: Case Study: AI-powered sentiment analysis platform
+## [Slide 38]
 
+**Case Study: AI-powered sentiment analysis platform**
 Data Aggregation:
 The tool pulled all reviews into a single dashboard.
 Aspect-Based Sentiment:
@@ -384,14 +370,13 @@ It identified specific topics (aspects) and the sentiment for each.
 Real-time Dashboard:
 Operations managers could instantly filter feedback by property, region, date, and topic.
 
-<!-- slide:39 -->
-## Slide 39: Evaluation of NLP Applications
+## [Slide 39]
 
-*[No extractable text on this page/slide — image or diagram only]*
+**Evaluation of NLP Applications**
 
-<!-- slide:40 -->
-## Slide 40: Machine Translation Evaluation
+## [Slide 40]
 
+**Machine Translation Evaluation**
 BLEU (Bilingual Evaluation Understudy):
   - Compares n-gram overlaps between machine output and human reference translations.
   - Most widely used but penalizes creative phrasing.
@@ -406,34 +391,34 @@ chrF:
 COMET / BERTScore:
   - Neural metrics using contextual embeddings; better correlation with human judgment.
 
-<!-- slide:41 -->
-## Slide 41: Spellcheck and Grammar check evaluation measure
+## [Slide 41]
 
+**Spellcheck and Grammar check evaluation measure**
 Precision: Of all flagged errors, how many are real?
 Recall: Of all real errors, how many were caught?
 F₀.₅ Score: Weighs precision higher than recall (used in CoNLL shared tasks).
 ERRANT: Framework for classifying and scoring grammatical error corrections by error type (spelling, tense, agreement, etc.).
 MaxMatch (M²) Scorer: Standard for GEC (Grammatical Error Correction) benchmarks.
 
-<!-- slide:42 -->
-## Slide 42: IE evaluation measures
+## [Slide 42]
 
+**IE evaluation measures**
 Precision, Recall, F1-Score: Standard for entity/relation extraction tasks.
 Exact Match vs. Partial Match: Strict (full span must match) vs. lenient (overlap accepted).
 MUC Scores (MUC-5/6/7): Specifically for co-reference resolution and slot filling.
 Entity-level F1: Evaluates complete entity spans, not individual tokens.
 
-<!-- slide:43 -->
-## Slide 43: Sentiment Analysis evaluation measures
+## [Slide 43]
 
+**Sentiment Analysis evaluation measures**
 Accuracy: Overall correct classifications.
 Macro F1: Averages F1 across all classes — important for imbalanced datasets.
 Weighted F1: Accounts for class frequency.
 Confusion Matrix: Reveals which sentiments are misclassified.
 
-<!-- slide:44 -->
-## Slide 44: Security, Privacy, Ethics, and Scalable NLP Systems
+## [Slide 44]
 
+**Security, Privacy, Ethics, and Scalable NLP Systems**
 Security and Privacy Concerns
   - NLP systems must address risks like prompt injection, data leakage, and model misuse to protect user data and maintain trust.
 Ethics and Fairness
@@ -445,9 +430,9 @@ Performance Monitoring and Evaluation
 
 > **Speaker Notes:** The deployment of NLP systems at scale raises critical concerns around security, privacy, and ethics. Bias mitigation, fairness evaluation, data protection, and regulatory compliance are essential to responsible AI adoption. Modern systems must also defend against threats such as prompt injection, data leakage, and model misuse. From a systems perspective, scalable NLP solutions require efficient model architectures, optimization techniques like distillation and quantization, and robust serving infrastructures to ensure low latency and cost-effectiveness. Monitoring, logging, and continuous evaluation are key to maintaining system performance and trust. This section emphasizes building NLP systems that are not only powerful but also secure, ethical, and sustainable in real-world environments.
 
-<!-- slide:45 -->
-## Slide 45: Multimodal interfaces or modeling
+## [Slide 45]
 
+**Multimodal interfaces or modeling**
 600.465 - Intro to NLP - J. Eisner
 ‹#›
 Sign languages
@@ -455,9 +440,9 @@ Speech + gestures
 Images + captions
 Brain recordings, human reaction times
 
-<!-- slide:46 -->
-## Slide 46: The NLP Research Community
+## [Slide 46]
 
+**The NLP Research Community**
 Software
   - Lots of people distribute code for these tasks
     - Search github – fun to download packages and play around!
@@ -470,15 +455,15 @@ Software
       - Task-specific models: pip install allennlp, etc.
     - Allen NLP (Python), Spacy (Cython), UDPipe (C++), Stanza (Python), CoreNLP (Java), NLTK (Python)
 
-<!-- slide:47 -->
-## Slide 47: Thank you!!
+## [Slide 47]
 
+**Thank you!!**
 Dr. Chetana is an Professor and Program lead in the CSIS department at Work Integrated Learning Programmes Division, BITS Pilani.
 She has more than 28 years of teaching and industry experience. She did her PhD in Computer Science and Engineering from a joint programme of IIT Bombay and Monash University, Australia. She has been working extensively on different state of art research projects and has been awarded the “Best Industry Aligned Research” at the CSI TechNext India 2019 - Awards to Academia. She has published various papers and is also a reviewer at national and international level peer reviewed conferences and journals. Her areas of expertise include Machine Learning, Natural Language Processing, Semantic Web, Deep Learning, Text Mining, Big Data Analytics, Information Retrieval and Software Engineering.
 
-<!-- slide:48 -->
-## Slide 48: Good References
+## [Slide 48]
 
+**Good References**
 https://web.stanford.edu/~jurafsky/NLPCourseraSlides.html
 https://web.stanford.edu/~jurafsky/slp3/
 https://www.geeksforgeeks.org/top-7-applications-of-natural-language-processing/
@@ -494,9 +479,9 @@ https://www.mygreatlearning.com/blog/trending-natural-language-processing-applic
 https://grammarchecker.io/page/plagiarism-checker
 https://artificialanalysis.ai/leaderboards/models
 
-<!-- slide:49 -->
-## Slide 49: References
+## [Slide 49]
 
+**References**
 https://www.geeksforgeeks.org/top-7-applications-of-natural-language-processing/
 https://levity.ai/blog/11-nlp-real-life-examples
 https://www.youtube.com/watch?v=otH29Uoo-HE

@@ -1,0 +1,44 @@
+---
+name: pyq-analyzer
+description: >-
+  Cross-reference past question papers against lecture slides and companion
+  notes for conversational-ai, llm-for-genai, nlp-applications, and
+  social-media-analytics to rank high-frequency exam topics, recurring
+  derivations/numericals, marks patterns, and untested slide modules. Not for
+  concept explanations (use concept-tutor), interactive question practice (use
+  exam-drill), oral viva questioning (use viva-coach), or compact module
+  cheatsheets (use cheatsheet-builder).
+---
+
+# PYQ Analyzer
+
+Analyze exam patterns strictly from `references/<subject>/past_papers/`, `pyq-index.md`, and `syllabus-index.md` for the 4 allowlisted subjects. Obey `AGENTS.md` in full.
+
+## Step 1: Load Indexes & Retrieve Evidence
+
+1. Identify the target subject slug (`conversational-ai`, `llm-for-genai`, `nlp-applications`, `social-media-analytics`).
+2. Read `references/<slug>/pyq-index.md` and `references/<slug>/syllabus-index.md` first (do **not** bulk-read all files in `references/`).
+3. Run targeted queries to verify question stems, marks, and matching lecture slides:
+   ```bash
+   python3 scripts/search_notes.py --subject <slug> --source-type past_papers --query "<topic>" --top-k 8
+   python3 scripts/search_notes.py --subject <slug> --source-type slides --query "<topic>" --top-k 5
+   ```
+4. Read only the specific `past_papers/*.md` sections needed to confirm exact marks (`[5M]`, `[10M]`) and question types (numerical, derivation, architecture/design, conceptual comparison).
+
+## Step 2: Cross-Reference & Rank
+
+Produce a structured exam-intelligence report with citations `[<file>, Slide/Page N]` on every claim:
+
+1. **Paper Coverage:** Exact list of past papers analyzed (Midsem / Endsem / Regular / Makeup sets) from `pyq-index.md`.
+2. **High-Frequency Topic Ranking Table:**
+   | Rank | Topic / Concept | Appearances | Typical Marks | Question Style | PYQ Citations | Slide / Note Citations |
+   |---|---|---|---|---|---|---|
+3. **Recurring Derivations & Numericals:** Specific calculation templates that repeat across papers (e.g., KV cache memory, Noisy Channel probabilities, centrality/modularity, RAG/agentic flow) with exact PYQ + slide citations.
+4. **Untested / Under-Tested Slide Modules (Blind-Spot Risk):** Topics present in `syllabus-index.md` (`slides` / `companion_notes`) that rarely or never appeared in `past_papers` — high-value targets for surprise exam questions.
+5. **Prioritized Revision Plan:** Recommended study order weighting frequency × marks × open items in `memory/weak-topics.md`.
+
+## Guardrails
+
+- Never invent past-paper appearances, years, or marks not verified in `references/<slug>/past_papers/`.
+- If a paper's marks were not auto-tagged in `pyq-index.md`, inspect the matched section before quoting marks, or mark `Marks: unspecified in text`.
+- Tag any general exam-strategy commentary not grounded in the files as `[Outside Notes]`.

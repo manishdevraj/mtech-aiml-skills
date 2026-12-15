@@ -1,27 +1,24 @@
 ---
-source: session-1.pptx
-course: social-media-analytics
-kind: slides
-module: unspecified
-total_slides: 35
-ingested_at: 2026-12-15
+subject: social-media-analytics
+source_type: slides
+original_file: "raw_sources/social-media-analytics/sem3/Slides/session-1.pptx"
+sha256: d4ca963af543ca683e413b984040303ed28ef531af5a910d8ea2a573f848b0db
+page_count: 35
 ---
 
 # session-1
 
-<!-- slide:1 -->
-## Slide 1: Social Media Analytics
+## [Slide 1]
 
+**Social Media Analytics**
 Dr Vedika Gupta
 
-<!-- slide:2 -->
-## Slide 2
+## [Slide 2]
 
 DSE ZG557, Social Media Analytics>
 1
 
-<!-- slide:3 -->
-## Slide 3
+## [Slide 3]
 
 Social Media Analytics
 BITS PILANI | WORK INTEGRATED LEARNING PROGRAMMES
@@ -37,8 +34,7 @@ CONTENT
 NETWORK
 PATTERNS
 
-<!-- slide:4 -->
-## Slide 4
+## [Slide 4]
 
 Reaction: Then versus Now
 Children of today react to computers from the 1980s:
@@ -46,15 +42,13 @@ https://www.youtube.com/watch?v=PF7EpEnglgk#t=440%23t=25
 The world of today:
 https://www.youtube.com/watch?v=9ZmT7puLjqI
 
-<!-- slide:5 -->
-## Slide 5
+## [Slide 5]
 
 Infographics : What an Internet user will miss when he/she shuts down the Internet for only a minute.
 BuzzFeed: https://www.youtube.com/watch?v=Uiy-KTbymqk#t=35
 FOMO?
 
-<!-- slide:6 -->
-## Slide 6
+## [Slide 6]
 
 Social Media Analytics
 Every interaction leaves a signal.
@@ -70,8 +64,7 @@ Timestamps • trends • events
 EXAMPLE: RECURRING DELIVERY COMPLAINT
 When the same issue appears across posts, comments and time, it becomes a pattern worth investigating.
 
-<!-- slide:7 -->
-## Slide 7
+## [Slide 7]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -95,8 +88,7 @@ What should the company investigate first?
 • Is it growing over time?
 One dataset can answer different questions.
 
-<!-- slide:8 -->
-## Slide 8
+## [Slide 8]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -125,8 +117,7 @@ real decision
 QUALITY CHECK
 A useful result answers the original question and states what the data cannot establish.
 
-<!-- slide:9 -->
-## Slide 9
+## [Slide 9]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -143,8 +134,7 @@ Who interacts with whom, how groups connect, and how information travels.
 Related fields: data mining • natural language processing • social network analysis
 Examples: detect recurring complaints | classify opinions | identify network bridges
 
-<!-- slide:10 -->
-## Slide 10
+## [Slide 10]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -161,8 +151,7 @@ Posting frequency, timestamps, engagement changes and event timelines.
 EXAMPLE: A VIRAL POST
 Content tells us what was said; network data shows how it travelled; timestamps show when it accelerated.
 
-<!-- slide:11 -->
-## Slide 11
+## [Slide 11]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -184,8 +173,7 @@ Dynamic
 Content, trends and connections change over time.
 Implication: analysis must account for context, changing data and uneven participation.
 
-<!-- slide:12 -->
-## Slide 12
+## [Slide 12]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -201,8 +189,7 @@ DIFFUSION
 The sequence and pathways through which information moves.
 The same message may spread quickly in one network and stall in another.
 
-<!-- slide:13 -->
-## Slide 13
+## [Slide 13]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -224,8 +211,7 @@ KEY PRINCIPLE
 Different questions require different representations and methods.
 Later sessions develop these methods in detail.
 
-<!-- slide:14 -->
-## Slide 14
+## [Slide 14]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -247,8 +233,7 @@ REVIEWS / RATINGS
 Star ratings, written feedback and product context
 Categories overlap; platform features and policies evolve.
 
-<!-- slide:15 -->
-## Slide 15
+## [Slide 15]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -276,8 +261,7 @@ Ratings and written reviews
 Customer insights
 Access depends on permissions, platform policies, APIs and data availability.
 
-<!-- slide:16 -->
-## Slide 16
+## [Slide 16]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -297,8 +281,7 @@ NETWORK DATA
 Connections • replies • reshares
 Why it matters: a text-only method may miss sarcasm in an image, a reaction to a video, or the structure of a conversation.
 
-<!-- slide:17 -->
-## Slide 17
+## [Slide 17]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -323,8 +306,7 @@ Decision support
 ITERATIVE PROCESS
 Validation may reveal that the question, sample or preprocessing needs to be revisited.
 
-<!-- slide:18 -->
-## Slide 18
+## [Slide 18]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -340,8 +322,7 @@ VARIETY
 Different formats, languages, structures and contexts.
 Also consider platform-specific formats, rate limits, access restrictions and missing data.
 
-<!-- slide:19 -->
-## Slide 19
+## [Slide 19]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -361,8 +342,7 @@ WHY KEYWORDS FAIL
 Words can be slang, ironic, multilingual or detached from context.
 Session 2 introduces NLP methods for analysing opinion and sentiment.
 
-<!-- slide:20 -->
-## Slide 20
+## [Slide 20]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -380,8 +360,7 @@ EXAMPLE
 A viral complaint may signal a serious issue, but it does not establish the percentage of all customers who experienced it.
 Correlation does not establish causation.
 
-<!-- slide:21 -->
-## Slide 21
+## [Slide 21]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -399,8 +378,7 @@ REPORT LIMITATIONS
 Explain uncertainty and avoid unsupported individual-level claims.
 Responsible analysis includes decisions about what not to collect, infer or publish.
 
-<!-- slide:22 -->
-## Slide 22
+## [Slide 22]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -419,8 +397,7 @@ Identify at least three weaknesses.
 EXPECTED CONCLUSION
 The comments describe the observed sample; they do not automatically represent all customers.
 
-<!-- slide:23 -->
-## Slide 23
+## [Slide 23]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -442,8 +419,7 @@ STRATEGY
 Inform, but do not replace, broader business evidence.
 Example: recurring battery complaints may trigger product investigation—not prove a defect on their own.
 
-<!-- slide:24 -->
-## Slide 24
+## [Slide 24]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -465,8 +441,7 @@ Critical limitations
 • No post does not mean no need
 A social media report is a signal to verify—not automatically a verified fact.
 
-<!-- slide:25 -->
-## Slide 25
+## [Slide 25]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -483,8 +458,7 @@ A discussion may travel through several users and groups.
 INTERPRET WITH CARE
 High connectivity does not necessarily mean persuasion or real-world influence.
 
-<!-- slide:26 -->
-## Slide 26
+## [Slide 26]
 
 Social Media Analytics
 SESSION 1 • SOCIAL MEDIA ANALYTICS
@@ -505,8 +479,7 @@ KNOWLEDGE CHECK
 READING
 Zafarani, Abbasi and Liu, Social Media Mining, Chapter 1. | Next: NLP in Social Media Analytics.
 
-<!-- slide:27 -->
-## Slide 27
+## [Slide 27]
 
 AI-Powered Social Listening: From
 Posts to Strategy
@@ -526,8 +499,7 @@ After viewing
 Name one use of AI listening and one decision it could improve.
 Video: Sprinklr, published January 2024. We will use as a short applied example, not as a current survey of all AI tools.
 
-<!-- slide:28 -->
-## Slide 28
+## [Slide 28]
 
 VIDEO FIELD NOTES
 Four ideas to extract from the video
@@ -551,8 +523,7 @@ Validate context, sarcasm, representativeness and business risk.
 VALIDATE
 PAIR SHARE • 60 seconds: Which AI insight would be most useful—and what would you verify?
 
-<!-- slide:29 -->
-## Slide 29
+## [Slide 29]
 
 VIDEO CASES • DISCUSS
 4 examples: conversation → insight → action
@@ -584,8 +555,7 @@ Which signal was detected, and what action followed?
 Critical lens
 A brand example illustrates a use case; it does not prove causal impact.
 
-<!-- slide:30 -->
-## Slide 30
+## [Slide 30]
 
 ACTIVITY • PRACTISE SOCIAL LISTENING
 A fictional beverage launch
@@ -618,8 +588,7 @@ P12
 “The aftertaste is worse after it gets warm.”
 Look for: sentiment • product themes • trend signals • sarcasm / slang • broad claims • questions requiring escalation
 
-<!-- slide:31 -->
-## Slide 31
+## [Slide 31]
 
 TEAM OUTPUT • SOCIAL LISTENING
 Turn conversation signals into—
@@ -646,8 +615,7 @@ What should the brand verify before responding or changing the campaign?
 “We detected ____. This may mean ____. Before acting, we would verify ____.”
 Assessment: evidence, uncertainty and useful action—not just sentiment labels.
 
-<!-- slide:32 -->
-## Slide 32
+## [Slide 32]
 
 DISCUSS • DECIDE • EXIT
 When should a brand act on
@@ -670,13 +638,11 @@ One limitation of AI sentiment analysis
 One source or test to validate the signal
 Optional extension: compare posts with a survey, sales data, customer-care tickets or product testing.
 
-<!-- slide:33 -->
-## Slide 33
+## [Slide 33]
 
 Social Media Purposes
 
-<!-- slide:34 -->
-## Slide 34
+## [Slide 34]
 
 Communication
   - to convince and to sell.
@@ -691,8 +657,7 @@ Communication
   - Another example involves a games workshop, where gamers can meet and play (e.g., http://www.games-workshop. com/).
 The use of social media
 
-<!-- slide:35 -->
-## Slide 35
+## [Slide 35]
 
 Education
   - to learn about an organization’s products, brand, suppliers, etc.

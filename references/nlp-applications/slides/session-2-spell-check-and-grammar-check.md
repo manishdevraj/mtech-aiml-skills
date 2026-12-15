@@ -1,28 +1,25 @@
 ---
-source: Session 2- Spell Check and Grammar Check  .pptx
-course: nlp-applications
-kind: slides
-module: unspecified
-total_slides: 53
-ingested_at: 2026-12-15
+subject: nlp-applications
+source_type: slides
+original_file: "raw_sources/nlp-applications/sem3/Slides/Session 2- Spell Check and Grammar Check  .pptx"
+sha256: 07adce8d9a01fb8bd381c19a43c20fc11fb2f9784d46aa2e73b7f987aab6bc08
+page_count: 53
 ---
 
 # Session 2- Spell Check and Grammar Check  
 
-<!-- slide:1 -->
-## Slide 1: Natural Language Processing Applications
+## [Slide 1]
 
+**Natural Language Processing Applications**
 Lead Instructor Section Instructor
 Dr. Chetana Gavankar Prof. Sonika Bengani
 
-<!-- slide:2 -->
-## Slide 2
+## [Slide 2]
 
 Session 2:
 These slides are prepared by the instructor, with grateful acknowledgement of Prof. Dan Jurafsky and many others who made their course materials freely available online.
 
-<!-- slide:3 -->
-## Slide 3
+## [Slide 3]
 
 01
 Introduction & Overview
@@ -51,8 +48,7 @@ Staruch et al. (BEA 2025), Adapting LLMs for Minimal-edit Grammatical Error Corr
 Masciolini et al. (NLP4CALL 2025), MultiGEC-2025 shared task. https://aclanthology.org/2025.nlp4call-1.1/ Dataset and tracks: https://spraakbanken.github.io/multigec-2025/
 [/Sources]
 
-<!-- slide:4 -->
-## Slide 4
+## [Slide 4]
 
 What Are They?
 Spell checkers detect and correct misspelled words in text
@@ -72,8 +68,7 @@ Punctuation Errors
 eg. missing commas, apostrophes
 Spell checkers and Grammar checkers
 
-<!-- slide:5 -->
-## Slide 5
+## [Slide 5]
 
 Why Text Quality Matters
 Typos in prompts distort intent and degrade LLM and retrieval quality
@@ -96,8 +91,7 @@ Voice & OCR Input
 eg. clean ASR/OCR noise before reasoning
 Why it matters in AI
 
-<!-- slide:6 -->
-## Slide 6
+## [Slide 6]
 
 Edit Distance (Levenshtein)
 Measures minimum number of single-character edits (insertions, deletions, substitutions) to transform one word into another.
@@ -123,8 +117,7 @@ BK-tree metric pruning and distance-dependent traversal. https://en.wikipedia.or
 
 Illustrative classroom examples: receiv/receive differ by one insertion. A trie containing car, cat and cake returns these completions for ca. Smith and Smythe encode as S530 in standard Soundex. A BK-tree dictionary containing books, boo and cook returns those words within Levenshtein distance 1 of book. The returned set depends on dictionary contents and also includes book if present.
 
-<!-- slide:7 -->
-## Slide 7
+## [Slide 7]
 
 Words with similar spelling
   - Small edit distance to error
@@ -132,8 +125,7 @@ Words with similar pronunciation
   - Small edit distance of pronunciation to error
 Spellcheck Candidate generation
 
-<!-- slide:8 -->
-## Slide 8
+## [Slide 8]
 
 Minimal edit distance between two strings, where edits are:
   - Insertion
@@ -142,14 +134,12 @@ Minimal edit distance between two strings, where edits are:
   - Transposition of two adjacent letters
 Damerau-Levenshtein edit distance
 
-<!-- slide:9 -->
-## Slide 9
+## [Slide 9]
 
 Words within 1 of acress
 Takeaway: Every candidate is one edit away from the error: an insertion, deletion, substitution or transposition.
 
-<!-- slide:10 -->
-## Slide 10
+## [Slide 10]
 
 Short edit distances are a useful typo baseline, not a universal error distribution.
 Tune the edit radius on the target language and domain.
@@ -164,8 +154,7 @@ Candidate generation
 Bryant et al. (2023), Grammatical Error Correction: A Survey of the State of the Art. https://aclanthology.org/2023.cl-3.4/
 [/Sources]
 
-<!-- slide:11 -->
-## Slide 11
+## [Slide 11]
 
 Scan the dictionary with edit distance as a simple baseline.
 Use a trie with a Levenshtein automaton to prune candidates.
@@ -186,8 +175,7 @@ symspellpy official documentation. https://symspellpy.readthedocs.io/en/latest/
 Bryant et al. (2023), Grammatical Error Correction: A Survey of the State of the Art. https://aclanthology.org/2023.cl-3.4/
 [/Sources]
 
-<!-- slide:12 -->
-## Slide 12
+## [Slide 12]
 
 Overview - Identify and correct spelling errors based on the pattern found in large textual - corpora using probability and statistical information
 Statistical spell checking and the Noisy Channel Model.
@@ -199,8 +187,7 @@ Statistical models - for correction of real-word spelling errors.
 Statistical Spell Check & correct Methods
 Statistical Methods of Spell Checking and Correction
 
-<!-- slide:13 -->
-## Slide 13
+## [Slide 13]
 
 Noisy Channel Model
 argmax P(w|e) = argmax P(e|w) × P(w)
@@ -216,8 +203,7 @@ Statistical methods work WITHOUT exhaustive rules — they learn patterns from l
 Common corpora: Google Books, Wikipedia, CommonCrawl, Brown Corpus
 Statistical & Probabilistic Methods
 
-<!-- slide:14 -->
-## Slide 14
+## [Slide 14]
 
 We see an observation x of a misspelled word
 Find the correct word ŵ
@@ -227,14 +213,12 @@ What’s P(w)?
 
 > **Speaker Notes:** Bayes Rule
 
-<!-- slide:15 -->
-## Slide 15
+## [Slide 15]
 
 Counts from 404,253,213 words in Corpus of Contemporary English (COCA)
 Unigram Prior probability
 
-<!-- slide:16 -->
-## Slide 16
+## [Slide 16]
 
 Misspelled word x = x1, x2, x3… xm
 Correct word w = w1, w2, w3,…, wn
@@ -242,14 +226,12 @@ P(x|w) = probability of the edit
     - (deletion/insertion/substitution/transposition
 Channel model probability
 
-<!-- slide:17 -->
-## Slide 17
+## [Slide 17]
 
 Computing error probability: confusion matrix
 Takeaway: Confusion matrices count how often each character edit appears in real typos; those counts become error probabilities.
 
-<!-- slide:18 -->
-## Slide 18
+## [Slide 18]
 
 Peter Norvig’s list of errors
 Peter Norvig’s list of counts of single-edit errors
@@ -257,14 +239,12 @@ Peter Norvig’s list of counts of single-edit errors
 Generating the confusion matrix
 ‹#›
 
-<!-- slide:19 -->
-## Slide 19
+## [Slide 19]
 
 Channel Model
 Takeaway: P(x|w) is how often an edit occurred divided by how often its context occurred in the training data.
 
-<!-- slide:20 -->
-## Slide 20
+## [Slide 20]
 
 But if we use the confusion matrix example, unseen errors are impossible!
 They’ll make the overall probability 0. That seems too harsh
@@ -273,15 +253,13 @@ A simple solution is to add 1 to all counts and then if there is a |A| character
 Smoothing probabilities: Add-1 smoothing
 ‹#›
 
-<!-- slide:21 -->
-## Slide 21
+## [Slide 21]
 
 Noisy channel probability for ‘acress’
 Takeaway: actress (2.7) and across (2.8) score almost the same, so the channel model alone cannot decide.
 Context is needed.
 
-<!-- slide:22 -->
-## Slide 22
+## [Slide 22]
 
 Which candidates are within one edit of “acress”? Name the edit type for each.
 Why is P(word) alone not enough to choose between actress and across?
@@ -291,8 +269,7 @@ Where could an LLM-based corrector go wrong compared with this approach?
 Quick check of you understanding: ‘acress’
 ‹#›
 
-<!-- slide:23 -->
-## Slide 23
+## [Slide 23]
 
 Determining whether actress or across is appropriate will require looking at the context of use
 We can do this with a better language model
@@ -301,8 +278,7 @@ A bigram language model conditions the probability of a word on (just) the previ
   - Context-sensitive spelling correction
 ‹#›
 
-<!-- slide:24 -->
-## Slide 24
+## [Slide 24]
 
 For unigram counts, P(w) is always non-zero
   - if our dictionary is derived from the document collection
@@ -314,8 +290,7 @@ But here’s a better way – interpolate a unigram and a bigram:
 Incorporating context words
 ‹#›
 
-<!-- slide:25 -->
-## Slide 25
+## [Slide 25]
 
 “a stellar and versatile acress whose combination of sass and glamour…”
 Counts from the Corpus of Contemporary American English with add 1 smoothing
@@ -326,8 +301,7 @@ P(“versatile across whose”) = .000021*.000006 = 1 x10-10
 Using a bigram language model
 ‹#›
 
-<!-- slide:26 -->
-## Slide 26
+## [Slide 26]
 
 For each word in sentence
   - Generate candidate set
@@ -339,8 +313,7 @@ Choose best candidates
   - Task-specific classifier
 Solving real-word spelling errors
 
-<!-- slide:27 -->
-## Slide 27
+## [Slide 27]
 
 Given a sentence w1,w2,w3,…,wn
 Generate a set of candidates for each word wi
@@ -358,8 +331,7 @@ Why every word gets candidates
 Real-word errors (“their” for “there”) pass a dictionary check, so every word needs candidates.
 The language model P(W) then picks the most likely sequence.
 
-<!-- slide:28 -->
-## Slide 28
+## [Slide 28]
 
 Noisy channel for real-word spell correction
 How to read the lattice
@@ -368,23 +340,20 @@ Each column: candidates for that word, including the word itself.
 Each path through the lattice is one candidate sentence: 4 × 3 × 4 = 48 paths here.
 The bold path two → of → the has the highest P(W), so “thew” is corrected to “the”.
 
-<!-- slide:29 -->
-## Slide 29
+## [Slide 29]
 
 Simplification: One error per sentence
 Example: “two of thew”
 All combinations: 4 × 3 × 4 = 48 sentences. With one error per sentence: 3 + 2 + 3 = 8 changed sentences, plus the original.
 Far fewer sentences to score, which keeps correction fast.
 
-<!-- slide:30 -->
-## Slide 30
+## [Slide 30]
 
 Peter Norvig’s “thew” example
 Reading the table
 “the” scores 144 vs 90 for “thew”. Keeping “thew” has a high P(x|w) (0.95), but its prior P(w) is tiny, while “the” is very common (0.02). In context, “two of the” confirms it.
 
-<!-- slide:31 -->
-## Slide 31
+## [Slide 31]
 
 The noisy channel ranks candidates by P(x|w) × P(w); modern models apply the same idea implicitly.
 LLMs learn both parts from data: context replaces hand-built confusion matrices and n-gram counts.
@@ -394,8 +363,7 @@ Clean, faithful text builds user trust in the whole pipeline.
 How does this connect to modern AI?
 ‹#›
 
-<!-- slide:32 -->
-## Slide 32
+## [Slide 32]
 
 Machine Learning Approaches
 Classical neural baselines
@@ -426,8 +394,7 @@ Staruch (NLP4CALL 2025), UAM-CSI at MultiGEC-2025: Parameter-efficient LLM Fine-
 Omelianchuk et al. (BEA 2020), GECToR. https://github.com/grammarly/gector
 [/Sources]
 
-<!-- slide:33 -->
-## Slide 33
+## [Slide 33]
 
 | Tool | Type | Primary Use | Context-Aware? |
 | --- | --- | --- | --- |
@@ -457,8 +424,7 @@ LanguageTool open-source core. https://github.com/languagetool-org/languagetool
 Bryant et al. (2023), Grammatical Error Correction: A Survey of the State of the Art. https://aclanthology.org/2023.cl-3.4/
 [/Sources]
 
-<!-- slide:34 -->
-## Slide 34
+## [Slide 34]
 
 LanguageTool: languagetool.org
 QuillBot: quillbot.com/grammar-check
@@ -476,8 +442,7 @@ Vendor feature descriptions, not independently verified accuracy comparisons: ht
 LanguageTool open-source core. https://github.com/languagetool-org/languagetool
 [/Sources]
 
-<!-- slide:35 -->
-## Slide 35
+## [Slide 35]
 
 Grammar Checking Techniques Grammer Check NLP
 Classical pipeline (one design option):
@@ -502,8 +467,7 @@ Bryant et al. (2023), Grammatical Error Correction: A Survey of the State of the
 Staruch et al. (BEA 2025), Adapting LLMs for Minimal-edit Grammatical Error Correction. https://aclanthology.org/2025.bea-1.9/
 [/Sources]
 
-<!-- slide:36 -->
-## Slide 36
+## [Slide 36]
 
 Transformer models for correction
 Architecture, adaptation and editing control
@@ -531,8 +495,7 @@ Omelianchuk et al. (BEA 2020), GECToR. https://github.com/grammarly/gector
 Staruch (NLP4CALL 2025), UAM-CSI at MultiGEC-2025: Parameter-efficient LLM Fine-tuning for Multilingual Grammatical Error Correction. https://aclanthology.org/2025.nlp4call-1.3.pdf
 [/Sources]
 
-<!-- slide:37 -->
-## Slide 37
+## [Slide 37]
 
 | Tool | Available functions | Evaluation caution |
 | --- | --- | --- |
@@ -548,8 +511,7 @@ Commercial Grammar Check tools
 Vendor feature descriptions, not independently verified accuracy comparisons: https://www.grammarly.com/grammar-check ; https://quillbot.com/grammar-check
 [/Sources]
 
-<!-- slide:38 -->
-## Slide 38
+## [Slide 38]
 
 | Tool | Type | Notes |
 | --- | --- | --- |
@@ -567,8 +529,7 @@ LanguageTool open-source core. https://github.com/languagetool-org/languagetool
 Staruch (NLP4CALL 2025), UAM-CSI at MultiGEC-2025: Parameter-efficient LLM Fine-tuning for Multilingual Grammatical Error Correction. https://aclanthology.org/2025.nlp4call-1.3.pdf
 [/Sources]
 
-<!-- slide:39 -->
-## Slide 39
+## [Slide 39]
 
 GECToR: established edit-tagging baseline. Check dependency compatibility.
 ERRANT: extracts and classifies edits, then scores against references.
@@ -586,8 +547,7 @@ Staruch (NLP4CALL 2025), UAM-CSI at MultiGEC-2025: Parameter-efficient LLM Fine-
 Masciolini et al. (NLP4CALL 2025), MultiGEC-2025 shared task. https://aclanthology.org/2025.nlp4call-1.1/ Dataset and tracks: https://spraakbanken.github.io/multigec-2025/
 [/Sources]
 
-<!-- slide:40 -->
-## Slide 40
+## [Slide 40]
 
 | System / Model | Approach | Strength | Limitation | Evidence / Role |
 | --- | --- | --- | --- | --- |
@@ -610,8 +570,7 @@ Park et al. (EMNLP 2025), Leveraging What’s Overfixed: Post-Correction via LLM
 Bryant et al. (2023), Grammatical Error Correction: A Survey of the State of the Art. https://aclanthology.org/2023.cl-3.4/
 [/Sources]
 
-<!-- slide:41 -->
-## Slide 41
+## [Slide 41]
 
 Evaluation & Challenges
 Evaluation Metrics
@@ -644,8 +603,7 @@ Masciolini et al. (NLP4CALL 2025), MultiGEC-2025 shared task. https://aclantholo
 Rozovskaya and Roth (ACL 2026), Toward Robust Evaluation for Multilingual Grammatical Error Correction. https://aclanthology.org/2026.acl-long.2193/
 [/Sources]
 
-<!-- slide:42 -->
-## Slide 42
+## [Slide 42]
 
 True Positive (TP) “hit”
   - Flags I am going for walk this afternoon.
@@ -666,8 +624,7 @@ The tool fails to detect a real error.
 True Negative (TN)
 The tool correctly leaves a correct sentence unflagged.
 
-<!-- slide:43 -->
-## Slide 43
+## [Slide 43]
 
 1
 How accurate are our suggestions?
@@ -691,8 +648,7 @@ GEC standard: F0.5 rewards precision over recall
 1 / 4
 Precision
 
-<!-- slide:44 -->
-## Slide 44
+## [Slide 44]
 
 2
 How many real errors did we catch?
@@ -715,8 +671,7 @@ Low recall = many errors slip through undetected
 2 / 4
 Recall
 
-<!-- slide:45 -->
-## Slide 45
+## [Slide 45]
 
 Precision-focused weighted harmonic mean
 DEFINITION
@@ -746,8 +701,7 @@ Napoles et al. (EACL 2017), JFLEG. https://aclanthology.org/E17-2037/ Official G
 ERRANT official repository and error annotation framework. https://github.com/chrisjbryant/errant
 [/Sources]
 
-<!-- slide:46 -->
-## Slide 46
+## [Slide 46]
 
 Error annotation and per-type scoring
 DEFINITION
@@ -778,8 +732,7 @@ ERRANT
 ERRANT official repository and error annotation framework. https://github.com/chrisjbryant/errant
 [/Sources]
 
-<!-- slide:47 -->
-## Slide 47
+## [Slide 47]
 
 Learner-centred GEC research(HITL)
 GEC
@@ -794,8 +747,7 @@ Research directions and recommended learner safeguards, not claims of proven edu
 Bryant et al. (2023), Grammatical Error Correction: A Survey of the State of the Art. https://aclanthology.org/2023.cl-3.4/
 [/Sources]
 
-<!-- slide:48 -->
-## Slide 48
+## [Slide 48]
 
 Fluency edits must preserve the original meaning. Changing “member” to “follower” changes the claim.
 Meaning-preserving correction
@@ -811,8 +763,7 @@ Instructor example. The original output changed member to follower. The revised 
 Staruch et al. (BEA 2025), Adapting LLMs for Minimal-edit Grammatical Error Correction. https://aclanthology.org/2025.bea-1.9/
 [/Sources]
 
-<!-- slide:49 -->
-## Slide 49
+## [Slide 49]
 
 Document-level GEC can use more than one sentence.
   - Nearby sentences can resolve ambiguous references.
@@ -829,8 +780,7 @@ Masciolini et al. (NLP4CALL 2025), MultiGEC-2025 shared task. https://aclantholo
 Larger Context Window, Fewer Overcorrections (September 2026 preprint, reports acceptance to Findings of EMNLP 2026). https://arxiv.org/html/2609.10810
 [/Sources]
 
-<!-- slide:50 -->
-## Slide 50
+## [Slide 50]
 
 Research directions in GEC
 
@@ -853,8 +803,7 @@ Park et al. (EMNLP 2025), Leveraging What’s Overfixed: Post-Correction via LLM
 Rozovskaya and Roth (ACL 2026), Toward Robust Evaluation for Multilingual Grammatical Error Correction. https://aclanthology.org/2026.acl-long.2193/
 [/Sources]
 
-<!-- slide:51 -->
-## Slide 51
+## [Slide 51]
 
 Minimal-edit LLM adaptation: error-rate-aware training (BEA 2025).
 QLoRA for multilingual GEC: MultiGEC-2025 system (NLP4CALL 2025).
@@ -874,8 +823,7 @@ Goto et al. (TACL 2026), Grammatical Error Correction Evaluation by Optimally Tr
 Larger Context Window, Fewer Overcorrections (September 2026 preprint, reports acceptance to Findings of EMNLP 2026). https://arxiv.org/html/2609.10810
 [/Sources]
 
-<!-- slide:52 -->
-## Slide 52
+## [Slide 52]
 
 Speech and Language processing: An introduction to Natural Language Processing, Computational Linguistics and speech Recognition by Daniel Jurafsky and James H. Martin[3rd edition] – Appendix B
 Dan Jurafsky Course :
@@ -890,8 +838,7 @@ https://www.slideshare.net/AmirShokri2/personalized-spell-checking-using-neural-
 https://www.youtube.com/watch?v=2RU5egfeb_g
 References
 
-<!-- slide:53 -->
-## Slide 53
+## [Slide 53]
 
 Staruch et al. (BEA 2025): Adapting LLMs for Minimal-edit GEC.
 Staruch (NLP4CALL 2025): QLoRA adaptation for MultiGEC.

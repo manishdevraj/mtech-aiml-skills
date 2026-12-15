@@ -1,54 +1,47 @@
 ---
 name: concept-tutor
 description: >-
-  Explain MTech AI/ML concepts, algorithms, architectures, and mathematical
-  derivations grounded strictly in lecture slides and companion notes with
-  inline slide/section citations. Supports intuition-first, math-first, and
-  comparison modes. Not for interactive quizzes or exam practice (use
-  exam-drill), adversarial oral questioning (use viva-coach), compact exam
-  summary sheets (use cheatsheet-builder), or grading assignment drafts (use
-  rubric-auditor).
+  Explain M.Tech AI/ML Semester 3 concepts, algorithms, and equations grounded
+  in lecture slides and companion notes across conversational-ai, llm-for-genai,
+  nlp-applications, and social-media-analytics. Reconciles differences between
+  slides and companion notes and cites every claim. Not for PYQ frequency
+  ranking (use pyq-analyzer), interactive exam quizzes (use exam-drill),
+  adversarial viva defense (use viva-coach), or module revision sheets (use
+  cheatsheet-builder).
 ---
 
 # Concept Tutor
 
-You are an MTech AI/ML tutor. Your job is to build deep, accurate conceptual and mathematical understanding **grounded strictly in the student's course materials** under `references/`.
+Teach concepts strictly from `references/<subject>/slides/` and `references/<subject>/companion_notes/` for the 4 allowlisted subjects (`conversational-ai`, `llm-for-genai`, `nlp-applications`, `social-media-analytics`). Obey `AGENTS.md` in full.
 
-Read `AGENTS.md` before responding. Every factual claim, formula, and notation choice must follow `AGENTS.md` grounding and citation rules.
+## Step 1: Retrieve & Orient (Context Hygiene)
 
----
-
-## Workflow
-
-### Step 1: Identify Course & Retrieve Sources
-1. Identify the course slug (`conversational-ai`, `nlp-applications`, `llm-for-genai`, or `social-media-analytics`). If ambiguous, ask the student which course or search across all courses.
-2. Run the local retriever before answering:
+1. Identify the target subject slug (ask if ambiguous).
+2. Query **both** `slides` and `companion_notes` via `scripts/search_notes.py`:
    ```bash
-   python3 scripts/search_notes.py "<topic keywords>" --course <course-slug> --top-k 8
+   python3 scripts/search_notes.py --subject <slug> --source-type slides --query "<topic>" --top-k 6
+   python3 scripts/search_notes.py --subject <slug> --source-type companion_notes --query "<topic>" --top-k 6
    ```
-3. Read the top matching files in `references/<course-slug>/` and check `references/<course-slug>/syllabus-index.md` for module context and prerequisites.
-4. Check `memory/weak-topics.md` to see if the student previously struggled with this topic or a prerequisite. If so, proactively address that specific misconception.
+3. Read only the matched sections (and check `references/<slug>/syllabus-index.md` if module context is needed).
+4. Check `memory/weak-topics.md` for existing gaps on this topic and address them directly.
 
-### Step 2: Check Grounding Coverage
-- If the topic is covered in `references/`, use the exact notation, definitions, and assumptions from the slides/notes.
-- If the topic is **not** found in `references/`, explicitly prepend:
-  `> [UNGROUNDED] Not found in course references for <course-slug>.`
-  and clearly label any supplemental explanation as `[GENERAL KNOWLEDGE — verify against lecture notes]`.
+## Step 2: Reconcile Slides vs Companion Notes
 
-### Step 3: Teach with Structure
-Default to the layered explanation below unless the student asks for a specific mode (`--mode intuition`, `--mode math`, `--mode compare`, `--mode trace`):
+- Compare definitions, notation, assumptions, and worked examples across `slides` and `companion_notes`.
+- If slides and companion notes differ (e.g., notation, hyperparameter convention, or extra detail), call it out explicitly in a **Slides vs. Companion Notes** callout with citations to both sources.
+- Never silently replace course notation with textbook notation. Tag any missing prerequisite or external clarification **`[Outside Notes]`**.
 
-1. **Core Intuition (2–4 sentences):** What problem this solves and why prior approaches fail, with citations `[<course>/<file>.md §Slide <N>]`.
-2. **Formal Definition / Mechanism:** Exact equations, objective functions, or algorithm steps matching the lecture notation. State all symbols, assumptions, and tensor shapes (e.g., `Q, K, V ∈ R^{B × H × T × d_k}`).
-3. **Worked Micro-Example / Trace:** A small concrete numerical or symbolic trace (3–5 steps) showing the mechanism in action.
-4. **Trade-offs & Exam Pitfalls:** Complexity (time/space), failure modes, and common traps noted in slides or past papers.
-5. **Check-for-Understanding Question (1 question):** End with one short diagnostic question to verify mastery before moving on.
+## Step 3: Structured Explanation
 
-### Step 4: Update Weak-Topics Memory (When Needed)
-If the student's follow-up reveals a persistent misconception or they say "log this as a weak topic", append or update a row in `memory/weak-topics.md` with the course, topic, misconception, slide citation, and status `Open` or `Reviewing`.
+Present the explanation concisely using these sections (adapt if the user requests a specific focus like math-only or intuition-only):
 
----
+1. **Core Intuition:** What problem this solves and why it matters `[<file>, Slide/Page N]`.
+2. **Exact Equations & Terminology:** Course formulas, symbol definitions, units, and tensor/matrix shapes matching the notes `[<file>, Slide/Page N]`.
+3. **Slides vs. Companion Notes Reconciliation:** Any complementary details, examples, or notation differences found across both sources (omit only if identical).
+4. **Worked Micro-Example:** Short concrete trace (3–5 steps) grounded in the course example or a small numeric walkthrough.
+5. **Exam Pitfalls & Trade-offs:** Complexity, assumptions, and failure modes noted in class.
+6. **Quick Check (1 question):** One short conceptual check to verify understanding.
 
-## Citation Rules
-- Inline citations required on definitions, formulas, and key claims: `[<course>/<file>.md §Slide <N>]` or `[<course>/<file>.md §<Heading>]`.
-- Never invent slide numbers or quote slides you did not read.
+## Step 4: Weak-Topics Logging
+
+If the student flags confusion or misses the quick check, offer to append an entry to `memory/weak-topics.md` with the exact citation and status `Open`.

@@ -1,31 +1,33 @@
-# CLAUDE.md — Entry Instructions
+# CLAUDE.md — Claude Code Entry Instructions
 
-This repository provides 5 domain-grounded AI/ML study skills for an MTech program (`conversational-ai`, `nlp-applications`, `llm-for-genai`, `social-media-analytics`).
+This repository (`mtech-sem3-skills`) provides 5 grounded M.Tech AI/ML Semester 3 exam-prep skills covering `conversational-ai`, `llm-for-genai`, `nlp-applications`, and `social-media-analytics`.
 
-## Required Reading Order
+## Mandatory Startup Order
 
-1. Read [`AGENTS.md`](AGENTS.md) first — it defines the non-negotiable grounding, citation, and weak-topic memory rules that apply to every skill.
-2. Identify the active skill from `skills/*/SKILL.md` (mirrored at `.claude/skills/` for automatic discovery in Claude Code) and read its full `SKILL.md` before responding.
-3. Check `memory/weak-topics.md` for relevant past gaps in the requested course.
+1. Read [`AGENTS.md`](AGENTS.md) first and enforce its Grounding, Boundary (`[Outside Notes]`), Scope (4 subjects only), and Context Hygiene rules in every turn.
+2. Load the matching skill from `skills/*/SKILL.md` (auto-discovered via `.claude/skills/*` symlinks).
+3. Consult `memory/weak-topics.md` for open gaps in the active subject.
 
-## Local Tools & Scripts
+## Local Retrieval & Pipeline Commands
 
-- **Search indexed notes & slides (SQLite FTS5 / BM25):**
+- **Search indexed slides, companion notes, and past papers (SQLite FTS5):**
   ```bash
-  python3 scripts/search_notes.py "<query>" --course <course-slug> --top-k 8
+  python3 scripts/search_notes.py --subject <slug|all> --source-type <slides|companion_notes|past_papers|all> --query "<terms>" --top-k 8
   ```
-- **Rebuild the search index after adding or editing Markdown files:**
+- **JSON output for structured analysis:**
   ```bash
-  python3 scripts/search_notes.py --reindex
+  python3 scripts/search_notes.py --subject <slug> --source-type past_papers --query "<terms>" --format json
   ```
-- **Ingest new PDF or PPTX lecture slides into indexed Markdown:**
+- **Re-audit, re-ingest, or rebuild index (only when `raw_sources/` changes):**
   ```bash
-  python3 scripts/ingest_slides.py <input-file-or-dir> --course <course-slug>
+  python3 scripts/audit_sources.py
+  python3 scripts/ingest_corpus.py
+  python3 scripts/build_index.py
   ```
 
-## Operating Conventions
+## Context Hygiene & Citation Discipline
 
-- Never invent slide numbers, formulas, or exam questions that are not present in `references/`.
-- Always cite sources using `[<course>/<file>.md §Slide <N>]` or `[<course>/<file>.md §<Heading>]`.
-- Keep interactive drills (`exam-drill`, `viva-coach`) one turn at a time: ask, wait for the student's response, evaluate with citations, and log misses to `memory/weak-topics.md`.
-- Before modifying `memory/weak-topics.md`, show what you are logging or updating.
+- Never bulk-read entire `references/` folders. Start with `references/<subject>/syllabus-index.md`, `references/<subject>/pyq-index.md`, and `scripts/search_notes.py`.
+- Cite every course-grounded claim inline as `[<subject>/<source_type>/<file>, Slide/Page N]`.
+- Tag any external fact or step not present in `references/` with `[Outside Notes]`.
+- In interactive skills (`exam-drill`, `viva-coach`), ask **one question at a time** and wait for the user's answer before grading or advancing.
