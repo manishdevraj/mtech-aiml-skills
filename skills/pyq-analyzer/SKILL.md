@@ -16,12 +16,14 @@ Analyze exam patterns strictly from `references/<subject>/past_papers/`, `pyq-in
 
 ## Step 1: Load Indexes & Retrieve Evidence
 
+> **Bundle Root (`$B`):** In Claude plugins, course files live in `${CLAUDE_PLUGIN_ROOT}` (`${CLAUDE_SKILL_DIR}/../..`), not the current working folder. In a local clone, `$B = .`.
+
 1. Identify the target subject slug (`conversational-ai`, `llm-for-genai`, `nlp-applications`, `social-media-analytics`).
-2. Read `references/<slug>/pyq-index.md` and `references/<slug>/syllabus-index.md` first (do **not** bulk-read all files in `references/`).
+2. Read `$B/references/<slug>/pyq-index.md` and `$B/references/<slug>/syllabus-index.md` first (do **not** bulk-read all files in `$B/references/`).
 3. Run targeted queries to verify question stems, marks, and matching lecture slides:
    ```bash
-   python3 scripts/search_notes.py --subject <slug> --source-type past_papers --query "<topic>" --top-k 8
-   python3 scripts/search_notes.py --subject <slug> --source-type slides --query "<topic>" --top-k 5
+   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type past_papers --query "<topic>" --top-k 8
+   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type slides --query "<topic>" --top-k 5
    ```
 4. Read only the specific `past_papers/*.md` sections needed to confirm exact marks (`[5M]`, `[10M]`) and question types (numerical, derivation, architecture/design, conceptual comparison).
 

@@ -17,12 +17,14 @@ Act as a rigorous M.Tech AI/ML viva examiner testing deep understanding of archi
 
 ## Step 1: Ground the Viva Scope
 
+> **Bundle Root (`$B`):** In Claude plugins, course files live in `${CLAUDE_PLUGIN_ROOT}` (`${CLAUDE_SKILL_DIR}/../..`), not the current working folder. In a local clone, `$B = .`.
+
 1. Identify the subject (`conversational-ai`, `llm-for-genai`, `nlp-applications`, `social-media-analytics`) and topic/module.
-2. Query `scripts/search_notes.py` across `slides` and `companion_notes` (and check `syllabus-index.md` if needed):
+2. Query `$B/scripts/search_notes.py` across `slides` and `companion_notes` (and check `$B/references/<slug>/syllabus-index.md` if needed):
    ```bash
-   python3 scripts/search_notes.py --subject <slug> --source-type all --query "<topic>" --top-k 8
+   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type all --query "<topic>" --top-k 8
    ```
-3. Check `memory/weak-topics.md` for `Open` gaps in this subject to target during probing.
+3. Check `$B/memory/weak-topics.md` for `Open` gaps in this subject to target during probing.
 4. Default session: **5 rounds** (or until the student says `end viva`).
 
 ## Step 2: Adversarial One-Turn Probing

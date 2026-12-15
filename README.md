@@ -25,6 +25,7 @@ Grounded exam-prep and revision skills for **M.Tech AI/ML Semester 3**, built on
 
 ## Cross-Platform Install
 - **Claude Web (`claude.ai`) & Claude Desktop (macOS / Windows):** Customize → Plugins → Add → Add marketplace → Add from a repository → `manishdevraj/mtech-aiml-skills` → Sync → Discover → **Add**.
+  - *Claude Web (`claude.ai`) note:* Because `claude.ai` web sandboxes only load each skill's `SKILL.md` folder and do not mount top-level `references/` or `scripts/`, create a **Claude Project** and attach `manishdevraj/mtech-aiml-skills` via **Project Knowledge → Add from GitHub** (2.7 MB total) alongside the plugin. In **Claude Code** and **Claude Desktop**, `${CLAUDE_PLUGIN_ROOT}` (`${CLAUDE_SKILL_DIR}/../..`) resolves automatically from any working directory.
 - **Claude Code (CLI / VS Code / JetBrains):** `/plugin marketplace add manishdevraj/mtech-aiml-skills` then `/plugin install mtech-aiml-skills@mtech-aiml-skills` (or clone directly; `.claude/skills/*` symlinks auto-register all 6 skills. On Windows without symlinks: `for /d %s in (skills\*) do mklink /J .claude\skills\%~nxs ..\..\%s`).
 - **Codex CLI:** `codex plugin marketplace add manishdevraj/mtech-aiml-skills && codex plugin add mtech-aiml-skills@mtech-aiml-skills`.
 

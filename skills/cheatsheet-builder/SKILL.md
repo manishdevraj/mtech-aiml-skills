@@ -16,13 +16,15 @@ Compile compact, high-density, exam-ready revision sheets strictly grounded in `
 
 ## Step 1: Gather Module & PYQ Sources (Context Hygiene)
 
+> **Bundle Root (`$B`):** In Claude plugins, course files live in `${CLAUDE_PLUGIN_ROOT}` (`${CLAUDE_SKILL_DIR}/../..`), not the current working folder. In a local clone, `$B = .`.
+
 1. Identify the subject (`conversational-ai`, `llm-for-genai`, `nlp-applications`, `social-media-analytics`) and module/topic.
-2. Read `references/<slug>/syllabus-index.md` and `references/<slug>/pyq-index.md` to pinpoint relevant files.
-3. Query `scripts/search_notes.py` across all three source types:
+2. Read `$B/references/<slug>/syllabus-index.md` and `$B/references/<slug>/pyq-index.md` to pinpoint relevant files.
+3. Query `$B/scripts/search_notes.py` across all three source types:
    ```bash
-   python3 scripts/search_notes.py --subject <slug> --source-type slides --query "<module>" --top-k 8
-   python3 scripts/search_notes.py --subject <slug> --source-type companion_notes --query "<module>" --top-k 6
-   python3 scripts/search_notes.py --subject <slug> --source-type past_papers --query "<module>" --top-k 6
+   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type slides --query "<module>" --top-k 8
+   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type companion_notes --query "<module>" --top-k 6
+   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type past_papers --query "<module>" --top-k 6
    ```
 4. Read only the matched sections needed to capture exact formulas, notation, and past-paper questions.
 5. Check `memory/weak-topics.md` for `Open` entries on this module and mark them with `⚠️`.

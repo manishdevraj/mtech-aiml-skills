@@ -26,13 +26,15 @@ Collect any missing parameters in one concise question before planning:
 
 ## Step 2: ROI Prioritization (Mandatory Tool Calls)
 
-For each requested subject (never bulk-read `references/`):
-1. Read `references/<subject>/pyq-index.md`, `references/<subject>/syllabus-index.md`, and `memory/weak-topics.md`.
-2. Query `scripts/search_notes.py` across `past_papers`, `slides`, and `companion_notes` to verify marks weights, recurring stems, and slide coverage:
+> **Bundle Root (`$B`):** In Claude plugins, course files live in `${CLAUDE_PLUGIN_ROOT}` (equivalently `${CLAUDE_SKILL_DIR}/../..`), **not** the user's current working folder. In a local clone, `$B = .`.
+
+For each requested subject (never bulk-read `$B/references/`):
+1. Read `$B/references/<subject>/pyq-index.md`, `$B/references/<subject>/syllabus-index.md`, and `$B/memory/weak-topics.md`.
+2. Query `$B/scripts/search_notes.py` across `past_papers`, `slides`, and `companion_notes` to verify marks weights, recurring stems, and slide coverage:
    ```bash
-   python3 scripts/search_notes.py --subject <slug> --source-type past_papers --query "<module>" --top-k 8
-   python3 scripts/search_notes.py --subject <slug> --source-type slides --query "<module>" --top-k 6
-   python3 scripts/search_notes.py --subject <slug> --source-type companion_notes --query "<module>" --top-k 6
+   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type past_papers --query "<module>" --top-k 8
+   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type slides --query "<module>" --top-k 6
+   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type companion_notes --query "<module>" --top-k 6
    ```
 3. Classify modules into three ROI tiers:
    - **Tier 1:** High-frequency / high-marks PYQ hotspots + `Open` items in `memory/weak-topics.md`.

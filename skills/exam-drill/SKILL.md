@@ -25,12 +25,14 @@ Confirm (or infer defaults):
 
 ## Step 2: Retrieve PYQ Style & Course Grounding
 
-1. Check `references/<slug>/pyq-index.md` and query `scripts/search_notes.py` for both past papers and teaching material:
+> **Bundle Root (`$B`):** In Claude plugins, course files live in `${CLAUDE_PLUGIN_ROOT}` (`${CLAUDE_SKILL_DIR}/../..`), not the current working folder. In a local clone, `$B = .`.
+
+1. Check `$B/references/<slug>/pyq-index.md` and query `$B/scripts/search_notes.py` for both past papers and teaching material:
    ```bash
-   python3 scripts/search_notes.py --subject <slug> --source-type past_papers --query "<topic>" --top-k 6
-   python3 scripts/search_notes.py --subject <slug> --source-type all --query "<topic>" --top-k 6
+   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type past_papers --query "<topic>" --top-k 6
+   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type all --query "<topic>" --top-k 6
    ```
-2. Check `memory/weak-topics.md` for `Open` or `Reviewing` entries in this subject.
+2. Check `$B/memory/weak-topics.md` for `Open` or `Reviewing` entries in this subject.
 3. Calibrate question phrasing, notation, and mark weight (`[2M]`, `[5M]`, `[10M]`) to the matched `past_papers`.
 4. **Midterm Scope Gate:** In `midterm` mode, prioritize Midsem PYQs first. Cross-check any Endsem/Comprehensive PYQs against currently indexed `slides` and `companion_notes`—use only questions mapping to indexed midterm modules, and exclude or tag unindexed topics as `[Deferred — Post-Midsem]` so no out-of-syllabus questions enter a midterm drill.
 

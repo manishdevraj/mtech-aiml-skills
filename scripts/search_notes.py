@@ -47,13 +47,25 @@ def search_index(
 ) -> list[dict[str, object]]:
     if not db_path.exists():
         import subprocess
+        import tempfile
+
         build_script = Path(__file__).resolve().parent / "build_index.py"
         if build_script.is_file():
-            subprocess.run(
-                [sys.executable, str(build_script), "--db", str(db_path)],
-                capture_output=True,
-                check=True,
-            )
+            target_db = db_path
+            try:
+                target_db.parent.mkdir(parents=True, exist_ok=True)
+                probe = target_db.parent / ".write_probe"
+                probe.write_text("", encoding="utf-8")
+                probe.unlink(missing_ok=True)
+            except OSError:
+                target_db = Path(tempfile.gettempdir()) / "mtech_aiml_study_index.db"
+            if not target_db.exists():
+                subprocess.run(
+                    [sys.executable, str(build_script), "--db", str(target_db)],
+                    capture_output=True,
+                    check=True,
+                )
+            db_path = target_db
         if not db_path.exists():
             raise SystemExit(
                 f"Error: Search index not found at '{db_path}'.\n"
