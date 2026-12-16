@@ -12,19 +12,20 @@ description: >-
 
 # PYQ Analyzer
 
-Analyze exam patterns strictly from `references/<subject>/past_papers/`, `pyq-index.md`, and `syllabus-index.md` for the 4 allowlisted subjects. Obey `AGENTS.md` in full.
+Analyze exam patterns strictly from `references/<subject>/past_papers/`, `pyq-index.md`, and `syllabus-index.md` for the 4 allowlisted subjects. Cite every claim as `[<subject>/<source_type>/<file>, Slide/Page N]`, tag external commentary `[Outside Notes]`, and never bulk-read `references/`.
 
 ## Step 1: Load Indexes & Retrieve Evidence
 
-> **Bundle Root (`$B`):** In Claude plugins, course files live in `${CLAUDE_PLUGIN_ROOT}` (`${CLAUDE_SKILL_DIR}/../..`), not the current working folder. In a local clone, `$B = .`.
+> **Path Resolution:** Use relative paths from the repo/skill root (`references/`, `memory/weak-topics.md`, `scripts/search_notes.py`). In a plugin sandbox where `references/` is not in `.`, resolve from the plugin root (`${CLAUDE_SKILL_DIR}/../..`).
 
 1. Identify the target subject slug (`conversational-ai`, `llm-for-genai`, `nlp-applications`, `social-media-analytics`).
-2. Read `$B/references/<slug>/pyq-index.md` and `$B/references/<slug>/syllabus-index.md` first (do **not** bulk-read all files in `$B/references/`).
+2. Read `references/<slug>/pyq-index.md` and `references/<slug>/syllabus-index.md` first (do **not** bulk-read all files in `references/`).
 3. Run targeted queries to verify question stems, marks, and matching lecture slides:
    ```bash
-   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type past_papers --query "<topic>" --top-k 8
-   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type slides --query "<topic>" --top-k 5
+   python3 scripts/search_notes.py --subject <slug> --source-type past_papers --query "<topic>" --top-k 8
+   python3 scripts/search_notes.py --subject <slug> --source-type slides --query "<topic>" --top-k 5
    ```
+   *(If shell execution or `index/study_index.db` is unavailable, read only the specific `references/<slug>/past_papers/*.md` and `companion_notes/*.md` files identified in the indexes.)*
 4. Read only the specific `past_papers/*.md` sections needed to confirm exact marks (`[5M]`, `[10M]`) and question types (numerical, derivation, architecture/design, conceptual comparison).
 
 ## Step 2: Cross-Reference & Rank

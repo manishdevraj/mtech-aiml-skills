@@ -39,6 +39,25 @@ First, clone https://github.com/manishdevraj/mtech-aiml-skills.git (read-only) i
 
 ---
 
+## Gemini Setup & Packaging
+
+- **Gemini CLI & Antigravity (Local Workspace):** Clone the repository and open it in Gemini CLI or Antigravity. `GEMINI.md` and `.gemini/skills/*` are loaded automatically, or you can link the repo as a Gemini CLI extension:
+  ```bash
+  gemini extensions link .
+  ```
+- **Gemini Web & Mobile App (`Customize > Skills` `.zip` upload):** Generate standalone `.zip` skill packages (each under Gemini App's 100-file and 100 MB limits, with `SKILL.md` at the archive root):
+  ```bash
+  python3 scripts/package_gemini_skills.py
+  ```
+  This outputs 6 archives in `dist/gemini-skills/<skill-name>.zip` bundling `memory/weak-topics.md`, `scripts/search_notes.py`, and each subject's `syllabus-index.md`, `pyq-index.md`, `companion_notes/*.md`, and `past_papers/*.md` (excluding raw `slides/*.md`).
+  To package a single course **with** its `slides/*.md` included:
+  ```bash
+  python3 scripts/package_gemini_skills.py --course conversational-ai
+  ```
+  Upload the resulting `.zip` files in Gemini Web/Mobile via **Customize → Skills → Upload skill**.
+
+---
+
 ## Adding Endsem Slides Later (4-Command Refresh)
 
 Drop new Endsem slide decks into `raw_sources/<subject>/` and run:

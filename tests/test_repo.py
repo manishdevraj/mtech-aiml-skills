@@ -301,3 +301,59 @@ def test_cross_platform_manifests() -> None:
         )
 
     assert (REPO_ROOT / "assets" / "icon.svg").is_file(), "Missing assets/icon.svg"
+
+
+def test_gemini_local_setup_and_frontmatter() -> None:
+    """Verify GEMINI.md, gemini-extension.json, .gemini/skills symlinks, and Gemini frontmatter rules."""
+    import zipfile
+
+    gemini_md = REPO_ROOT / "GEMINI.md"
+    assert gemini_md.is_file(), "Missing GEMINI.md"
+    gemini_text = gemini_md.read_text(encoding="utf-8")
+    for subj in ALLOWED_SUBJECTS:
+        assert subj in gemini_text, f"GEMINI.md missing subject '{subj}'"
+
+    ext_path = REPO_ROOT / "gemini-extension.json"
+    assert ext_path.is_file(), "Missing gemini-extension.json"
+    ext_data = json.loads(ext_path.read_text(encoding="utf-8"))
+    assert ext_data.get("name") == "mtech-aiml-skills"
+    assert ext_data.get("contextFileName") == "GEMINI.md"
+    assert ext_data.get("version") and ext_data.get("description")
+
+    gemini_skills_dir = REPO_ROOT / ".gemini" / "skills"
+    assert gemini_skills_dir.is_dir(), "Missing .gemini/skills directory"
+
+    name_re = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$")
+    for name in sorted(EXPECTED_SKILLS):
+        skill_md = SKILLS_DIR / name / "SKILL.md"
+        fm = yaml.safe_load(FRONTMATTER_RE.match(skill_md.read_text(encoding="utf-8")).group(1))
+        assert name_re.match(fm["name"]) and len(fm["name"]) <= 64, (
+            f"{skill_md} frontmatter name {fm['name']!r} violates Gemini rules"
+        )
+        assert len(fm["description"]) <= 1024, (
+            f"{skill_md} frontmatter description exceeds 1024 chars ({len(fm['description'])})"
+        )
+
+        symlink = gemini_skills_dir / name
+        assert symlink.is_symlink(), f"{symlink} is not a symlink"
+        assert (symlink / "SKILL.md").resolve() == skill_md.resolve(), (
+            f"{symlink} does not resolve to {skill_md}"
+        )
+
+    # Verify scripts/package_gemini_skills.py builds all 6 valid .zip archives
+    packager = REPO_ROOT / "scripts" / "package_gemini_skills.py"
+    assert packager.is_file(), "Missing scripts/package_gemini_skills.py"
+    subprocess.run([sys.executable, str(packager)], cwd=str(REPO_ROOT), check=True)
+
+    dist_dir = REPO_ROOT / "dist" / "gemini-skills"
+    for name in sorted(EXPECTED_SKILLS):
+        zip_path = dist_dir / f"{name}.zip"
+        assert zip_path.is_file(), f"Missing packaged archive: {zip_path}"
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            entries = zf.namelist()
+            assert "SKILL.md" in entries, f"{zip_path.name} missing SKILL.md at archive root"
+            assert not any(e.endswith(".gitkeep") for e in entries), (
+                f"{zip_path.name} contains .gitkeep"
+            )
+            assert len(entries) < 100, f"{zip_path.name} has {len(entries)} entries (must be < 100)"
+

@@ -13,7 +13,7 @@ description: >-
 
 # Exam Drill
 
-Conduct interactive, exam-calibrated drills grounded strictly in `past_papers`, `slides`, and `companion_notes` for the 4 allowlisted subjects. Obey `AGENTS.md` in full.
+Conduct interactive, exam-calibrated drills grounded strictly in `past_papers`, `slides`, and `companion_notes` for the 4 allowlisted subjects. Cite every claim as `[<subject>/<source_type>/<file>, Slide/Page N]`, tag external bridges `[Outside Notes]`, and never bulk-read `references/`.
 
 ## Step 1: Configure the Drill
 
@@ -25,14 +25,15 @@ Confirm (or infer defaults):
 
 ## Step 2: Retrieve PYQ Style & Course Grounding
 
-> **Bundle Root (`$B`):** In Claude plugins, course files live in `${CLAUDE_PLUGIN_ROOT}` (`${CLAUDE_SKILL_DIR}/../..`), not the current working folder. In a local clone, `$B = .`.
+> **Path Resolution:** Use relative paths from the repo/skill root (`references/`, `memory/weak-topics.md`, `scripts/search_notes.py`). In a plugin sandbox where `references/` is not in `.`, resolve from the plugin root (`${CLAUDE_SKILL_DIR}/../..`).
 
-1. Check `$B/references/<slug>/pyq-index.md` and query `$B/scripts/search_notes.py` for both past papers and teaching material:
+1. Check `references/<slug>/pyq-index.md` and query `scripts/search_notes.py` for both past papers and teaching material:
    ```bash
-   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type past_papers --query "<topic>" --top-k 6
-   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type all --query "<topic>" --top-k 6
+   python3 scripts/search_notes.py --subject <slug> --source-type past_papers --query "<topic>" --top-k 6
+   python3 scripts/search_notes.py --subject <slug> --source-type all --query "<topic>" --top-k 6
    ```
-2. Check `$B/memory/weak-topics.md` for `Open` or `Reviewing` entries in this subject.
+   *(If shell execution or `index/study_index.db` is unavailable, orient via `references/<slug>/pyq-index.md` and `references/<slug>/syllabus-index.md`, then read only the matched Markdown files directly.)*
+2. Check `memory/weak-topics.md` for `Open` or `Reviewing` entries in this subject.
 3. Calibrate question phrasing, notation, and mark weight (`[2M]`, `[5M]`, `[10M]`) to the matched `past_papers`.
 4. **Midterm Scope Gate:** In `midterm` mode, prioritize Midsem PYQs first. Cross-check any Endsem/Comprehensive PYQs against currently indexed `slides` and `companion_notes`—use only questions mapping to indexed midterm modules, and exclude or tag unindexed topics as `[Deferred — Post-Midsem]` so no out-of-syllabus questions enter a midterm drill.
 

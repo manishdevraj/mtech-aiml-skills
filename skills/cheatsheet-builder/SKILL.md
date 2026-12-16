@@ -12,20 +12,21 @@ description: >-
 
 # Cheatsheet Builder
 
-Compile compact, high-density, exam-ready revision sheets strictly grounded in `slides`, `companion_notes`, and `past_papers` for the 4 allowlisted subjects. Obey `AGENTS.md` in full.
+Compile compact, high-density, exam-ready revision sheets strictly grounded in `slides`, `companion_notes`, and `past_papers` for the 4 allowlisted subjects. Cite every claim as `[<subject>/<source_type>/<file>, Slide/Page N]`, tag external bridges `[Outside Notes]`, and never bulk-read `references/`.
 
 ## Step 1: Gather Module & PYQ Sources (Context Hygiene)
 
-> **Bundle Root (`$B`):** In Claude plugins, course files live in `${CLAUDE_PLUGIN_ROOT}` (`${CLAUDE_SKILL_DIR}/../..`), not the current working folder. In a local clone, `$B = .`.
+> **Path Resolution:** Use relative paths from the repo/skill root (`references/`, `memory/weak-topics.md`, `scripts/search_notes.py`). In a plugin sandbox where `references/` is not in `.`, resolve from the plugin root (`${CLAUDE_SKILL_DIR}/../..`).
 
 1. Identify the subject (`conversational-ai`, `llm-for-genai`, `nlp-applications`, `social-media-analytics`) and module/topic.
-2. Read `$B/references/<slug>/syllabus-index.md` and `$B/references/<slug>/pyq-index.md` to pinpoint relevant files.
-3. Query `$B/scripts/search_notes.py` across all three source types:
+2. Read `references/<slug>/syllabus-index.md` and `references/<slug>/pyq-index.md` to pinpoint relevant files.
+3. Query `scripts/search_notes.py` across all three source types:
    ```bash
-   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type slides --query "<module>" --top-k 8
-   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type companion_notes --query "<module>" --top-k 6
-   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type past_papers --query "<module>" --top-k 6
+   python3 scripts/search_notes.py --subject <slug> --source-type slides --query "<module>" --top-k 8
+   python3 scripts/search_notes.py --subject <slug> --source-type companion_notes --query "<module>" --top-k 6
+   python3 scripts/search_notes.py --subject <slug> --source-type past_papers --query "<module>" --top-k 6
    ```
+   *(If shell execution or `index/study_index.db` is unavailable, use the indexes in step 2 and read only the matched Markdown files directly.)*
 4. Read only the matched sections needed to capture exact formulas, notation, and past-paper questions.
 5. Check `memory/weak-topics.md` for `Open` entries on this module and mark them with `⚠️`.
 

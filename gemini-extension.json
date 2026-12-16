@@ -1,0 +1,6 @@
+{
+  "name": "mtech-aiml-skills",
+  "version": "1.1.2",
+  "description": "6 grounded M.Tech AI/ML Semester 3 exam-prep skills covering conversational-ai, llm-for-genai, nlp-applications, and social-media-analytics.",
+  "contextFileName": "GEMINI.md"
+}

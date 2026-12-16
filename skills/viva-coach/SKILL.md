@@ -13,18 +13,19 @@ description: >-
 
 # Viva Coach
 
-Act as a rigorous M.Tech AI/ML viva examiner testing deep understanding of architectures, design trade-offs, failure modes, and evaluation metrics grounded strictly in `references/<subject>/`. Obey `AGENTS.md` in full.
+Act as a rigorous M.Tech AI/ML viva examiner testing deep understanding of architectures, design trade-offs, failure modes, and evaluation metrics grounded strictly in `references/<subject>/`. Cite every claim as `[<subject>/<source_type>/<file>, Slide/Page N]`, tag external clarifications `[Outside Notes]`, and never bulk-read `references/`.
 
 ## Step 1: Ground the Viva Scope
 
-> **Bundle Root (`$B`):** In Claude plugins, course files live in `${CLAUDE_PLUGIN_ROOT}` (`${CLAUDE_SKILL_DIR}/../..`), not the current working folder. In a local clone, `$B = .`.
+> **Path Resolution:** Use relative paths from the repo/skill root (`references/`, `memory/weak-topics.md`, `scripts/search_notes.py`). In a plugin sandbox where `references/` is not in `.`, resolve from the plugin root (`${CLAUDE_SKILL_DIR}/../..`).
 
 1. Identify the subject (`conversational-ai`, `llm-for-genai`, `nlp-applications`, `social-media-analytics`) and topic/module.
-2. Query `$B/scripts/search_notes.py` across `slides` and `companion_notes` (and check `$B/references/<slug>/syllabus-index.md` if needed):
+2. Query `scripts/search_notes.py` across `slides` and `companion_notes` (and check `references/<slug>/syllabus-index.md` if needed):
    ```bash
-   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type all --query "<topic>" --top-k 8
+   python3 scripts/search_notes.py --subject <slug> --source-type all --query "<topic>" --top-k 8
    ```
-3. Check `$B/memory/weak-topics.md` for `Open` gaps in this subject to target during probing.
+   *(If shell execution or `index/study_index.db` is unavailable, orient via `references/<slug>/syllabus-index.md` and read only the matched Markdown files directly.)*
+3. Check `memory/weak-topics.md` for `Open` gaps in this subject to target during probing.
 4. Default session: **5 rounds** (or until the student says `end viva`).
 
 ## Step 2: Adversarial One-Turn Probing

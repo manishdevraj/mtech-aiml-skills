@@ -12,20 +12,21 @@ description: >-
 
 # Concept Tutor
 
-Teach concepts strictly from `references/<subject>/slides/` and `references/<subject>/companion_notes/` for the 4 allowlisted subjects (`conversational-ai`, `llm-for-genai`, `nlp-applications`, `social-media-analytics`). Obey `AGENTS.md` in full.
+Teach concepts strictly from `references/<subject>/slides/` and `references/<subject>/companion_notes/` for the 4 allowlisted subjects (`conversational-ai`, `llm-for-genai`, `nlp-applications`, `social-media-analytics`). Cite every claim as `[<subject>/<source_type>/<file>, Slide/Page N]`, tag external facts `[Outside Notes]`, and never bulk-read `references/`.
 
 ## Step 1: Retrieve & Orient (Context Hygiene)
 
-> **Bundle Root (`$B`):** In Claude plugins, course files live in `${CLAUDE_PLUGIN_ROOT}` (`${CLAUDE_SKILL_DIR}/../..`), not the current working folder. In a local clone, `$B = .`.
+> **Path Resolution:** Use relative paths from the repo/skill root (`references/`, `memory/weak-topics.md`, `scripts/search_notes.py`). In a plugin sandbox where `references/` is not in `.`, resolve from the plugin root (`${CLAUDE_SKILL_DIR}/../..`).
 
 1. Identify the target subject slug (ask if ambiguous).
-2. Query **both** `slides` and `companion_notes` via `$B/scripts/search_notes.py`:
+2. Query **both** `slides` and `companion_notes` via `scripts/search_notes.py`:
    ```bash
-   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type slides --query "<topic>" --top-k 6
-   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type companion_notes --query "<topic>" --top-k 6
+   python3 scripts/search_notes.py --subject <slug> --source-type slides --query "<topic>" --top-k 6
+   python3 scripts/search_notes.py --subject <slug> --source-type companion_notes --query "<topic>" --top-k 6
    ```
-3. Read only the matched sections under `$B/references/<slug>/` (and check `$B/references/<slug>/syllabus-index.md` if module context is needed).
-4. Check `$B/memory/weak-topics.md` for existing gaps on this topic and address them directly.
+   *(If shell execution or `index/study_index.db` is unavailable, orient via `references/<slug>/syllabus-index.md` and read only the matched Markdown files directly.)*
+3. Read only the matched sections under `references/<slug>/` (and check `references/<slug>/syllabus-index.md` if module context is needed).
+4. Check `memory/weak-topics.md` for existing gaps on this topic and address them directly.
 
 ## Step 2: Reconcile Slides vs Companion Notes
 

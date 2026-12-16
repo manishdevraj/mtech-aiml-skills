@@ -31,3 +31,6 @@ Thumbs.db
 # Pytest & dry-run artifacts
 .pytest_cache/
 tests/dry_runs/
+
+# Packaged skill archives
+dist/

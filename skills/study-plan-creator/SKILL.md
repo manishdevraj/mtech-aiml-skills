@@ -14,7 +14,7 @@ description: >-
 
 # Study Plan Creator
 
-Build high-ROI, exam-format-aware study schedules strictly grounded in `references/` for the 4 allowlisted subjects (`conversational-ai`, `llm-for-genai`, `nlp-applications`, `social-media-analytics`). Obey `AGENTS.md` in full. Load `skills/study-plan-creator/templates.md` only when formatting the final plan.
+Build high-ROI, exam-format-aware study schedules strictly grounded in `references/` for the 4 allowlisted subjects (`conversational-ai`, `llm-for-genai`, `nlp-applications`, `social-media-analytics`). Cite every claim as `[<subject>/<source_type>/<file>, Slide/Page N]`, tag external bridges `[Outside Notes]`, and never bulk-read `references/`. Load `./templates.md` only when formatting the final plan.
 
 ## Step 1: Intake (Ask Once If Missing)
 
@@ -26,23 +26,24 @@ Collect any missing parameters in one concise question before planning:
 
 ## Step 2: ROI Prioritization (Mandatory Tool Calls)
 
-> **Bundle Root (`$B`):** In Claude plugins, course files live in `${CLAUDE_PLUGIN_ROOT}` (equivalently `${CLAUDE_SKILL_DIR}/../..`), **not** the user's current working folder. In a local clone, `$B = .`.
+> **Path Resolution:** Use relative paths from the repo/skill root (`./templates.md`, `references/`, `memory/weak-topics.md`, `scripts/search_notes.py`). In a plugin sandbox where `references/` is not in `.`, resolve from the plugin root (`${CLAUDE_SKILL_DIR}/../..`).
 
-For each requested subject (never bulk-read `$B/references/`):
-1. Read `$B/references/<subject>/pyq-index.md`, `$B/references/<subject>/syllabus-index.md`, and `$B/memory/weak-topics.md`.
-2. Query `$B/scripts/search_notes.py` across `past_papers`, `slides`, and `companion_notes` to verify marks weights, recurring stems, and slide coverage:
+For each requested subject (never bulk-read `references/`):
+1. Read `references/<subject>/pyq-index.md`, `references/<subject>/syllabus-index.md`, and `memory/weak-topics.md`.
+2. Query `scripts/search_notes.py` across `past_papers`, `slides`, and `companion_notes` to verify marks weights, recurring stems, and slide coverage:
    ```bash
-   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type past_papers --query "<module>" --top-k 8
-   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type slides --query "<module>" --top-k 6
-   python3 "${CLAUDE_SKILL_DIR}/../../scripts/search_notes.py" --subject <slug> --source-type companion_notes --query "<module>" --top-k 6
+   python3 scripts/search_notes.py --subject <slug> --source-type past_papers --query "<module>" --top-k 8
+   python3 scripts/search_notes.py --subject <slug> --source-type slides --query "<module>" --top-k 6
+   python3 scripts/search_notes.py --subject <slug> --source-type companion_notes --query "<module>" --top-k 6
    ```
+   *(If shell execution or `index/study_index.db` is unavailable, use `references/<subject>/pyq-index.md` and `references/<subject>/syllabus-index.md` to select and read only the relevant Markdown files directly.)*
 3. Classify modules into three ROI tiers:
    - **Tier 1:** High-frequency / high-marks PYQ hotspots + `Open` items in `memory/weak-topics.md`.
    - **Tier 2:** Core concepts and likely exam variations.
    - **Tier 3:** Low-weight or peripheral topics (skim only).
 4. **Midterm Scope Gate:** When operating in `midterm` mode, prioritize Midsem PYQs first. If `past_papers` also contains Endsem/Comprehensive papers, cross-check each question against the currently indexed `slides` and `companion_notes`—include questions that map to indexed midterm modules, and explicitly exclude or tag unindexed topics as `[Deferred — Post-Midsem]` so no out-of-syllabus material enters a midterm study plan.
 
-## Step 3: Build Mode-Specific Plan (Use `templates.md`)
+## Step 3: Build Mode-Specific Plan (Use `./templates.md`)
 
 ### Mode A — Midterm (`closed-book`)
 - Day-by-day schedule heavily weighted toward **Tier 1** + `memory/weak-topics.md` gaps + **spaced-repetition buffer days**.
