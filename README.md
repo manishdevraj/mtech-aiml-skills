@@ -25,9 +25,17 @@ Grounded exam-prep and revision skills for **M.Tech AI/ML Semester 3**, built on
 
 ## Cross-Platform Install
 - **Claude Web (`claude.ai`) & Claude Desktop (macOS / Windows):** Customize → Plugins → Add → Add marketplace → Add from a repository → `manishdevraj/mtech-aiml-skills` → Sync → Discover → **Add**.
-  - *Claude Web (`claude.ai`) note:* Because `claude.ai` web sandboxes only load each skill's `SKILL.md` folder and do not mount top-level `references/` or `scripts/`, create a **Claude Project** and attach `manishdevraj/mtech-aiml-skills` via **Project Knowledge → Add from GitHub** (2.7 MB total) alongside the plugin. In **Claude Code** and **Claude Desktop**, `${CLAUDE_PLUGIN_ROOT}` (`${CLAUDE_SKILL_DIR}/../..`) resolves automatically from any working directory.
 - **Claude Code (CLI / VS Code / JetBrains):** `/plugin marketplace add manishdevraj/mtech-aiml-skills` then `/plugin install mtech-aiml-skills@mtech-aiml-skills` (or clone directly; `.claude/skills/*` symlinks auto-register all 6 skills. On Windows without symlinks: `for /d %s in (skills\*) do mklink /J .claude\skills\%~nxs ..\..\%s`).
 - **Codex CLI:** `codex plugin marketplace add manishdevraj/mtech-aiml-skills && codex plugin add mtech-aiml-skills@mtech-aiml-skills`.
+
+### Plugin Workaround: If Claude Says `references/` or `scripts/search_notes.py` Is Missing
+In **Claude Web (`claude.ai`)** or isolated **Claude Desktop** plugin sessions, the sandbox may load only `SKILL.md` without mounting top-level `references/`, `scripts/`, or `memory/`. Either attach `manishdevraj/mtech-aiml-skills` under **Project Knowledge → Add from GitHub**, **or** prefix your first message with this copy-pasteable bootstrap prompt:
+
+```text
+First, clone https://github.com/manishdevraj/mtech-aiml-skills.git (read-only) into this workspace so you have access to references/, scripts/search_notes.py, and memory/weak-topics.md. Then use the study-plan-creator skill to build a 10-day closed-book Midterm study plan for llm-for-genai at 1 hr/day with Tier 1–3 ROI, Priority Slides, Formula Drills, PYQ practice targets, and timed closed-book active-recall checkpoints.
+```
+
+*(Replace `study-plan-creator` and `llm-for-genai` with any of the 6 skills and 4 subjects: `conversational-ai`, `llm-for-genai`, `nlp-applications`, `social-media-analytics`.)*
 
 ---
 

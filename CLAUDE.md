@@ -7,6 +7,7 @@ This repository (`mtech-sem3-skills`) provides 6 grounded M.Tech AI/ML Semester 
 1. Read [`AGENTS.md`](AGENTS.md) first and enforce its Grounding, Boundary (`[Outside Notes]`), Scope (4 subjects only), and Context Hygiene rules in every turn.
 2. Load the matching skill from `skills/*/SKILL.md` (auto-discovered via `.claude/skills/*` symlinks).
 3. Consult `memory/weak-topics.md` for open gaps in the active subject.
+4. **Isolated Plugin Sandboxes (Claude Web / Desktop):** If `references/` and `scripts/search_notes.py` are not mounted in the current directory or `${CLAUDE_PLUGIN_ROOT}`, clone `https://github.com/manishdevraj/mtech-aiml-skills.git` (read-only) into the session workspace or instruct the user to attach the repo via Project Knowledge before running any skill.
 
 ## Local Retrieval & Pipeline Commands
 
