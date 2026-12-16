@@ -85,19 +85,33 @@ def parse_frontmatter_stdlib(skill_md: Path) -> tuple[str, str]:
     return name, description
 
 
+def sanitize_skill_md_for_gemini_app(text: str) -> str:
+    """Remove script/CLI references from SKILL.md for Gemini Web/Mobile App (no code/scripts allowed)."""
+    # Simplify Path Resolution callout to pure relative Markdown paths
+    text = re.sub(
+        r"^>\s*\*\*Path Resolution:\*\*.*$",
+        "> **Path Resolution:** Use relative paths from the skill root (`references/`, `memory/weak-topics.md`).",
+        text,
+        flags=re.MULTILINE,
+    )
+    # Replace numbered steps invoking scripts/search_notes.py + bash block + fallback note with pure Markdown lookup
+    text = re.sub(
+        r"^(\d+\.\s+)[^\n]*\n\s*```bash\n(?:(?!```).)*?scripts/search_notes\.py.*?```\n(?:\s*\*\(If shell execution[^\n]*\n)?",
+        r"\1Locate relevant files via `references/<slug>/syllabus-index.md` and `references/<slug>/pyq-index.md`, then read only the matched Markdown sections directly.\n",
+        text,
+        flags=re.MULTILINE | re.DOTALL,
+    )
+    return text
+
+
 def collect_shared_files(course: str | None = None) -> list[tuple[Path, str]]:
-    """Collect shared reference, memory, and search script files for packaging."""
+    """Collect shared Markdown reference and memory files for packaging (no scripts/code)."""
     files: list[tuple[Path, str]] = []
 
     weak_topics = REPO_ROOT / "memory" / "weak-topics.md"
     if not weak_topics.is_file():
         raise FileNotFoundError(f"Missing required file: {weak_topics}")
     files.append((weak_topics, "memory/weak-topics.md"))
-
-    search_script = REPO_ROOT / "scripts" / "search_notes.py"
-    if not search_script.is_file():
-        raise FileNotFoundError(f"Missing required file: {search_script}")
-    files.append((search_script, "scripts/search_notes.py"))
 
     courses = (course,) if course else ALLOWED_COURSES
     for slug in courses:
@@ -131,28 +145,33 @@ def package_skill(
     shared_files: list[tuple[Path, str]],
     out_dir: Path,
 ) -> tuple[Path, int, int]:
-    """Build and verify a single skill .zip archive."""
+    """Build and verify a single skill .zip archive (pure Markdown, zero scripts/code)."""
     skill_md = skill_dir / "SKILL.md"
     skill_name, _ = parse_frontmatter_stdlib(skill_md)
+    sanitized_skill_md = sanitize_skill_md_for_gemini_app(skill_md.read_text(encoding="utf-8"))
 
-    entries: list[tuple[Path, str]] = [(skill_md, "SKILL.md")]
+    entries: list[tuple[Path, str]] = []
     for extra in sorted(skill_dir.iterdir()):
         if extra.is_file() and extra.name not in ("SKILL.md", ".gitkeep"):
             entries.append((extra, extra.name))
     entries.extend(shared_files)
 
-    # Deduplicate by archive path while preserving order and filtering .gitkeep
-    seen: set[str] = set()
+    # Deduplicate by archive path while preserving order and filtering .gitkeep / scripts
+    seen: set[str] = {"SKILL.md"}
     final_entries: list[tuple[Path, str]] = []
     for src, arcname in entries:
         if src.name == ".gitkeep" or arcname.endswith(".gitkeep"):
+            continue
+        if arcname.startswith("scripts/") or src.suffix in (".py", ".sh", ".js", ".ts"):
             continue
         if arcname not in seen:
             seen.add(arcname)
             final_entries.append((src, arcname))
 
-    total_entries = len(final_entries)
-    total_bytes = sum(src.stat().st_size for src, _ in final_entries)
+    total_entries = 1 + len(final_entries)
+    total_bytes = len(sanitized_skill_md.encode("utf-8")) + sum(
+        src.stat().st_size for src, _ in final_entries
+    )
 
     if total_entries > MAX_ENTRIES:
         raise ValueError(
@@ -167,16 +186,19 @@ def package_skill(
     out_dir.mkdir(parents=True, exist_ok=True)
     zip_path = out_dir / f"{skill_name}.zip"
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("SKILL.md", sanitized_skill_md)
         for src, arcname in final_entries:
             zf.write(src, arcname=arcname)
 
-    # Verify SKILL.md is at archive root and no .gitkeep exists
+    # Verify SKILL.md is at archive root and no .gitkeep or script/code files exist
     with zipfile.ZipFile(zip_path, "r") as zf:
         names = zf.namelist()
         if "SKILL.md" not in names:
             raise RuntimeError(f"{zip_path}: verification failed — SKILL.md missing at archive root")
         if any(n.endswith(".gitkeep") for n in names):
             raise RuntimeError(f"{zip_path}: verification failed — .gitkeep found in archive")
+        if any(n.startswith("scripts/") or n.endswith((".py", ".sh", ".js", ".ts")) for n in names):
+            raise RuntimeError(f"{zip_path}: verification failed — script/code file found in archive")
 
     return zip_path, total_entries, total_bytes
 

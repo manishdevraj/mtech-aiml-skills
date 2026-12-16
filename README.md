@@ -49,7 +49,7 @@ First, clone https://github.com/manishdevraj/mtech-aiml-skills.git (read-only) i
   ```bash
   python3 scripts/package_gemini_skills.py
   ```
-  This outputs 6 archives in `dist/gemini-skills/<skill-name>.zip` bundling `memory/weak-topics.md`, `scripts/search_notes.py`, and each subject's `syllabus-index.md`, `pyq-index.md`, `companion_notes/*.md`, and `past_papers/*.md` (excluding raw `slides/*.md`).
+  This outputs 6 pure-Markdown archives in `dist/gemini-skills/<skill-name>.zip` bundling `memory/weak-topics.md` and each subject's `syllabus-index.md`, `pyq-index.md`, `companion_notes/*.md`, and `past_papers/*.md` (no `.py` scripts or raw `slides/*.md`).
   To package a single course **with** its `slides/*.md` included:
   ```bash
   python3 scripts/package_gemini_skills.py --course conversational-ai

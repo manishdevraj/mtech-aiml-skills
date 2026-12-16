@@ -355,5 +355,13 @@ def test_gemini_local_setup_and_frontmatter() -> None:
             assert not any(e.endswith(".gitkeep") for e in entries), (
                 f"{zip_path.name} contains .gitkeep"
             )
+            assert not any(
+                e.startswith("scripts/") or e.endswith((".py", ".sh", ".js", ".ts"))
+                for e in entries
+            ), f"{zip_path.name} contains script/code files: {entries}"
+            packaged_skill = zf.read("SKILL.md").decode("utf-8")
+            assert "scripts/search_notes.py" not in packaged_skill, (
+                f"{zip_path.name} SKILL.md still references scripts/search_notes.py"
+            )
             assert len(entries) < 100, f"{zip_path.name} has {len(entries)} entries (must be < 100)"
 
